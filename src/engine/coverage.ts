@@ -1,0 +1,122 @@
+import type { CoverageRule, DateRangeValue, Scope } from '../schema/types';
+import { monthOf, toMonth, type MonthIndex } from './dates';
+
+export interface Segment {
+  /** Index of the entry in its list. */
+  index: number;
+  entryId: string;
+  start: MonthIndex;
+  /** Inclusive. */
+  end: MonthIndex;
+  present: boolean;
+}
+
+export interface Span {
+  start: MonthIndex;
+  /** Inclusive. */
+  end: MonthIndex;
+}
+
+export interface CoverageResult {
+  rule: CoverageRule;
+  /** First month that must be covered. */
+  windowStart: MonthIndex;
+  /** Last month that must be covered (the reference month). */
+  windowEnd: MonthIndex;
+  segments: Segment[];
+  gaps: Span[];
+  /** Months covered by more than one entry (informational: the form allows this). */
+  overlaps: Span[];
+  /** Entries whose dates are missing or reversed, by index. */
+  invalid: number[];
+  complete: boolean;
+}
+
+export interface CoverageInput {
+  rule: CoverageRule;
+  entries: Scope[];
+  /** Reference date for the lookback ("today" or the planned submission date). */
+  asOf: Date;
+  /** Date of birth "YYYY-MM-DD", used for the 18th-birthday rule. */
+  dob?: string;
+}
+
+/** Compute the window the form requires to be covered. */
+export function lookbackWindow(
+  rule: CoverageRule,
+  asOf: Date,
+  dob?: string,
+): { start: MonthIndex; end: MonthIndex } {
+  const end = monthOf(asOf);
+  let start = end - rule.years * 12 + 1;
+  const birth = toMonth(dob);
+  if (rule.from18 && birth !== undefined) {
+    const turned18 = birth + 18 * 12;
+    // Do not list before 18 unless needed to show minYears of history.
+    const minStart = end - rule.from18.minYears * 12 + 1;
+    start = Math.max(start, Math.min(turned18, minStart));
+  }
+  return { start, end };
+}
+
+export function computeCoverage({ rule, entries, asOf, dob }: CoverageInput): CoverageResult {
+  const { start: windowStart, end: windowEnd } = lookbackWindow(rule, asOf, dob);
+  const tolerance = rule.toleranceMonths ?? 0;
+  const segments: Segment[] = [];
+  const invalid: number[] = [];
+
+  entries.forEach((entry, index) => {
+    const r = (entry[rule.range] ?? {}) as DateRangeValue;
+    const start = toMonth(r.from);
+    const end = r.present ? windowEnd : toMonth(r.to);
+    if (start === undefined || end === undefined || end < start) {
+      invalid.push(index);
+      return;
+    }
+    segments.push({
+      index,
+      entryId: String(entry._id ?? index),
+      start,
+      end,
+      present: !!r.present,
+    });
+  });
+
+  // Walk month by month over the window; windows are at most a few hundred months.
+  const counts = new Map<MonthIndex, number>();
+  for (const s of segments) {
+    const a = Math.max(s.start, windowStart);
+    const b = Math.min(s.end, windowEnd);
+    for (let m = a; m <= b; m++) counts.set(m, (counts.get(m) ?? 0) + 1);
+  }
+
+  const gaps: Span[] = [];
+  const overlaps: Span[] = [];
+  let gapStart: MonthIndex | undefined;
+  let overStart: MonthIndex | undefined;
+  for (let m = windowStart; m <= windowEnd + 1; m++) {
+    const c = m <= windowEnd ? counts.get(m) ?? 0 : -1;
+    if (c === 0 && gapStart === undefined) gapStart = m;
+    if (c !== 0 && gapStart !== undefined) {
+      gaps.push({ start: gapStart, end: m - 1 });
+      gapStart = undefined;
+    }
+    if (c > 1 && overStart === undefined) overStart = m;
+    if (c <= 1 && overStart !== undefined) {
+      overlaps.push({ start: overStart, end: m - 1 });
+      overStart = undefined;
+    }
+  }
+
+  const realGaps = gaps.filter((g) => g.end - g.start + 1 > tolerance);
+  return {
+    rule,
+    windowStart,
+    windowEnd,
+    segments: segments.sort((a, b) => a.start - b.start || a.end - b.end),
+    gaps: realGaps,
+    overlaps,
+    invalid,
+    complete: realGaps.length === 0 && segments.length > 0,
+  };
+}

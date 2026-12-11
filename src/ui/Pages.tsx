@@ -1,0 +1,221 @@
+import type { SectionReport } from '../engine/completion';
+import { formatStored } from '../engine/dates';
+import type { AddressValue, DateRangeValue, DateValue, Field, NameValue, PhoneValue, Scope } from '../schema/types';
+import { sections } from '../sections';
+import { updateSettings } from '../store/store';
+import { isSensitive, isVisible } from '../engine/completion';
+import { StatusBadge } from './SideNav';
+
+/** Shown on first visit and on the About page. */
+export function PrivacyText() {
+  return (
+    <>
+      <p>
+        <strong>Everything you type stays in this browser.</strong> SF86 Assistant has no server, no accounts and no analytics. Your answers
+        are saved in this browser's local storage on this device, and in any JSON file you choose to download.
+      </p>
+      <p>
+        <strong>SF-86 answers are sensitive.</strong> They can include your history, finances, health, relatives and foreign contacts. Anyone who
+        uses this browser profile, or who gets a copy of your JSON file, can read them. Do not use a shared or public computer, keep downloaded
+        files somewhere safe, and use <em>Settings → Clear my data</em> when you are done.
+      </p>
+      <p>
+        <strong>Trust this browser</strong> (top bar) is off by default. While it is off, Social Security and passport/document number boxes
+        are grayed out and nothing is stored for them. Turn it on only on your own device.
+      </p>
+    </>
+  );
+}
+
+export function PrivacyNotice() {
+  return (
+    <div class="modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Before you start</h2>
+        <PrivacyText />
+        <p class="muted">
+          SF86 Assistant helps you gather and check your answers. It is not affiliated with OPM or DCSA, it does not submit anything, and it is
+          not legal advice. Always follow the official form and your security office's instructions.
+        </p>
+        <button type="button" class="btn btn-primary" onClick={() => updateSettings({ noticeSeen: true })}>
+          I understand
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function AboutPage() {
+  return (
+    <article class="section-page prose">
+      <h1>About SF86 Assistant</h1>
+      <PrivacyText />
+      <h2>What it is</h2>
+      <p>
+        A free, open-source helper for preparing the Questionnaire for National Security Positions (Standard Form 86, Revised November 2016, OMB
+        No. 3206-0005). It follows the form section by section, quotes the form's own instructions, checks that your residence, school and
+        employment history covers the required years without gaps, and lets you download your answers to keep beside e-App while you type them in.
+      </p>
+      <h2>What it is not</h2>
+      <p>
+        It is not affiliated with OPM, DCSA or any agency. It does not submit anything. It is not legal advice. Your investigator or security
+        officer has the final word.
+      </p>
+      <p>
+        Source code: <a href="https://github.com/benjaminszeghy/sf86-assistant">github.com/benjaminszeghy/sf86-assistant</a> (MIT license).
+      </p>
+    </article>
+  );
+}
+
+/* ---------- review and print ---------- */
+
+function show(field: Field, scope: Scope, trusted: boolean): string {
+  if ('naLabel' in field && field.naLabel && scope[`${field.id}:na`]) return field.naLabel;
+  if (isSensitive(field) && !trusted) return '(enter in e-App)';
+  const v = scope[field.id];
+  if (v === undefined || v === '') return '';
+  switch (field.kind) {
+    case 'ssn':
+      return String(v).replace(/^(\d{3})(\d{2})(\d{4})$/, '$1-$2-$3');
+    case 'yesno':
+      return v === 'yes' ? 'Yes' : v === 'no' ? 'No' : "I don't know";
+    case 'radio':
+    case 'select':
+      return field.options?.find((o) => o.value === v)?.label ?? String(v);
+    case 'checkboxes':
+      return (v as string[]).map((x) => field.options.find((o) => o.value === x)?.label ?? x).join(', ');
+    case 'date': {
+      const d = v as DateValue;
+      return `${formatStored(d.value)}${d.est ? ' (Est.)' : ''}`;
+    }
+    case 'daterange': {
+      const r = v as DateRangeValue;
+      return `${formatStored(r.from)}${r.fromEst ? ' (Est.)' : ''} to ${r.present ? 'Present' : formatStored(r.to) + (r.toEst ? ' (Est.)' : '')}`;
+    }
+    case 'name': {
+      const n = v as NameValue;
+      return [n.last && `${n.last},`, n.first, n.nmn ? 'NMN' : n.middle, n.suffix, n.initialsOnly ? '(initials only)' : '']
+        .filter(Boolean)
+        .join(' ');
+    }
+    case 'address': {
+      const a = v as AddressValue;
+      if (field.apoOnly) return [a.street, a.apoType, a.apoState, a.zip].filter(Boolean).join(' ');
+      return [a.street, a.city, a.county && `${a.county} County`, a.state, a.zip, a.country ?? 'United States'].filter(Boolean).join(', ');
+    }
+    case 'phone': {
+      const p = v as PhoneValue;
+      return [p.number, p.ext && `ext. ${p.ext}`, p.international && '(international/DSN)', p.time].filter(Boolean).join(' ');
+    }
+    default:
+      return String(v);
+  }
+}
+
+function ReviewFields({ fields, scope, section, all, trusted, asOf }: { fields: Field[]; scope: Scope; section: Scope; all: Record<string, Scope>; trusted: boolean; asOf: Date }) {
+  const ctx = { scope, section, all, asOf };
+  return (
+    <dl class="review-dl">
+      {fields.map((f) => {
+        if (f.kind === 'info' || !isVisible(f, ctx)) return null;
+        if (f.kind === 'group')
+          return (
+            <div class="review-group">
+              <dt>{f.label}</dt>
+              <dd>
+                <ReviewFields fields={f.fields} scope={scope} section={section} all={all} trusted={trusted} asOf={asOf} />
+              </dd>
+            </div>
+          );
+        if (f.kind === 'list') {
+          const entries = (scope[f.id] as Scope[] | undefined) ?? [];
+          return (
+            <div class="review-list">
+              <dt>
+                {f.label} ({entries.length})
+              </dt>
+              <dd>
+                {entries.map((e, i) => (
+                  <div class="review-entry">
+                    <h4>
+                      {f.itemLabel} #{i + 1}
+                    </h4>
+                    <ReviewFields fields={f.fields} scope={e} section={section} all={all} trusted={trusted} asOf={asOf} />
+                  </div>
+                ))}
+              </dd>
+            </div>
+          );
+        }
+        const text = show(f, scope, trusted);
+        return (
+          <div class="review-row">
+            <dt>{f.label}</dt>
+            <dd class={text ? '' : 'blank'}>{text || 'Not answered'}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+export function ReviewPage({
+  reports,
+  all,
+  trusted,
+  asOf,
+}: {
+  reports: Record<string, SectionReport>;
+  all: Record<string, Scope>;
+  trusted: boolean;
+  asOf: Date;
+}) {
+  const open = sections.filter((s) => !s.draft && reports[s.id].issues.length);
+  return (
+    <article class="section-page review">
+      <header class="section-head no-print">
+        <h1>Review and print</h1>
+        <p>Everything you have entered, in form order. Print it or save it as a PDF to keep beside e-App while you type.</p>
+        <button type="button" class="btn btn-primary" onClick={() => window.print()}>
+          Print or save as PDF
+        </button>
+      </header>
+      {open.length > 0 && (
+        <section class="review-open no-print">
+          <h2>Still to do</h2>
+          <ul>
+            {open.map((s) => (
+              <li>
+                <a href={`#/section/${s.id}`}>
+                  Section {s.id}. {s.title}
+                </a>
+                : {reports[s.id].issues.length} item{reports[s.id].issues.length === 1 ? '' : 's'}
+                <ul>
+                  {reports[s.id].issues.slice(0, 5).map((i) => (
+                    <li>
+                      {i.label}: {i.message}
+                    </li>
+                  ))}
+                  {reports[s.id].issues.length > 5 && <li>and {reports[s.id].issues.length - 5} more</li>}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <h1 class="print-only">SF86 Assistant: my answers</h1>
+      <p class="print-only muted">Printed {new Date().toLocaleDateString()}. Working notes, not an official form.</p>
+      {sections
+        .filter((s) => !s.draft)
+        .map((s) => (
+          <section class="review-section">
+            <h2>
+              Section {s.id}. {s.title} <StatusBadge report={reports[s.id]} />
+            </h2>
+            <ReviewFields fields={s.fields} scope={all[s.id] ?? {}} section={all[s.id] ?? {}} all={all} trusted={trusted} asOf={asOf} />
+          </section>
+        ))}
+    </article>
+  );
+}

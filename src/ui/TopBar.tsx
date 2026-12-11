@@ -1,0 +1,153 @@
+import { useRef, useState } from 'preact/hooks';
+import type { OverallProgress } from '../engine/completion';
+import { sections } from '../sections';
+import { buildExport, ImportError, parseImport, type AppState } from '../store/persistence';
+import { clearAll, replaceAnswers, updateSettings } from '../store/store';
+
+interface Props {
+  state: AppState;
+  progress: OverallProgress;
+  onJumpNext: () => void;
+  onToggleNav: () => void;
+}
+
+export function TopBar({ state, progress, onJumpNext, onToggleNav }: Props) {
+  const [menu, setMenu] = useState<null | 'export' | 'settings'>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const { trusted } = state.settings;
+
+  const download = (includeSensitive: boolean) => {
+    const data = buildExport(state, sections, includeSensitive);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sf86-answers-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setMenu(null);
+  };
+
+  const upload = async (file: File) => {
+    try {
+      const parsed = parseImport(await file.text());
+      const count = Object.keys(parsed.answers).length;
+      const ok = window.confirm(
+        `Replace your current answers with the ${count} section${count === 1 ? '' : 's'} in "${file.name}"?` +
+          (parsed.savedAt ? `\nSaved ${new Date(parsed.savedAt).toLocaleString()}.` : ''),
+      );
+      if (ok) {
+        replaceAnswers(parsed.answers, parsed.settings?.asOf);
+        setMessage(`Loaded ${file.name}.`);
+      }
+    } catch (e) {
+      setMessage(e instanceof ImportError ? e.message : 'Could not read that file.');
+    }
+  };
+
+  return (
+    <header class="topbar">
+      <button type="button" class="btn btn-icon nav-toggle" aria-label="Show sections" onClick={onToggleNav}>
+        ☰
+      </button>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">86</span>
+        <span class="brand-name">SF86 Assistant</span>
+      </div>
+
+      <button type="button" class="progress" onClick={onJumpNext} title="Go to the next unfinished section">
+        <span class="progress-text">
+          {progress.percent}% · {progress.sectionsDone} of {progress.sectionsTotal} sections done
+        </span>
+        <span class="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent} aria-label="Overall progress">
+          <span class="progress-fill" style={{ width: `${progress.percent}%` }} />
+        </span>
+      </button>
+
+      <div class="top-actions">
+        <label class={`trust ${trusted ? 'is-on' : ''}`} title="Allow SSNs and passport/document numbers to be entered and saved in this browser">
+          <input type="checkbox" checked={trusted} onChange={(e) => updateSettings({ trusted: (e.target as HTMLInputElement).checked })} />
+          <span class="trust-switch" aria-hidden="true" />
+          <span>Trust this browser</span>
+        </label>
+        <span class="saved" aria-live="polite">
+          {state.savedAt ? `Saved on this device ${new Date(state.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : 'Not saved yet'}
+        </span>
+        <div class="menu-wrap">
+          <button type="button" class="btn" aria-expanded={menu === 'export'} onClick={() => setMenu(menu === 'export' ? null : 'export')}>
+            Download / Upload
+          </button>
+          {menu === 'export' && (
+            <div class="menu" role="menu">
+              <p class="menu-note">A JSON file of your answers. Keep it somewhere safe: it holds sensitive personal information.</p>
+              <button type="button" class="btn btn-block" onClick={() => download(false)}>
+                Download JSON (without SSN and document numbers)
+              </button>
+              {trusted && (
+                <button type="button" class="btn btn-block" onClick={() => download(true)}>
+                  Download JSON including sensitive numbers
+                </button>
+              )}
+              <button type="button" class="btn btn-block" onClick={() => fileRef.current?.click()}>
+                Upload a saved JSON file…
+              </button>
+            </div>
+          )}
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={(e) => {
+              const f = (e.target as HTMLInputElement).files?.[0];
+              if (f) upload(f);
+              (e.target as HTMLInputElement).value = '';
+              setMenu(null);
+            }}
+          />
+        </div>
+        <div class="menu-wrap">
+          <button type="button" class="btn btn-quiet" aria-expanded={menu === 'settings'} onClick={() => setMenu(menu === 'settings' ? null : 'settings')}>
+            Settings
+          </button>
+          {menu === 'settings' && (
+            <div class="menu menu-right" role="menu">
+              <label class="menu-field">
+                <span>Count lookbacks back from</span>
+                <input
+                  class="input"
+                  type="date"
+                  value={state.settings.asOf ?? ''}
+                  onInput={(e) => updateSettings({ asOf: (e.target as HTMLInputElement).value || undefined })}
+                />
+                <small>Leave blank to use today. Set it to the day you expect to submit.</small>
+              </label>
+              <button
+                type="button"
+                class="btn btn-block btn-danger"
+                onClick={() => {
+                  if (window.confirm('Delete all answers saved in this browser? Download a JSON copy first if you want to keep them.')) {
+                    clearAll();
+                    setMenu(null);
+                    setMessage('All saved answers were deleted from this browser.');
+                  }
+                }}
+              >
+                Clear my data
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+      {message && (
+        <div class="toast" role="status">
+          {message}
+          <button type="button" class="btn btn-small btn-quiet" onClick={() => setMessage(null)}>
+            OK
+          </button>
+        </div>
+      )}
+    </header>
+  );
+}

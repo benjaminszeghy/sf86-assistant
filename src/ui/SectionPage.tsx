@@ -1,0 +1,124 @@
+import { useState } from 'preact/hooks';
+import type { SectionReport } from '../engine/completion';
+import { monthToValue } from '../engine/dates';
+import type { Ctx, ListField, Scope, SectionDef } from '../schema/types';
+import { sections } from '../sections';
+import { newId, setValue } from '../store/store';
+import { FieldList } from './Fields';
+import { HelpBody } from './HelpTip';
+import { openEntries } from './openEntries';
+import { StatusBadge } from './SideNav';
+import { Timeline } from './Timeline';
+
+interface Props {
+  def: SectionDef;
+  report: SectionReport;
+  all: Record<string, Scope>;
+  asOf: Date;
+  trusted: boolean;
+  onNavigate: (id: string) => void;
+}
+
+export function SectionPage({ def, report, all, asOf, trusted, onNavigate }: Props) {
+  const [showMissing, setShowMissing] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(true);
+  const section = all[def.id] ?? {};
+  const ctx: Ctx = { scope: section, section, all, asOf };
+  const index = sections.findIndex((s) => s.id === def.id);
+  const prev = sections[index - 1];
+  const next = sections[index + 1];
+
+  const focusEntry = (entryId: string) => {
+    openEntries.add(entryId);
+    // Re-render happens through the store; scroll after paint.
+    setValue([def.id, '__focus'], undefined);
+    requestAnimationFrame(() => document.getElementById(`entry-${entryId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  const addForGap = (listId: string, rangeId: string, start: number, end: number) => {
+    const entries = (section[listId] as Scope[] | undefined) ?? [];
+    const entry: Scope = { _id: newId(), [rangeId]: { from: monthToValue(start), to: monthToValue(end) } };
+    openEntries.add(String(entry._id));
+    setValue([def.id, listId], [...entries, entry]);
+    requestAnimationFrame(() => document.getElementById(`entry-${entry._id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  return (
+    <article class="section-page" aria-labelledby="section-title">
+      <header class="section-head">
+        <div class="section-kicker">
+          Section {def.id}
+          {def.lookback && <span class="lookback">Lookback: {def.lookback}</span>}
+          <StatusBadge report={report} />
+        </div>
+        <h1 id="section-title">{def.title}</h1>
+      </header>
+
+      {def.help && (
+        <aside class={`section-help ${helpOpen ? '' : 'is-closed'}`}>
+          <button type="button" class="section-help-toggle" aria-expanded={helpOpen} onClick={() => setHelpOpen(!helpOpen)}>
+            {helpOpen ? 'Hide instructions' : 'Show instructions'}
+          </button>
+          {helpOpen && (
+            <div class="section-help-body">
+              <HelpBody help={def.help} />
+            </div>
+          )}
+        </aside>
+      )}
+
+      {def.draft ? (
+        <div class="draft-note">
+          <p>
+            <strong>This section is still being built.</strong> Its questions will appear here soon. Until then, have a look at the
+            official form for what Section {def.id} asks.
+          </p>
+        </div>
+      ) : (
+        <>
+          {report.coverage.map((result) => {
+            const list = def.fields.find((f) => f.id === result.rule.list) as ListField | undefined;
+            const entries = (section[result.rule.list] as Scope[] | undefined) ?? [];
+            return (
+              <Timeline
+                result={result}
+                labelFor={(i) => (list?.summary ? list.summary(entries[i], i) : `${list?.itemLabel ?? 'Entry'} ${i + 1}`)}
+                onGap={(a, b) => addForGap(result.rule.list, result.rule.range, a, b)}
+                onSegment={focusEntry}
+              />
+            );
+          })}
+          <FieldList fields={def.fields} env={{ ctx, path: [def.id], trusted, showMissing }} />
+
+          {report.issues.length > 0 && (
+            <div class="issues">
+              <button type="button" class="btn btn-quiet" onClick={() => setShowMissing(!showMissing)}>
+                {showMissing ? 'Hide' : 'Show'} what's left in this section ({report.issues.length})
+              </button>
+            </div>
+          )}
+          {report.status === 'done' && <p class="done-note">This section is complete.</p>}
+        </>
+      )}
+
+      <footer class="section-foot">
+        {prev ? (
+          <a class="btn" href={`#/section/${prev.id}`} onClick={() => onNavigate(prev.id)}>
+            ← {prev.id}. {prev.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <a class="btn btn-primary" href={`#/section/${next.id}`} onClick={() => onNavigate(next.id)}>
+            {next.id}. {next.title} →
+          </a>
+        ) : (
+          <a class="btn btn-primary" href="#/review" onClick={() => onNavigate('review')}>
+            Review and print →
+          </a>
+        )}
+      </footer>
+    </article>
+  );
+}
