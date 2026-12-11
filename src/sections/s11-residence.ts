@@ -42,7 +42,7 @@ export const s11: SectionDef = {
       label: 'Residence history',
       shortGapMonths: 2,
       shortGapNote:
-        'Short gap: fine if you were only at temporary places for under 90 days that were not your permanent or mailing address (the form does not require those). Otherwise add the residence.',
+        'Fine if you were only at temporary places for under 90 days that were not your permanent or mailing address (the form does not require those). Otherwise add the residence.',
     },
   ],
   fields: [

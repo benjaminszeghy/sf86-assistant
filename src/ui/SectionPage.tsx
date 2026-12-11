@@ -27,7 +27,7 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, onNaviga
   const [showOverview, setShowOverview] = useState(false);
   const isHistory = ['11', '12', '13A'].includes(def.id);
   const [showMissing, setShowMissing] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(true);
+  const [helpOpen, setHelpOpen] = useState(() => !window.matchMedia?.('(max-width: 600px)').matches);
   const section = all[def.id] ?? {};
   const ctx: Ctx = { scope: section, section, all, asOf };
   const index = sections.findIndex((s) => s.id === def.id);

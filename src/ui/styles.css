@@ -235,6 +235,7 @@ main { flex: 1; min-width: 0; padding: 20px 28px 60px; max-width: 980px; }
 .timeline svg { width: 100%; height: auto; display: block; }
 .tl-badge { padding: 2px 8px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; background: #eef1f4; color: var(--muted); }
 .tl-badge.good { background: var(--good-soft); color: var(--good); }
+.tl-badge.warn { background: var(--warn-soft); color: var(--warn); }
 .tl-badge.bad { background: var(--bad-soft); color: var(--bad); }
 .tl-pct { color: var(--muted); font-size: 0.8rem; }
 .tl-tick { stroke: #e2e7ee; stroke-width: 1; }

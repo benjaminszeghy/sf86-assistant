@@ -42,13 +42,13 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
   for (let m = a; m <= b; m++) if (m % 12 === 0) years.push(m);
 
   const info = !!result.rule.informational;
-  const covered = span - result.gaps.reduce((n, g) => n + (g.end - g.start + 1), 0);
+  const covered = span - [...result.gaps, ...result.shortGaps].reduce((n, g) => n + (g.end - g.start + 1), 0);
 
   return (
     <figure class="timeline">
       <figcaption>
         <span><strong>{result.rule.label}</strong>, {formatMonth(a)} to {formatMonth(b)}</span>
-        <span class={`tl-badge ${info ? '' : result.gaps.length ? 'bad' : result.segments.length ? 'good' : ''}`}>
+        <span class={`tl-badge ${info ? '' : result.gaps.length ? 'bad' : result.shortGaps.length ? 'warn' : result.segments.length ? 'good' : ''}`}>
           {result.segments.length === 0
             ? 'No dates yet'
             : info
