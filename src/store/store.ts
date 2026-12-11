@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Scope } from '../schema/types';
 import { sections } from '../sections';
-import { loadState, saveState, clearState, emptyState, type AppState, type Settings } from './persistence';
+import { loadState, saveState, clearState, emptyState, stripSensitive, type AppState, type Settings } from './persistence';
 
 type Listener = (s: AppState) => void;
 
@@ -56,13 +56,17 @@ export function setValue(path: Path, value: unknown) {
 }
 
 export function replaceAnswers(answers: Record<string, Scope>, asOf?: string) {
+  // An uploaded file may hold SSNs or document numbers. Keep them only if this browser is trusted.
+  if (!state.settings.trusted) answers = stripSensitive(answers, sections);
   state = { ...state, answers, settings: { ...state.settings, asOf: asOf ?? state.settings.asOf } };
   emit();
   scheduleSave();
 }
 
 export function updateSettings(patch: Partial<Settings>) {
-  state = { ...state, settings: { ...state.settings, ...patch } };
+  // Turning "Trust this browser" off forgets sensitive numbers right away: in memory, on screen and in storage.
+  const answers = patch.trusted === false && state.settings.trusted ? stripSensitive(state.answers, sections) : state.answers;
+  state = { ...state, answers, settings: { ...state.settings, ...patch } };
   emit();
   scheduleSave();
 }

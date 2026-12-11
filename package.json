@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "check:privacy": "node scripts/check-dist.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b"
