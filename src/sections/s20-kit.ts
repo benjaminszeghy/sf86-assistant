@@ -21,24 +21,9 @@ export function whoChecklist(id = 'who'): Field {
   };
 }
 
-/**
- * A U.S. dollar amount followed by the form's "Est." box.
- * TODO(foundation): a `money` field with a built-in Est. checkbox would replace the separate checkbox.
- */
+/** A U.S. dollar amount with the form's "Est." box. */
 export function money(id: string, label: string, extra: Partial<Field> = {}): Field[] {
-  const showIf = (extra as { showIf?: Condition }).showIf;
-  return [
-    { kind: 'money', id, label, width: 'half', ...extra } as Field,
-    {
-      kind: 'checkboxes',
-      id: `${id}Est`,
-      label: 'Estimated?',
-      required: false,
-      width: 'half',
-      showIf,
-      options: [{ value: 'est', label: 'Est.' }],
-    },
-  ];
+  return [{ kind: 'money', id, label, width: 'half', allowEst: true, ...extra } as Field];
 }
 
 /** The form's "Country #1 / Country #2" pair: the first is required, the second optional. */
