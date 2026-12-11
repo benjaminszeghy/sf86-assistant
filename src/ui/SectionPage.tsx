@@ -9,17 +9,21 @@ import { HelpBody } from './HelpTip';
 import { openEntries } from './openEntries';
 import { StatusBadge } from './SideNav';
 import { Timeline } from './Timeline';
+import { HistoryOverview } from './HistoryOverview';
 
 interface Props {
   def: SectionDef;
   report: SectionReport;
+  reports: Record<string, SectionReport>;
   all: Record<string, Scope>;
   asOf: Date;
   trusted: boolean;
   onNavigate: (id: string) => void;
 }
 
-export function SectionPage({ def, report, all, asOf, trusted, onNavigate }: Props) {
+export function SectionPage({ def, report, reports, all, asOf, trusted, onNavigate }: Props) {
+  const [showOverview, setShowOverview] = useState(false);
+  const isHistory = ['11', '12', '13A'].includes(def.id);
   const [showMissing, setShowMissing] = useState(false);
   const [helpOpen, setHelpOpen] = useState(true);
   const section = all[def.id] ?? {};
@@ -88,6 +92,14 @@ export function SectionPage({ def, report, all, asOf, trusted, onNavigate }: Pro
               />
             );
           })}
+          {isHistory && (
+            <div class="history-toggle">
+              <button type="button" class="btn btn-small" aria-expanded={showOverview} onClick={() => setShowOverview(!showOverview)}>
+                {showOverview ? 'Hide' : 'Compare with'} residences, schools and jobs
+              </button>
+              {showOverview && <HistoryOverview reports={reports} current={def.id} />}
+            </div>
+          )}
           <FieldList fields={def.fields} env={{ ctx, path: [def.id], trusted, showMissing }} />
 
           {report.issues.length > 0 && (

@@ -5,6 +5,7 @@ import { sections } from '../sections';
 import { updateSettings } from '../store/store';
 import { isSensitive, isVisible } from '../engine/completion';
 import { StatusBadge } from './SideNav';
+import { HistoryOverview } from './HistoryOverview';
 
 /** Shown on first visit and on the About page. */
 export function PrivacyText() {
@@ -205,6 +206,7 @@ export function ReviewPage({
           </ul>
         </section>
       )}
+      <HistoryOverview reports={reports} />
       <h1 class="print-only">SF86 Assistant: my answers</h1>
       <p class="print-only muted">Printed {new Date().toLocaleDateString()}. Working notes, not an official form.</p>
       {sections
