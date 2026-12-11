@@ -10,6 +10,7 @@ import { openEntries } from './openEntries';
 import { StatusBadge } from './SideNav';
 import { Timeline } from './Timeline';
 import { HistoryOverview } from './HistoryOverview';
+import { BACKGROUND } from '../help/background';
 
 interface Props {
   def: SectionDef;
@@ -58,14 +59,15 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, onNaviga
         <h1 id="section-title">{def.title}</h1>
       </header>
 
-      {def.help && (
+      {(def.help || BACKGROUND[def.id]) && (
         <aside class={`section-help ${helpOpen ? '' : 'is-closed'}`}>
           <button type="button" class="section-help-toggle" aria-expanded={helpOpen} onClick={() => setHelpOpen(!helpOpen)}>
             {helpOpen ? 'Hide instructions' : 'Show instructions'}
           </button>
           {helpOpen && (
             <div class="section-help-body">
-              <HelpBody help={def.help} />
+              {def.help && <HelpBody help={def.help} />}
+              {BACKGROUND[def.id] && <BackgroundBody id={def.id} />}
             </div>
           )}
         </aside>
@@ -132,5 +134,43 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, onNaviga
         )}
       </footer>
     </article>
+  );
+}
+
+function BackgroundBody({ id }: { id: string }) {
+  const bg = BACKGROUND[id];
+  return (
+    <div class="background">
+      <span class="help-kicker">Background: why this is asked</span>
+      <p class="help-para">{bg.why}</p>
+      {bg.guidelines && (
+        <p class="bg-guidelines">
+          Adjudicative guideline{bg.guidelines.length > 1 ? 's' : ''}: {bg.guidelines.join('; ')}
+        </p>
+      )}
+      {bg.tips && (
+        <>
+          <span class="help-kicker">Tips</span>
+          <ul class="bg-tips">
+            {bg.tips.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {bg.sources && (
+        <p class="bg-sources">
+          Sources:{' '}
+          {bg.sources.map((s, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.title}
+              </a>
+            </>
+          ))}
+        </p>
+      )}
+    </div>
   );
 }

@@ -57,6 +57,20 @@ export function AboutPage() {
         No. 3206-0005). It follows the form section by section, quotes the form's own instructions, checks that your residence, school and
         employment history covers the required years without gaps, and lets you download your answers to keep beside e-App while you type them in.
       </p>
+      <h2>How answers are judged</h2>
+      <p>
+        Clearance decisions follow the National Security Adjudicative Guidelines (SEAD 4, effective June 8, 2017) and the
+        "whole-person concept": adjudicators weigh how serious, how recent and how frequent something was, the circumstances, your age at the
+        time, whether it was voluntary, rehabilitation and lasting change, the potential for pressure or coercion, and the likelihood it happens
+        again. Each section's instructions include a short background on which guideline it relates to, with sources.
+      </p>
+      <p>
+        Sources:{' '}
+        <a href="https://sgp.fas.org/othergov/intel/sead-4.pdf" target="_blank" rel="noopener noreferrer">SEAD 4</a> ·{' '}
+        <a href="https://www.dcsa.mil/Portals/91/Documents/pv/DODCAF/DOD_CAF_Whole_Person_Factsheet_042021.pdf" target="_blank" rel="noopener noreferrer">
+          DCSA whole-person fact sheet
+        </a>
+      </p>
       <h2>What it is not</h2>
       <p>
         It is not affiliated with OPM, DCSA or any agency. It does not submit anything. It is not legal advice. Your investigator or security
