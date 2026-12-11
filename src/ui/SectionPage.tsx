@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { SectionReport } from '../engine/completion';
+import type { CoverageResult } from '../engine/coverage';
 import { monthToValue } from '../engine/dates';
-import type { Ctx, ListField, Scope, SectionDef } from '../schema/types';
+import type { Ctx, DateRangeValue, ListField, Scope, SectionDef } from '../schema/types';
 import { sections } from '../sections';
 import { newId, setValue } from '../store/store';
 import { FieldList } from './Fields';
@@ -40,9 +41,19 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, onNaviga
     requestAnimationFrame(() => document.getElementById(`entry-${entryId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
 
-  const addForGap = (listId: string, rangeId: string, start: number, end: number) => {
+  const addForGap = (result: CoverageResult, start: number, end: number) => {
+    const { list: listId, range: rangeId } = result.rule;
     const entries = (section[listId] as Scope[] | undefined) ?? [];
-    const entry: Scope = { _id: newId(), [rangeId]: { from: monthToValue(start), to: monthToValue(end) } };
+    // Prefill only the edges we actually know. A gap that starts at the window start
+    // does not tell us when this entry really began, and the form wants real dates,
+    // so leave "From" blank there. A gap that runs to the reference month is "Present".
+    const listDef = def.fields.find((f) => f.id === listId) as ListField | undefined;
+    const rangeDef = listDef?.fields.find((f) => f.id === rangeId) as { allowPresent?: boolean } | undefined;
+    const range: DateRangeValue = {};
+    if (start > result.windowStart) range.from = monthToValue(start);
+    if (end >= result.windowEnd && rangeDef?.allowPresent !== false) range.present = true;
+    else range.to = monthToValue(end);
+    const entry: Scope = { _id: newId(), [rangeId]: range };
     openEntries.add(String(entry._id));
     setValue([def.id, listId], [...entries, entry]);
     requestAnimationFrame(() => document.getElementById(`entry-${entry._id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -89,7 +100,7 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, onNaviga
               <Timeline
                 result={result}
                 labelFor={(i) => (list?.summary ? list.summary(entries[i], i) : `${list?.itemLabel ?? 'Entry'} ${i + 1}`)}
-                onGap={(a, b) => addForGap(result.rule.list, result.rule.range, a, b)}
+                onGap={(a, b) => addForGap(result, a, b)}
                 onSegment={focusEntry}
               />
             );
