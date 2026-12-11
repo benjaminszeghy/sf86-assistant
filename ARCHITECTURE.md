@@ -60,3 +60,7 @@ A section declares `coverage: [{ list, range, years, from18?, label }]`. The eng
 - No network requests with user data. The production build carries a Content-Security-Policy with `connect-src 'none'`.
 - Answers autosave to `localStorage` (key `sf86-assistant:v1`).
 - Fields with `kind: 'ssn'` or `sensitive: true` are grayed out unless **Trust this browser** is on, are never written to storage while it is off, and are excluded from JSON downloads unless the user picks "including sensitive numbers".
+
+## Compatibility of saved files
+
+Field ids are the storage format. Never rename or remove one without adding a step to `migrate()` in `store/persistence.ts` and bumping `SCHEMA_VERSION`. `tests/compat.test.ts` loads a frozen version-1 download (`tests/fixtures/export-v1-2026-12.json`, every field filled) and fails if any stored key no longer matches a field. Do not edit that fixture; add a new one per schema version instead.

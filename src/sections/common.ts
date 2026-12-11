@@ -10,6 +10,7 @@ import type {
   DateRangeValue,
   Field,
   Help,
+  InfoField,
   NameField,
   NameValue,
   PhoneField,
@@ -128,3 +129,17 @@ export function joinSummary(...parts: (string | undefined)[]): string {
 }
 
 export type { Scope };
+
+/**
+ * Visible list of the items an "any of the following" question asks about, so
+ * the user sees them without opening the help popover. Shown above the gate.
+ */
+export function followingList(id: string, items: string[], extra: Partial<InfoField> = {}): InfoField {
+  return {
+    kind: 'info',
+    id,
+    label: 'This question covers any of the following:',
+    help: { form: items.map((i) => `• ${i}`).join('\n\n') },
+    ...extra,
+  };
+}

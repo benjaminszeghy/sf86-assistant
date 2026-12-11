@@ -1,5 +1,5 @@
 import type { ChoiceOption, Field, SectionDef } from '../schema/types';
-import { address, gate, isOneOf, isYes, joinSummary, name, rangeText } from './common';
+import { address, followingList, gate, isOneOf, isYes, joinSummary, name, rangeText } from './common';
 import { dateText, formAddress, money, moneyText, optionLabel } from './s25-29-kit';
 
 const CHAPTERS: ChoiceOption[] = [
@@ -367,6 +367,7 @@ export const s26: SectionDef = {
     },
 
     /* ---------- 26.6 Support, judgments, liens, Federal debt ---------- */
+    followingList('list26_6', ISSUES_266.map((o) => o.label)),
     gate(
       'delinquent',
       '26.6 Other than previously listed, have any of the following happened to you?',
@@ -396,6 +397,7 @@ export const s26: SectionDef = {
     },
 
     /* ---------- 26.7 Repossession, default, collections, etc. ---------- */
+    followingList('list26_7', ISSUES_267.map((o) => o.label)),
     gate(
       'otherDebts',
       '26.7 Other than previously listed, have any of the following happened?',
