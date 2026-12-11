@@ -251,7 +251,7 @@ main { flex: 1; min-width: 0; padding: 20px 28px 60px; max-width: 980px; }
 
 /* modal */
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 22, 35, 0.5); display: grid; place-items: center; z-index: 60; padding: 16px; }
-.modal { background: #fff; border-radius: 12px; padding: 22px 24px; max-width: 560px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+.modal { background: #fff; border-radius: 12px; padding: 22px 24px; max-width: 560px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
 
 /* review */
 .review-section { margin-top: 22px; }
@@ -277,6 +277,10 @@ main { flex: 1; min-width: 0; padding: 20px 28px 60px; max-width: 980px; }
   .section-page { padding: 16px; }
   .progress { order: 3; max-width: none; flex-basis: 100%; }
   .saved { display: none; }
+}
+@media (max-width: 600px) {
+  /* The wrapped top bar is about a third of a phone screen: let it scroll away. */
+  .topbar { position: static; }
 }
 
 @media print {
