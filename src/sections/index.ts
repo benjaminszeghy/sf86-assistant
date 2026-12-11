@@ -19,6 +19,10 @@ import { s19 } from './s19-foreign-contacts';
 import { s20A } from './s20A-foreign-activities';
 import { s20B } from './s20B-foreign-business';
 import { s20C } from './s20C-foreign-travel';
+import { s21 } from './s21-psychological-health';
+import { s22 } from './s22-police-record';
+import { s23 } from './s23-illegal-drugs';
+import { s24 } from './s24-alcohol';
 import { s25 } from './s25-investigations';
 import { s26 } from './s26-financial';
 import { s27 } from './s27-it-systems';
@@ -54,10 +58,10 @@ export const sections: SectionDef[] = [
   s20A,
   s20B,
   s20C,
-  stub('21', 'Psychological and Emotional Health', 'Conduct, health and finances', 'Ever'),
-  stub('22', 'Police Record', 'Conduct, health and finances', '7 years'),
-  stub('23', 'Illegal Use of Drugs and Drug Activity', 'Conduct, health and finances', '7 years'),
-  stub('24', 'Use of Alcohol', 'Conduct, health and finances', '7 years'),
+  s21,
+  s22,
+  s23,
+  s24,
   s25,
   s26,
   s27,
