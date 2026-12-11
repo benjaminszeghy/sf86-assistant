@@ -26,14 +26,24 @@ export function SideNav({
   reports,
   open,
   onNavigate,
+  onClose,
 }: {
   current: string;
   reports: Record<string, SectionReport>;
   open: boolean;
   onNavigate: (id: string) => void;
+  onClose: () => void;
 }) {
   return (
-    <nav class={`sidenav ${open ? 'is-open' : ''}`} aria-label="Form sections">
+    <nav id="sidenav" class={`sidenav ${open ? 'is-open' : ''}`} aria-label="Form sections">
+      <div class="nav-drawer-head">
+        <a href="#/" class="nav-home" onClick={() => onNavigate('home')}>
+          Home
+        </a>
+        <button type="button" class="btn btn-icon" aria-label="Close sections" onClick={onClose}>
+          ✕
+        </button>
+      </div>
       {GROUPS.map((group) => (
         <div class="nav-group">
           <h2 class="nav-group-title">{group}</h2>

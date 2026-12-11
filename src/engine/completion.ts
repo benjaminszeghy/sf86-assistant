@@ -192,6 +192,13 @@ function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: bo
   }
 }
 
+/** Completion of one list entry (used for the badge on collapsed entry cards). */
+export function evaluateEntry(fields: Field[], ctx: Ctx, trusted: boolean): { answered: number; required: number; issues: Issue[] } {
+  const tally: Tally = { answered: 0, required: 0, touched: false, issues: [] };
+  walk(fields, ctx, '', tally, trusted);
+  return { answered: tally.answered, required: tally.required, issues: tally.issues };
+}
+
 export function evaluateSection(
   def: SectionDef,
   all: Record<string, Scope>,

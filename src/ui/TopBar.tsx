@@ -9,9 +9,10 @@ interface Props {
   progress: OverallProgress;
   onJumpNext: () => void;
   onToggleNav: () => void;
+  navExpanded: boolean;
 }
 
-export function TopBar({ state, progress, onJumpNext, onToggleNav }: Props) {
+export function TopBar({ state, progress, onJumpNext, onToggleNav, navExpanded }: Props) {
   const [menu, setMenu] = useState<null | 'export' | 'settings'>(null);
   const [message, setMessage] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -48,13 +49,20 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav }: Props) {
 
   return (
     <header class="topbar">
-      <button type="button" class="btn btn-icon nav-toggle" aria-label="Show sections" onClick={onToggleNav}>
+      <button
+        type="button"
+        class="btn btn-icon nav-toggle"
+        aria-label={navExpanded ? 'Hide sections' : 'Show sections'}
+        aria-expanded={navExpanded}
+        aria-controls="sidenav"
+        onClick={onToggleNav}
+      >
         ☰
       </button>
-      <div class="brand">
+      <a class="brand" href="#/" title="Home">
         <span class="brand-mark" aria-hidden="true">86</span>
         <span class="brand-name">SF86 Assistant</span>
-      </div>
+      </a>
 
       <button type="button" class="progress" onClick={onJumpNext} title="Go to the next unfinished section">
         <span class="progress-text">
@@ -81,14 +89,17 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav }: Props) {
             }}
           />
           <span class="trust-switch" aria-hidden="true" />
-          <span>Trust this browser</span>
+          <span>
+            Trust <span class="hide-sm">this </span>browser
+          </span>
         </label>
         <span class="saved" aria-live="polite">
           {state.savedAt ? `Saved on this device ${new Date(state.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : 'Not saved yet'}
         </span>
         <div class="menu-wrap">
           <button type="button" class="btn" aria-expanded={menu === 'export'} onClick={() => setMenu(menu === 'export' ? null : 'export')}>
-            Download / Upload
+            <span class="hide-sm">Download / Upload</span>
+            <span class="show-sm">Save file</span>
           </button>
           {menu === 'export' && (
             <div class="menu" role="menu">
@@ -121,7 +132,8 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav }: Props) {
         </div>
         <div class="menu-wrap">
           <button type="button" class="btn btn-quiet" aria-expanded={menu === 'settings'} onClick={() => setMenu(menu === 'settings' ? null : 'settings')}>
-            Settings
+            <span class="hide-sm">Settings</span>
+            <span class="show-sm" aria-label="Settings">⚙</span>
           </button>
           {menu === 'settings' && (
             <div class="menu menu-right" role="menu">

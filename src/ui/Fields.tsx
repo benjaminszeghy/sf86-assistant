@@ -10,7 +10,7 @@ import type {
   PhoneValue,
   Scope,
 } from '../schema/types';
-import { isAnswered, isSensitive, isVisible } from '../engine/completion';
+import { evaluateEntry, isAnswered, isSensitive, isVisible } from '../engine/completion';
 import { newId, setValue, type Path } from '../store/store';
 import { HelpTip, HelpBody } from './HelpTip';
 import {
@@ -525,12 +525,22 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
           const open = openEntries.has(eid);
           const entryEnv: RenderEnv = { ...env, ctx: { ...env.ctx, scope: entry }, path: [...listPath, eid] };
           const summary = field.summary?.(entry, i) || 'New entry, not filled in yet';
+          const er = evaluateEntry(field.fields, entryEnv.ctx, env.trusted);
+          const left = er.issues.length;
+          const problem = er.issues.some((x) => x.message !== 'Not answered yet.' && !x.message.startsWith('Add '));
           return (
             <li class={`entry ${open ? 'is-open' : ''}`} id={`entry-${eid}`} key={eid}>
               <div class="entry-head">
                 <button type="button" class="entry-toggle" aria-expanded={open} onClick={() => toggle(eid)}>
                   <span class="entry-num">#{i + 1}</span>
                   <span class="entry-summary">{summary}</span>
+                  {left > 0 ? (
+                    <span class={`entry-flag ${problem ? 'is-bad' : ''}`} title={er.issues.slice(0, 6).map((x) => `${x.label}: ${x.message}`).join('\n')}>
+                      ⚠ {problem ? 'Check entry' : `${left} to fill`}
+                    </span>
+                  ) : (
+                    <span class="entry-flag is-done">✓ Complete</span>
+                  )}
                   <span class="chev" aria-hidden="true">{open ? '▾' : '▸'}</span>
                 </button>
                 <div class="entry-tools">

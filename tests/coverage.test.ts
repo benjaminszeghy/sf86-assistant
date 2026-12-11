@@ -109,3 +109,30 @@ describe('coverage options', () => {
     expect(r.complete).toBe(true);
   });
 });
+
+describe('short gaps', () => {
+  it('treats gaps up to shortGapMonths inside the window as allowed', () => {
+    const r = computeCoverage({
+      rule: { ...rule, shortGapMonths: 2 },
+      asOf,
+      entries: [
+        { _id: 'a', dates: { from: '2021-03', present: true } },
+        { _id: 'b', dates: { from: '2017-01', to: '2020-12' } },
+      ],
+    });
+    expect(r.gaps).toEqual([]);
+    expect(r.shortGaps).toEqual([{ start: toMonth('2021-01'), end: toMonth('2021-02') }]);
+    expect(r.complete).toBe(true);
+  });
+  it('still flags longer gaps', () => {
+    const r = computeCoverage({
+      rule: { ...rule, shortGapMonths: 2 },
+      asOf,
+      entries: [
+        { _id: 'a', dates: { from: '2021-04', present: true } },
+        { _id: 'b', dates: { from: '2017-01', to: '2020-12' } },
+      ],
+    });
+    expect(r.gaps).toHaveLength(1);
+  });
+});

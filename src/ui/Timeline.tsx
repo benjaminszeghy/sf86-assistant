@@ -55,7 +55,9 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
               ? 'For reference: gaps are allowed'
               : result.gaps.length
                 ? `${result.gaps.length} gap${result.gaps.length === 1 ? '' : 's'}`
-                : 'Fully covered'}
+                : result.shortGaps.length
+                  ? 'Covered, with short gaps to check'
+                  : 'Fully covered'}
         </span>
         <span class="tl-pct">{Math.round((covered / span) * 100)}% of months covered</span>
       </figcaption>
@@ -86,6 +88,20 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
             </title>
           </rect>
         ))}
+        {!info &&
+          result.shortGaps.map((g) => (
+            <rect
+              x={x(g.start)}
+              y={PAD_TOP - 4}
+              width={Math.max(3, x(g.end + 1) - x(g.start))}
+              height={laneCount * (ROW + 4) + 4}
+              class="tl-shortgap"
+            >
+              <title>
+                Short gap {formatMonth(g.start)} to {formatMonth(g.end)}. {result.rule.shortGapNote ?? ''}
+              </title>
+            </rect>
+          ))}
         {placed.map((s) => (
           <g
             class={`tl-seg ${s.nested ? 'is-nested' : ''}`}
@@ -107,6 +123,18 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
           {result.gaps.map((g) => (
             <li>
               Gap {formatMonth(g.start)} to {formatMonth(g.end)} ({describeSpan(g.start, g.end)})
+              <button type="button" class="btn btn-small" onClick={() => onGap(g.start, g.end)}>
+                Add entry for this gap
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!info && result.shortGaps.length > 0 && (
+        <ul class="tl-gaps tl-short">
+          {result.shortGaps.map((g) => (
+            <li>
+              Short gap {formatMonth(g.start)} to {formatMonth(g.end)} ({describeSpan(g.start, g.end)}). {result.rule.shortGapNote}
               <button type="button" class="btn btn-small" onClick={() => onGap(g.start, g.end)}>
                 Add entry for this gap
               </button>

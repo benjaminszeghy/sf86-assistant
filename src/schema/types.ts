@@ -214,6 +214,14 @@ export interface CoverageRule {
   from18?: { minYears: number };
   /** Gaps up to this many months are tolerated (default 0: entries must touch). */
   toleranceMonths?: number;
+  /**
+   * Gaps up to this many months are shown as "short gaps" (amber) and do not
+   * mark the section as needing attention. Section 11 uses this for the
+   * form's rule that temporary locations under 90 days need not be listed.
+   */
+  shortGapMonths?: number;
+  /** Explanation shown next to short gaps. */
+  shortGapNote?: string;
   /** Only count coverage when this returns true (e.g. the gate was answered YES). */
   when?: Condition;
   /** Label for the timeline chart, e.g. "Residence history". */

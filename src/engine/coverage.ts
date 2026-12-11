@@ -27,6 +27,8 @@ export interface CoverageResult {
   windowEnd: MonthIndex;
   segments: Segment[];
   gaps: Span[];
+  /** Gaps short enough to be allowed (see CoverageRule.shortGapMonths). Not counted in `gaps`. */
+  shortGaps: Span[];
   /** Months covered by more than one entry (informational: the form allows this). */
   overlaps: Span[];
   /** Entries whose dates are missing or reversed, by index. */
@@ -114,13 +116,18 @@ export function computeCoverage({ rule, entries, asOf, dob }: CoverageInput): Co
     }
   }
 
-  const realGaps = gaps.filter((g) => g.end - g.start + 1 > tolerance);
+  const len = (g: Span) => g.end - g.start + 1;
+  const short = rule.shortGapMonths ?? 0;
+  const kept = gaps.filter((g) => len(g) > tolerance);
+  const shortGaps = kept.filter((g) => len(g) <= short && g.start !== windowStart && g.end !== windowEnd);
+  const realGaps = kept.filter((g) => !shortGaps.includes(g));
   return {
     rule,
     windowStart,
     windowEnd,
     segments: segments.sort((a, b) => a.start - b.start || a.end - b.end),
     gaps: realGaps,
+    shortGaps,
     overlaps,
     invalid,
     complete: rule.informational ? segments.length > 0 : realGaps.length === 0 && segments.length > 0,

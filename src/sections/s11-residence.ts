@@ -34,7 +34,16 @@ export const s11: SectionDef = {
     note: 'Start with where you live now and work backward. The timeline turns red wherever a month is not covered; click a gap to add a residence for it. College dorms, military housing and time abroad all count.',
   },
   coverage: [
-    { list: 'residences', range: 'dates', years: 10, from18: { minYears: 2 }, label: 'Residence history' },
+    {
+      list: 'residences',
+      range: 'dates',
+      years: 10,
+      from18: { minYears: 2 },
+      label: 'Residence history',
+      shortGapMonths: 2,
+      shortGapNote:
+        'Short gap: fine if you were only at temporary places for under 90 days that were not your permanent or mailing address (the form does not require those). Otherwise add the residence.',
+    },
   ],
   fields: [
     {

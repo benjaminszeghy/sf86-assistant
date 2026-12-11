@@ -58,6 +58,8 @@ export function HistoryOverview({ reports, current }: { reports: Record<string, 
               {!r.rule.informational &&
                 r.segments.length > 0 &&
                 r.gaps.map((g) => <rect x={x(g.start)} y={y} width={Math.max(2, x(g.end + 1) - x(g.start))} height={ROW} class="tl-gap" />)}
+              {!r.rule.informational &&
+                r.shortGaps.map((g) => <rect x={x(g.start)} y={y} width={Math.max(2, x(g.end + 1) - x(g.start))} height={ROW} class="tl-shortgap" />)}
               {r.segments.map((s) => (
                 <rect x={x(s.start)} y={y + 3} width={Math.max(2, x(s.end + 1) - x(s.start))} height={ROW - 6} rx={3} class={`ov-seg ov-${l.section}`}>
                   <title>

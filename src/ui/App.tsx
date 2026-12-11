@@ -3,6 +3,7 @@ import { evaluateSection, overallProgress, type SectionReport } from '../engine/
 import { sectionById, sections } from '../sections';
 import { useAppState } from '../store/store';
 import { AboutPage, PrivacyNotice, ReviewPage } from './Pages';
+import { HomePage } from './HomePage';
 import { SectionPage } from './SectionPage';
 import { SideNav } from './SideNav';
 import { TopBar } from './TopBar';
@@ -13,7 +14,7 @@ function routeFromHash(): string {
   if (m && sectionById(m[1])) return m[1];
   if (h === '#/review') return 'review';
   if (h === '#/about') return 'about';
-  return sections[0].id;
+  return 'home';
 }
 
 function parseAsOf(v?: string): Date {
@@ -27,7 +28,19 @@ function parseAsOf(v?: string): Date {
 export function App() {
   const state = useAppState();
   const [route, setRoute] = useState(routeFromHash);
+  // Mobile: drawer open. Desktop: side nav collapsed.
   const [navOpen, setNavOpen] = useState(false);
+  const [navCollapsed, setNavCollapsed] = useState(false);
+  const toggleNav = () => {
+    if (window.matchMedia('(max-width: 900px)').matches) setNavOpen((o) => !o);
+    else setNavCollapsed((c) => !c);
+  };
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setNavOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [navOpen]);
 
   useEffect(() => {
     const onHash = () => {
@@ -52,8 +65,8 @@ export function App() {
 
   const progress = overallProgress(Object.values(reports));
   const jumpNext = () => {
-    const start = Math.max(0, sections.findIndex((s) => s.id === route));
-    const order = [...sections.slice(start + 1), ...sections.slice(0, start + 1)];
+    const idx = sections.findIndex((s) => s.id === route);
+    const order = idx < 0 ? sections : [...sections.slice(idx + 1), ...sections.slice(0, idx + 1)];
     const next = order.find((s) => !s.draft && reports[s.id].status !== 'done');
     location.hash = next ? `#/section/${next.id}` : '#/review';
   };
@@ -62,19 +75,31 @@ export function App() {
 
   return (
     <div class="app">
-      <a class="skip" href="#main">
+      <button
+        type="button"
+        class="skip"
+        onClick={() => (document.getElementById('main') as HTMLElement | null)?.focus()}
+      >
         Skip to questions
-      </a>
-      <TopBar state={state} progress={progress} onJumpNext={jumpNext} onToggleNav={() => setNavOpen(!navOpen)} />
-      <div class="body">
-        <SideNav current={route} reports={reports} open={navOpen} onNavigate={() => setNavOpen(false)} />
+      </button>
+      <TopBar
+        state={state}
+        progress={progress}
+        onJumpNext={jumpNext}
+        onToggleNav={toggleNav}
+        navExpanded={navOpen || !navCollapsed}
+      />
+      <div class={`body ${navCollapsed ? 'nav-collapsed' : ''}`}>
+        <SideNav current={route} reports={reports} open={navOpen} onNavigate={() => setNavOpen(false)} onClose={() => setNavOpen(false)} />
         {navOpen && <div class="nav-scrim" onClick={() => setNavOpen(false)} />}
         <main id="main" tabIndex={-1}>
           <div class="local-banner no-print" role="note">
             Your answers are stored only in this browser. SF-86 responses can be very sensitive: use your own device, and clear your data when you
             are done. <a href="#/about">How privacy works</a>
           </div>
-          {route === 'review' ? (
+          {route === 'home' ? (
+            <HomePage reports={reports} progress={progress} onContinue={jumpNext} />
+          ) : route === 'review' ? (
             <ReviewPage reports={reports} all={state.answers} trusted={trusted} asOf={asOf} />
           ) : route === 'about' ? (
             <AboutPage />
