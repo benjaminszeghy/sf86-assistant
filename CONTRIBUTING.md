@@ -21,7 +21,7 @@ Each SF-86 section is one TypeScript file in `src/sections/` that exports a `Sec
 - **At least one of.** A `group` with `requireAny: 'Provide at least one telephone number.'` counts as one required item answered by any of its children (Section 7's phones).
 - **Sensitive values.** SSNs use `kind: 'ssn'`. Passport, alien registration, naturalization and other document numbers get `sensitive: true`.
 - **Lookbacks.** Set `lookback` ("7 years", "10 years", "Ever") for the tab. Timeline sections add a `coverage` rule.
-- **Ids.** camelCase, stable once released (changing an id loses saved answers unless you add a migration in `store/persistence.ts`). Ids must be unique within their scope, including fields inside `group`s.
+- **Ids.** camelCase, stable once released. Ids must be unique within their scope, including fields inside `group`s, and never contain `:`. Adding fields or options is always safe (run `npm run fixtures:freeze` afterwards). Renaming or removing a field, list, section or option value, or changing a field's kind, needs a migration: read [docs/DATA-COMPATIBILITY.md](docs/DATA-COMPATIBILITY.md). `tests/compat.test.ts` fails until you add one.
 - **Conditions** are plain functions of `ctx` (`ctx.scope`, `ctx.section`, `ctx.all`, `ctx.asOf`). Use the helpers in `common.ts` (`isYes`, `isOneOf`, `hasChecked`, `isForeign`, `withinLastYears`, `and`) and add new reusable ones there.
 
 ## Don't

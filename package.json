@@ -10,7 +10,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "fixtures:freeze": "FREEZE_FIXTURES=1 vitest run tests/compat.test.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"
