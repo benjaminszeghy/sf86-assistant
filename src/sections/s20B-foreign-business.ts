@@ -52,7 +52,7 @@ export const s20B: SectionDef = {
   },
   fields: [
     /* ---------- 20B.1 ---------- */
-    gate('hasAdvice', `20B.1 ${Q1}`, {
+    gate('hasAdvice', '20B.1 Advice or support to someone associated with a foreign business or organization', {
       form: Q1,
       note: 'Covers consulting or informal help you gave that is not already listed as employment in Section 13A.',
     }),
@@ -75,7 +75,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.2 ---------- */
-    gate('hasGovRequest', `20B.2 ${Q2}`, {
+    gate('hasGovRequest', '20B.2 Asked to advise or consult for a foreign government official or agency', {
       form: `${Q2}\n\n${IMMEDIATE_FAMILY}`,
     }),
     {
@@ -96,7 +96,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.3 ---------- */
-    gate('hasJobOffer', `20B.3 ${Q3}`, {
+    gate('hasJobOffer', '20B.3 Job or consulting offer from a foreign national', {
       form: `${Q3}\n\n${FOREIGN_NATIONAL}`,
     }),
     {
@@ -118,7 +118,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.4 ---------- */
-    gate('hasVenture', `20B.4 ${Q4}`, {
+    gate('hasVenture', '20B.4 Other business venture with a foreign national', {
       form: `${Q4}\n\n${FOREIGN_NATIONAL}`,
     }),
     {
@@ -145,7 +145,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.5 ---------- */
-    gate('hasEvent', `20B.5 ${Q5}`, { form: Q5 }),
+    gate('hasEvent', '20B.5 Conferences, trade shows, seminars or meetings outside the U.S.', { form: Q5 }),
     {
       kind: 'list',
       id: 'events',
@@ -176,7 +176,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.6 ---------- */
-    gate('hasGovContact', `20B.6 ${Q6}`, {
+    gate('hasGovContact', '20B.6 Contact with a foreign government, its establishment or representatives', {
       form: `${Q6}\n\n${IMMEDIATE_FAMILY_6}`,
       note: 'Routine visa applications and border crossings on a U.S. passport, official travel or U.S. military duty do not count.',
     }),
@@ -222,7 +222,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.7 ---------- */
-    gate('hasSponsored', `20B.7 ${Q7}`, { form: `${Q7}\n\n${FOREIGN_NATIONAL}` }),
+    gate('hasSponsored', '20B.7 Sponsored a foreign national to come to the U.S.', { form: `${Q7}\n\n${FOREIGN_NATIONAL}` }),
     {
       kind: 'list',
       id: 'sponsored',
@@ -261,7 +261,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.8 ---------- */
-    gate('hasOffice', `20B.8 ${Q8}`, { form: Q8 }),
+    gate('hasOffice', '20B.8 Held political office in a foreign country (EVER)', { form: Q8 }),
     {
       kind: 'list',
       id: 'offices',
@@ -280,7 +280,7 @@ export const s20B: SectionDef = {
     },
 
     /* ---------- 20B.9 ---------- */
-    gate('hasVoted', `20B.9 ${Q9}`, { form: Q9 }),
+    gate('hasVoted', '20B.9 Voted in the election of a foreign country (EVER)', { form: Q9 }),
     {
       kind: 'list',
       id: 'votes',

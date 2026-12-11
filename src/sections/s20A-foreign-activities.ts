@@ -83,7 +83,7 @@ export const s20A: SectionDef = {
   },
   fields: [
     /* ---------- 20A.1 ---------- */
-    gate('hasInterests', `20A.1 ${Q1}`, {
+    gate('hasInterests', '20A.1 Foreign financial interests with direct control or ownership (EVER)', {
       form: Q1,
       note: 'Think foreign bank accounts, shares in a foreign company you directly own, foreign property investments, or sector/country-specific funds.',
     }),
@@ -102,7 +102,7 @@ export const s20A: SectionDef = {
     },
 
     /* ---------- 20A.2 ---------- */
-    gate('hasControlled', `20A.2 ${Q2}`, {
+    gate('hasControlled', '20A.2 Foreign financial interests someone controlled on your behalf (EVER)', {
       form: Q2,
       note: 'For example a relative or financial manager abroad who holds or manages an account or investment for you.',
     }),
@@ -127,7 +127,7 @@ export const s20A: SectionDef = {
     },
 
     /* ---------- 20A.3 ---------- */
-    gate('hasRealEstate', `20A.3 ${Q3}`, {
+    gate('hasRealEstate', '20A.3 Real estate in a foreign country (EVER, or planned)', {
       form: Q3,
       note: 'Includes property you own now, owned in the past, or plan to buy.',
     }),
@@ -167,7 +167,7 @@ export const s20A: SectionDef = {
     },
 
     /* ---------- 20A.4 ---------- */
-    gate('hasBenefits', `20A.4 ${Q4}`, {
+    gate('hasBenefits', '20A.4 Foreign benefits (last 7 years, or eligible in the future)', {
       form: Q4,
       note: 'Examples: a foreign pension, national health coverage, a scholarship or tuition benefit, or social welfare payments.',
     }),
@@ -286,7 +286,7 @@ export const s20A: SectionDef = {
     },
 
     /* ---------- 20A.5 ---------- */
-    gate('hasSupport', `20A.5 ${Q5}`, {
+    gate('hasSupport', '20A.5 Financial support for any foreign national (EVER)', {
       form: `${Q5}\n\n${FOREIGN_NATIONAL}`,
       note: 'For example, money you send to relatives or friends abroad who are not U.S. citizens or nationals.',
     }),

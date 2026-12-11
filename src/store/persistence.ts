@@ -1,8 +1,17 @@
 import type { Field, Scope, SectionDef } from '../schema/types';
 import { isSensitive } from '../engine/completion';
+import { sections as allSections } from '../sections';
+import { conformAnswers, migrate, SCHEMA_VERSION } from './compat';
 
+export { migrate, SCHEMA_VERSION };
+
+/**
+ * Never change this key: it is where every existing user's answers live. The
+ * stored JSON carries its own schemaVersion, and migrations handle the rest.
+ */
 export const STORAGE_KEY = 'sf86-assistant:v1';
-export const SCHEMA_VERSION = 1;
+/** Prefix for safety copies of stored data this version could not use as is. */
+export const BACKUP_PREFIX = 'sf86-assistant:backup:';
 export const FORM_REVISION = 'SF-86 Revised November 2016 (OMB 3206-0005)';
 
 export interface Settings {
@@ -52,23 +61,43 @@ function stripScope(scope: Scope, fields: Field[]): Scope {
       if (Array.isArray(entries)) copy[f.id] = entries.map((e) => stripScope(e as Scope, f.fields));
     } else if (isSensitive(f)) {
       delete copy[f.id];
+      delete copy[`${f.id}:legacy`];
     }
   }
   return copy;
 }
 
-export function loadState(storage: Storage | undefined = globalThis.localStorage): AppState {
+export function loadState(
+  storage: Storage | undefined = globalThis.localStorage,
+  sections: SectionDef[] = allSections,
+): AppState {
+  let raw: string | null | undefined;
   try {
-    const raw = storage?.getItem(STORAGE_KEY);
+    raw = storage?.getItem(STORAGE_KEY);
     if (!raw) return emptyState();
     const parsed = JSON.parse(raw) as Partial<AppState> & { schemaVersion?: number };
+    const version = typeof parsed.schemaVersion === 'number' ? parsed.schemaVersion : SCHEMA_VERSION;
+    // Written by a newer version (e.g. a stale tab after an update): keep a
+    // copy before this older code's autosave replaces it.
+    if (version > SCHEMA_VERSION) backup(storage, raw);
+    const answers = parsed.answers && typeof parsed.answers === 'object' && !Array.isArray(parsed.answers) ? parsed.answers : {};
     return {
-      answers: migrate(parsed.answers ?? {}, parsed.schemaVersion ?? SCHEMA_VERSION),
+      answers: conformAnswers(migrate(answers, version), sections),
       settings: { trusted: false, ...parsed.settings },
       savedAt: parsed.savedAt,
     };
   } catch {
+    // Unreadable or a migration failed: never let the next autosave destroy it.
+    if (raw) backup(storage, raw);
     return emptyState();
+  }
+}
+
+function backup(storage: Storage | undefined, raw: string) {
+  try {
+    storage?.setItem(BACKUP_PREFIX + new Date().toISOString(), raw);
+  } catch {
+    // Storage full: nothing more we can do without a network.
   }
 }
 
@@ -105,7 +134,7 @@ export function buildExport(state: AppState, sections: SectionDef[], includeSens
 export class ImportError extends Error {}
 
 /** Validate and migrate an uploaded JSON file. Throws ImportError with a readable message. */
-export function parseImport(text: string): ExportFile {
+export function parseImport(text: string, sections: SectionDef[] = allSections): ExportFile {
   let data: unknown;
   try {
     data = JSON.parse(text);
@@ -127,12 +156,7 @@ export function parseImport(text: string): ExportFile {
     formRevision: file.formRevision ?? FORM_REVISION,
     savedAt: file.savedAt ?? '',
     includesSensitive: !!file.includesSensitive,
-    answers: migrate(file.answers as Record<string, Scope>, file.schemaVersion),
-    settings: file.settings,
+    answers: conformAnswers(migrate(file.answers as Record<string, Scope>, file.schemaVersion), sections),
+    settings: file.settings && typeof file.settings === 'object' ? { asOf: typeof file.settings.asOf === 'string' ? file.settings.asOf : undefined } : undefined,
   };
-}
-
-/** Upgrade answers saved by older schema versions. Add steps here as the schema evolves. */
-export function migrate(answers: Record<string, Scope>, _from: number): Record<string, Scope> {
-  return answers;
 }

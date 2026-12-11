@@ -16,8 +16,8 @@ src/
     coverage.ts          Lookback windows, gap and overlap detection
     completion.ts        Per-section status, issues, overall progress
   store/
-    persistence.ts       localStorage, JSON export/import, sensitive-field stripping, migrations
-    compat.ts            Checks that saved answers still map onto the schema (tests/compat.test.ts)
+    persistence.ts       localStorage, JSON export/import, sensitive-field stripping
+    compat.ts            Schema version, migrations, conforming old data (docs/DATA-COMPATIBILITY.md)
     store.ts             In-memory state, setValue(path), autosave, useAppState()
   ui/
     App.tsx              Layout and hash routing (#/section/11, #/review, #/about)
@@ -30,6 +30,7 @@ src/
     Pages.tsx            Review/print, About, privacy notice
     styles.css           All styles (CSS custom properties, print styles)
 tests/                   Vitest unit tests for engine and store
+  fixtures/saved/        Frozen downloads from every schema version (never edit old ones)
 ```
 
 ## Data model

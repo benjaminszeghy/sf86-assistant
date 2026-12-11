@@ -1,158 +1,248 @@
 /**
- * Saved-file compatibility checks.
+ * Saved-data compatibility: schema version, migrations, and the guard that
+ * makes any saved answers safe to render with the current schema.
  *
- * Answers are stored by field id, so renaming or removing a field id, a section id,
- * or an option value silently orphans answers in files people saved earlier. These
- * helpers let the tests prove that every answer in an old export still maps onto
- * the current schema after `migrate()`. See tests/compat.test.ts.
+ * Read docs/DATA-COMPATIBILITY.md before changing a field id, kind or option
+ * value. The short version: adding fields and options is always safe; renaming,
+ * removing or changing the kind of anything needs a migration below and a
+ * SCHEMA_VERSION bump, and tests/compat.test.ts will fail until you add one.
  */
-import type { Field, Scope, SectionDef } from '../schema/types';
-import { COUNTRIES, US_STATES } from '../schema/places';
+import type { ChoiceOption, Field, ListField, Scope, SectionDef } from '../schema/types';
 
-const DATE_KEYS = ['value', 'est'];
-const RANGE_KEYS = ['from', 'fromEst', 'to', 'toEst', 'present'];
-const NAME_KEYS = ['last', 'first', 'middle', 'suffix', 'nmn', 'initialsOnly'];
-const ADDRESS_KEYS = ['street', 'city', 'state', 'zip', 'county', 'country', 'apoType', 'apoState'];
-const PHONE_KEYS = ['number', 'ext', 'international', 'time'];
+/**
+ * Version of the shape of `answers`. Bump it (by one) whenever a migration is
+ * added. Files and localStorage carry the version they were written with.
+ */
+export const SCHEMA_VERSION = 1;
 
-/** Fields that store a value in a scope, with groups flattened into their parent scope. */
-function scopeFields(fields: Field[]): Field[] {
+export type Answers = Record<string, Scope>;
+
+export interface Migration {
+  /** Upgrades data written at this version to `from + 1`. */
+  from: number;
+  /** One line for the changelog, e.g. "Section 11: rename addr to address". */
+  describe: string;
+  /**
+   * Receives a private deep copy; may mutate and return it. Must be idempotent
+   * (running it on already-migrated data changes nothing), because a stale
+   * open tab can write old-version data on top of migrated data.
+   */
+  up: (answers: Answers) => Answers;
+}
+
+/**
+ * Ordered list of migrations. Entry i upgrades version i+1 to i+2, so its
+ * `from` must equal i+1 and the last one must end at SCHEMA_VERSION.
+ *
+ * Example, for a v1 -> v2 release that renames a field inside list entries:
+ *   { from: 1, describe: 'Section 11: rename addr to address',
+ *     up: (a) => renameField(a, '11', ['residences', 'addr'], 'address') },
+ */
+export const MIGRATIONS: Migration[] = [];
+
+/** Upgrade answers saved at `from` to SCHEMA_VERSION. Unknown or missing versions are treated as current. */
+export function migrate(answers: Answers, from: number): Answers {
+  let out = structuredClone(answers);
+  const start = Number.isInteger(from) && from >= 1 ? from : SCHEMA_VERSION;
+  for (const m of MIGRATIONS) if (m.from >= start) out = m.up(out);
+  return out;
+}
+
+/* ---------- helpers for writing migrations ---------- */
+
+/**
+ * Call fn on every scope that holds `path`'s last segment. `path` lists list
+ * field ids leading to the field (groups are flat and never appear in paths),
+ * then the field id: ['residences', 'address'] means answers[s].residences[*].address.
+ */
+export function forEachScope(answers: Answers, sectionId: string, path: string[], fn: (scope: Scope) => void) {
+  const visit = (scope: unknown, rest: string[]) => {
+    if (!isObj(scope)) return;
+    if (rest.length === 1) return fn(scope);
+    const entries = scope[rest[0]];
+    if (Array.isArray(entries)) for (const e of entries) visit(e, rest.slice(1));
+  };
+  visit(answers[sectionId], path);
+}
+
+/** Rename a field, carrying its ":na", ":est" and ":legacy" companions. Idempotent. */
+export function renameField(answers: Answers, sectionId: string, path: string[], newId: string): Answers {
+  const oldId = path[path.length - 1];
+  forEachScope(answers, sectionId, path, (scope) => {
+    for (const suffix of ['', ':na', ':est', ':legacy']) {
+      if (scope[oldId + suffix] === undefined) continue;
+      if (scope[newId + suffix] === undefined) scope[newId + suffix] = scope[oldId + suffix];
+      delete scope[oldId + suffix];
+    }
+  });
+  return answers;
+}
+
+/** Replace a field's stored value. Return undefined from fn to delete it. */
+export function mapField(answers: Answers, sectionId: string, path: string[], fn: (v: unknown) => unknown): Answers {
+  const id = path[path.length - 1];
+  forEachScope(answers, sectionId, path, (scope) => {
+    if (scope[id] === undefined) return;
+    const next = fn(scope[id]);
+    if (next === undefined) delete scope[id];
+    else scope[id] = next;
+  });
+  return answers;
+}
+
+/** Rename a radio/select/yesno/checkboxes option value. */
+export function renameOption(answers: Answers, sectionId: string, path: string[], from: string, to: string): Answers {
+  return mapField(answers, sectionId, path, (v) =>
+    Array.isArray(v) ? [...new Set(v.map((x) => (x === from ? to : x)))] : v === from ? to : v,
+  );
+}
+
+/** Move a whole section's answers to a new section id (e.g. a form revision renumbers sections). */
+export function renameSection(answers: Answers, from: string, to: string): Answers {
+  if (answers[from] !== undefined && answers[to] === undefined) answers[to] = answers[from];
+  delete answers[from];
+  return answers;
+}
+
+/* ---------- conforming saved data to the current schema ---------- */
+
+const isObj = (v: unknown): v is Scope => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** Fields stored in one scope: groups are flattened (they share their parent's scope). */
+export function scopeFields(fields: Field[]): Field[] {
   return fields.flatMap((f) => (f.kind === 'group' ? scopeFields(f.fields) : f.kind === 'info' ? [] : [f]));
 }
 
+const TEXTLIKE = new Set(['text', 'textarea', 'email', 'number', 'money', 'ssn', 'country', 'state', 'radio', 'select', 'yesno']);
+const OBJECT_KINDS = new Set(['date', 'daterange', 'name', 'address', 'phone']);
+
+/** Whether a stored value has the shape the field kind's renderer expects. */
+export function shapeOk(field: Field, v: unknown): boolean {
+  if (v === undefined || v === null) return true;
+  if (TEXTLIKE.has(field.kind)) return typeof v === 'string';
+  if (OBJECT_KINDS.has(field.kind)) return isObj(v);
+  if (field.kind === 'checkboxes') return Array.isArray(v) && v.every((x) => typeof x === 'string');
+  if (field.kind === 'list') return Array.isArray(v);
+  return true;
+}
+
+/** Allowed stored values for choice fields, or undefined when any string is allowed. */
+export function optionValues(field: Field): string[] | undefined {
+  if (field.kind === 'yesno') return ['yes', 'no', ...(field.allowUnknown ? ['unknown'] : [])];
+  if (field.kind === 'radio' || field.kind === 'select' || field.kind === 'checkboxes') {
+    return (field.options ?? []).map((o: ChoiceOption) => o.value);
+  }
+  return undefined;
+}
+
+function genId(): string {
+  return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+
 /**
- * Every answer path that the current schema does not recognize, such as
- * "20B.advice[0].organisation" or "11.residences[0].type = 'own'".
+ * Make saved answers safe for the current schema without losing anything:
+ * - numbers in text-like fields become strings;
+ * - any other value whose shape no longer matches its field's kind is moved
+ *   aside to "<fieldId>:legacy" (kept in storage and downloads, never rendered),
+ *   so a future migration can still recover it;
+ * - list entries get a unique `_id` if missing or duplicated.
+ * Unknown sections and keys are kept as they are. Returns a new object.
  */
-export function unknownAnswerPaths(answers: Record<string, Scope>, sections: SectionDef[]): string[] {
-  const out: string[] = [];
+export function conformAnswers(answers: Answers, sections: SectionDef[]): Answers {
+  const out: Answers = {};
+  for (const [id, scope] of Object.entries(answers)) {
+    const def = sections.find((s) => s.id === id);
+    if (!def) out[id] = structuredClone(scope);
+    else if (isObj(scope)) out[id] = conformScope(scope, def.fields);
+    else out[id] = { ':legacy': structuredClone(scope) };
+  }
+  return out;
+}
+
+function conformScope(scope: Scope, fields: Field[]): Scope {
+  const copy: Scope = structuredClone(scope);
+  for (const f of scopeFields(fields)) {
+    let v = copy[f.id];
+    if (v === undefined) continue;
+    if (TEXTLIKE.has(f.kind) && typeof v === 'number') v = copy[f.id] = String(v);
+    if (!shapeOk(f, v)) {
+      setAside(copy, f.id, v);
+      continue;
+    }
+    if (f.kind === 'list' && Array.isArray(v)) copy[f.id] = conformEntries(copy, f, v);
+  }
+  return copy;
+}
+
+function conformEntries(parent: Scope, f: ListField, entries: unknown[]): Scope[] {
+  const seen = new Set<string>();
+  const kept: Scope[] = [];
+  for (const e of entries) {
+    if (!isObj(e)) {
+      setAside(parent, f.id, e);
+      continue;
+    }
+    const entry = conformScope(e, f.fields);
+    let id = typeof entry._id === 'string' && entry._id ? entry._id : genId();
+    while (seen.has(id)) id = genId();
+    seen.add(id);
+    entry._id = id;
+    kept.push(entry);
+  }
+  return kept;
+}
+
+function setAside(scope: Scope, id: string, value: unknown) {
+  const key = `${id}:legacy`;
+  const prev = scope[key];
+  scope[key] = prev === undefined ? value : [...(Array.isArray(prev) ? prev : [prev]), value];
+  delete scope[id];
+}
+
+/**
+ * Problems that would lose or misread data: keys the current schema does not
+ * know, values of the wrong shape, and choice values that are not options.
+ * Used by tests against frozen fixtures from every past schema version.
+ */
+export function schemaProblems(answers: Answers, sections: SectionDef[]): string[] {
+  const problems: string[] = [];
   for (const [sid, scope] of Object.entries(answers)) {
     const def = sections.find((s) => s.id === sid);
-    if (!def) {
-      out.push(`${sid} (unknown section)`);
-      continue;
-    }
-    checkScope(scope, def.fields, sid, out, false);
+    if (!def) problems.push(`section ${sid}: not in the current schema`);
+    else checkScope(scope, def.fields, sid, problems);
   }
-  return out;
+  return problems;
 }
 
-function checkScope(scope: Scope, fields: Field[], at: string, out: string[], isEntry: boolean) {
+function checkScope(scope: Scope, fields: Field[], path: string, problems: string[]) {
   const byId = new Map(scopeFields(fields).map((f) => [f.id, f]));
-  for (const [key, value] of Object.entries(scope)) {
-    if (isEntry && key === '_id') continue;
-    const [base, suffix] = key.split(':');
-    const f = byId.get(base);
-    const path = `${at}.${key}`;
-    if (!f || (suffix && suffix !== 'na' && suffix !== 'est')) {
-      out.push(path);
+  for (const [key, v] of Object.entries(scope)) {
+    if (key === '_id') continue;
+    const [id, suffix] = key.split(':');
+    const f = byId.get(id);
+    const here = `${path}.${key}`;
+    if (!f) {
+      problems.push(`${here}: no such field`);
       continue;
     }
-    if (suffix) continue;
-    checkValue(f, value, path, out);
-  }
-}
-
-function checkKeys(value: unknown, keys: string[], path: string, out: string[]) {
-  if (!value || typeof value !== 'object') return out.push(`${path} (not an object)`);
-  for (const k of Object.keys(value)) if (!keys.includes(k)) out.push(`${path}.${k}`);
-}
-
-function checkValue(f: Field, value: unknown, path: string, out: string[]) {
-  switch (f.kind) {
-    case 'list':
-      if (!Array.isArray(value)) return void out.push(`${path} (not a list)`);
-      value.forEach((e, i) => checkScope(e as Scope, f.fields, `${path}[${i}]`, out, true));
-      return;
-    case 'yesno': {
-      const ok = ['yes', 'no', ...(f.allowUnknown ? ['unknown'] : [])];
-      if (!ok.includes(value as string)) out.push(`${path} = ${JSON.stringify(value)}`);
-      return;
+    if (suffix !== undefined) {
+      if (suffix === 'na' && 'naLabel' in f && f.naLabel) continue;
+      if (suffix === 'est' && 'allowEst' in f && f.allowEst) continue;
+      problems.push(`${here}: unexpected companion key`);
+      continue;
     }
-    case 'radio':
-    case 'select':
-      if (!(f.options ?? []).some((o) => o.value === value)) out.push(`${path} = ${JSON.stringify(value)}`);
-      return;
-    case 'checkboxes':
-      for (const v of (value as string[]) ?? []) if (!f.options.some((o) => o.value === v)) out.push(`${path} = ${JSON.stringify(v)}`);
-      return;
-    case 'state':
-      if (!US_STATES.some((s) => s.value === value)) out.push(`${path} = ${JSON.stringify(value)}`);
-      return;
-    case 'country':
-      if (!COUNTRIES.includes(value as string)) out.push(`${path} = ${JSON.stringify(value)}`);
-      return;
-    case 'date':
-      return void checkKeys(value, DATE_KEYS, path, out);
-    case 'daterange':
-      return void checkKeys(value, RANGE_KEYS, path, out);
-    case 'name':
-      return void checkKeys(value, NAME_KEYS, path, out);
-    case 'address':
-      return void checkKeys(value, ADDRESS_KEYS, path, out);
-    case 'phone':
-      return void checkKeys(value, PHONE_KEYS, path, out);
-    default:
-      return;
-  }
-}
-
-/**
- * A file with every field of every section answered (show-if conditions ignored),
- * one entry per list. Used to produce tests/fixtures/export-vN.json.
- */
-export function fillEverything(sections: SectionDef[]): Record<string, Scope> {
-  let n = 0;
-  const id = () => `e${++n}`;
-  const fill = (fields: Field[], isEntry: boolean): Scope => {
-    const scope: Scope = isEntry ? { _id: id() } : {};
-    for (const f of scopeFields(fields)) {
-      if ('naLabel' in f && f.naLabel) scope[`${f.id}:na`] = true;
-      if ('allowEst' in f && f.allowEst && (f.kind === 'money' || f.kind === 'number')) scope[`${f.id}:est`] = true;
-      scope[f.id] = sample(f, fill);
+    if (!shapeOk(f, v)) {
+      problems.push(`${here}: value does not fit a ${f.kind} field`);
+      continue;
     }
-    return scope;
-  };
-  const out: Record<string, Scope> = {};
-  for (const s of sections) if (!s.draft) out[s.id] = fill(s.fields, false);
-  return out;
-}
-
-function sample(f: Field, fill: (fields: Field[], isEntry: boolean) => Scope): unknown {
-  switch (f.kind) {
-    case 'list':
-      return [fill(f.fields, true)];
-    case 'yesno':
-      return 'yes';
-    case 'radio':
-    case 'select':
-      return f.options?.[0]?.value;
-    case 'checkboxes':
-      return f.options.map((o) => o.value);
-    case 'state':
-      return 'VA';
-    case 'country':
-      return 'Germany';
-    case 'ssn':
-      return '123456789';
-    case 'number':
-    case 'money':
-      return '100';
-    case 'email':
-      return 'person@example.com';
-    case 'date':
-      return { value: f.precision === 'month' ? '2020-01' : '2020-01-15', est: true };
-    case 'daterange':
-      return f.precision === 'month'
-        ? { from: '2019-01', fromEst: true, to: '2020-01', toEst: true }
-        : { from: '2019-01-15', fromEst: true, to: '2020-01-15', toEst: true };
-    case 'name':
-      return { last: 'Doe', first: 'Jane', middle: 'Q', suffix: 'Jr', nmn: true, initialsOnly: true };
-    case 'address':
-      return { street: '1 Main St', city: 'Arlington', state: 'VA', zip: '22201', county: 'Arlington', country: 'United States', apoType: 'APO', apoState: 'AE' };
-    case 'phone':
-      return { number: '7035550100', ext: '12', international: true, time: 'both' };
-    default:
-      return 'Sample text';
+    const allowed = optionValues(f);
+    if (allowed) {
+      for (const x of Array.isArray(v) ? v : [v]) {
+        if (typeof x === 'string' && !allowed.includes(x)) problems.push(`${here}: "${x}" is not an option`);
+      }
+    }
+    if (f.kind === 'list' && Array.isArray(v)) {
+      v.forEach((e, i) => (isObj(e) ? checkScope(e, f.fields, `${here}[${i}]`, problems) : problems.push(`${here}[${i}]: not an entry`)));
+    }
   }
 }
