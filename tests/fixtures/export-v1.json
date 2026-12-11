@@ -1,0 +1,3365 @@
+{
+  "app": "sf86-assistant",
+  "schemaVersion": 1,
+  "formRevision": "SF-86 Revised November 2016 (OMB 3206-0005)",
+  "savedAt": "2026-12-11T00:00:00.000Z",
+  "includesSensitive": true,
+  "answers": {
+    "1": {
+      "fullName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      }
+    },
+    "2": {
+      "dob": {
+        "value": "2020-01-15",
+        "est": true
+      }
+    },
+    "3": {
+      "pob": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      }
+    },
+    "4": {
+      "ssn:na": true,
+      "ssn": "123456789"
+    },
+    "5": {
+      "hasOtherNames": "yes",
+      "otherNames": [
+        {
+          "_id": "e1",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "maiden": "yes",
+          "reason": "Sample text"
+        }
+      ]
+    },
+    "6": {
+      "heightFeet": "100",
+      "heightInches": "100",
+      "weight": "100",
+      "hair": "Bald",
+      "eyes": "Black",
+      "sex": "male"
+    },
+    "7": {
+      "homeEmail": "person@example.com",
+      "workEmail": "person@example.com",
+      "homePhone": {
+        "number": "7035550100",
+        "ext": "12",
+        "international": true,
+        "time": "both"
+      },
+      "workPhone": {
+        "number": "7035550100",
+        "ext": "12",
+        "international": true,
+        "time": "both"
+      },
+      "mobilePhone": {
+        "number": "7035550100",
+        "ext": "12",
+        "international": true,
+        "time": "both"
+      }
+    },
+    "8": {
+      "hasPassport": "yes",
+      "passportNumber": "Sample text",
+      "issueDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "expirationDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "passportName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      }
+    },
+    "9": {
+      "status": "birthUS",
+      "abroadDocType": "FS240",
+      "abroadDocTypeOther": "Sample text",
+      "abroadDocNumber": "Sample text",
+      "abroadDocDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "abroadDocPlace": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "abroadDocName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      },
+      "abroadCertNumber": "Sample text",
+      "abroadCertDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "abroadCertName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      },
+      "militaryBirth": "yes",
+      "militaryBase": "Sample text",
+      "natCertNumber": "Sample text",
+      "natCertDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "natCourtName": "Sample text",
+      "natCourtAddress": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "natCertName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      },
+      "natEntryDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "natEntryPlace": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "natPriorCountries": [
+        {
+          "_id": "e2",
+          "country": "Germany"
+        }
+      ],
+      "natHasAlienNumber": "yes",
+      "natAlienNumber": "Sample text",
+      "natBasis": "own",
+      "natBasisOther": "Sample text",
+      "derAlienNumber": "Sample text",
+      "derPrCardNumber": "Sample text",
+      "derCertNumber": "Sample text",
+      "derDocName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      },
+      "derDocDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "derBasis": "parent",
+      "derBasisOther": "Sample text",
+      "alienResidenceStatus": "Sample text",
+      "alienEntryDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "alienEntryPlace": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "alienCountries": [
+        {
+          "_id": "e3",
+          "country": "Germany"
+        }
+      ],
+      "alienNumber": "Sample text",
+      "alienNumberExpiration:na": true,
+      "alienNumberExpiration": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "alienDocType": "I94",
+      "alienDocTypeOther": "Sample text",
+      "alienDocNumber": "Sample text",
+      "alienDocExpiration": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "alienDocIssued": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "alienDocName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      }
+    },
+    "10": {
+      "hasDual": "yes",
+      "citizenships": [
+        {
+          "_id": "e4",
+          "country": "Germany",
+          "howAcquired": "Sample text",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "renounced": "yes",
+          "renouncedExplanation": "Sample text",
+          "currentlyHold": "yes",
+          "currentlyHoldExplanation": "Sample text"
+        }
+      ],
+      "hasForeignPassport": "yes",
+      "passports": [
+        {
+          "_id": "e5",
+          "country": "Germany",
+          "issueDate": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "place": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "passportName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "number": "Sample text",
+          "expirationDate": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "usedForTravel": "yes",
+          "trips": [
+            {
+              "_id": "e6",
+              "country": "Germany",
+              "dates": {
+                "from": "2019-01",
+                "fromEst": true,
+                "to": "2020-01",
+                "toEst": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "11": {
+      "residences": [
+        {
+          "_id": "e7",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "type": "owned",
+          "typeOther": "Sample text",
+          "address": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "addressHasApo": "yes",
+          "addressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "verifierName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "verifierLastContact": {
+            "value": "2020-01",
+            "est": true
+          },
+          "verifierRelationship": [
+            "neighbor",
+            "friend",
+            "landlord",
+            "business",
+            "other"
+          ],
+          "verifierRelationshipOther": "Sample text",
+          "verifierEvening:na": true,
+          "verifierEvening": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "verifierDaytime:na": true,
+          "verifierDaytime": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "verifierCell:na": true,
+          "verifierCell": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "verifierEmail:na": true,
+          "verifierEmail": "person@example.com",
+          "verifierAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "verifierAddressHasApo": "yes",
+          "verifierAddressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          }
+        }
+      ]
+    },
+    "12": {
+      "attendedLast10": "yes",
+      "degreeOver10": "yes",
+      "schools": [
+        {
+          "_id": "e8",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "schoolType": "highSchool",
+          "schoolName": "Sample text",
+          "schoolAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "receivedDegree": "yes",
+          "degrees": [
+            {
+              "_id": "e9",
+              "degree": "highSchool",
+              "degreeOther": "Sample text",
+              "dateAwarded": {
+                "value": "2020-01",
+                "est": true
+              }
+            }
+          ],
+          "verifierName:na": true,
+          "verifierName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "verifierAddress:na": true,
+          "verifierAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "verifierPhone:na": true,
+          "verifierPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "verifierEmail:na": true,
+          "verifierEmail": "person@example.com"
+        }
+      ]
+    },
+    "14": {
+      "bornMaleAfter1959": "yes",
+      "registered": "yes",
+      "registrationNumber": "Sample text",
+      "explanation": "Sample text"
+    },
+    "15": {
+      "servedUS": "yes",
+      "service": [
+        {
+          "_id": "e14",
+          "branch": "army",
+          "guardState": "VA",
+          "status": "activeDuty",
+          "rank": "officer",
+          "serviceNumber": "Sample text",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "discharged": "yes",
+          "dischargeType": "honorable",
+          "dischargeTypeOther": "Sample text",
+          "dischargeDate": {
+            "value": "2020-01",
+            "est": true
+          },
+          "dischargeReason": "Sample text"
+        }
+      ],
+      "disciplined": "yes",
+      "procedures": [
+        {
+          "_id": "e15",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "offenses": "Sample text",
+          "procedure": "Sample text",
+          "authority": "Sample text",
+          "outcome": "Sample text"
+        }
+      ],
+      "foreignService": "yes",
+      "foreign": [
+        {
+          "_id": "e16",
+          "organization": "military",
+          "organizationSpecify": "Sample text",
+          "orgName": "Sample text",
+          "country": "Germany",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "highestRank": "Sample text",
+          "division": "Sample text",
+          "circumstances": "Sample text",
+          "reasonLeft": "Sample text",
+          "maintainsContact": "yes",
+          "contacts": [
+            {
+              "_id": "e17",
+              "name": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              },
+              "address": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "title": "Sample text",
+              "frequency": "Sample text",
+              "association": {
+                "from": "2019-01",
+                "fromEst": true,
+                "to": "2020-01",
+                "toEst": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "16": {
+      "people": [
+        {
+          "_id": "e18",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "datesKnown": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "relationship": [
+            "neighbor",
+            "friend",
+            "workAssociate",
+            "schoolmate",
+            "other"
+          ],
+          "relationshipOther": "Sample text",
+          "rankTitle:na": true,
+          "rankTitle": "Sample text",
+          "address": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "email:na": true,
+          "email": "person@example.com",
+          "phone:na": true,
+          "phone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "mobile:na": true,
+          "mobile": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          }
+        }
+      ]
+    },
+    "17": {
+      "status": "never",
+      "spouseName": {
+        "last": "Doe",
+        "first": "Jane",
+        "middle": "Q",
+        "suffix": "Jr",
+        "nmn": true,
+        "initialsOnly": true
+      },
+      "spouseHasOtherNames": "yes",
+      "spouseOtherNames": [
+        {
+          "_id": "e19",
+          "spouseOtherName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "spouseOtherNameDates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "spouseOtherNameMaiden": "yes"
+        }
+      ],
+      "spouseDob": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "spousePob": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "spouseCitizenship1": "Germany",
+      "spouseCitizenship2": "Germany",
+      "spouseDocType": "fs240",
+      "spouseDocOther": "Sample text",
+      "spouseDocNumber": "Sample text",
+      "spouseDocExpiration": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "spouseSsn:na": true,
+      "spouseSsn": "123456789",
+      "spouseMarriageDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "spouseMarriageLocation": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "spouseSameAddress": [
+        "yes"
+      ],
+      "spouseAddress": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "spouseAddressHasApo": "yes",
+      "spouseAddressApo": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "spouseApoLocation": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "spouseSamePhone": [
+        "yes"
+      ],
+      "spousePhone:na": true,
+      "spousePhone": {
+        "number": "7035550100",
+        "ext": "12",
+        "international": true,
+        "time": "both"
+      },
+      "spouseEmail:na": true,
+      "spouseEmail": "person@example.com",
+      "spouseSeparated": "yes",
+      "spouseSeparationDate": {
+        "value": "2020-01-15",
+        "est": true
+      },
+      "spouseSeparationRecord:na": true,
+      "spouseSeparationRecord": {
+        "street": "1 Main St",
+        "city": "Arlington",
+        "state": "VA",
+        "zip": "22201",
+        "county": "Arlington",
+        "country": "United States",
+        "apoType": "APO",
+        "apoState": "AE"
+      },
+      "formerSpouses": [
+        {
+          "_id": "e20",
+          "formerName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "formerDob": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "formerPob": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "formerCitizenship1": "Germany",
+          "formerCitizenship2": "Germany",
+          "formerMarriageDate": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "formerMarriageLocation": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "formerStatus": "divorced",
+          "formerEndDate": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "formerRecord": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "formerDeceased": "yes",
+          "formerLastAddress:na": true,
+          "formerLastAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "formerPhone:na": true,
+          "formerPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          }
+        }
+      ],
+      "hasCohabitant": "yes",
+      "cohabitants": [
+        {
+          "_id": "e21",
+          "cohabName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "cohabHasOtherNames": "yes",
+          "cohabOtherNames": [
+            {
+              "_id": "e22",
+              "cohabOtherName": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              },
+              "cohabOtherNameDates": {
+                "from": "2019-01",
+                "fromEst": true,
+                "to": "2020-01",
+                "toEst": true
+              },
+              "cohabOtherNameMaiden": "yes"
+            }
+          ],
+          "cohabDob": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "cohabPob": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "cohabCitizenship1": "Germany",
+          "cohabCitizenship2": "Germany",
+          "cohabDocType": "fs240",
+          "cohabDocOther": "Sample text",
+          "cohabDocNumber": "Sample text",
+          "cohabDocExpiration": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "cohabSsn:na": true,
+          "cohabSsn": "123456789",
+          "cohabSince": {
+            "value": "2020-01-15",
+            "est": true
+          }
+        }
+      ]
+    },
+    "18": {
+      "relativeTypes": [
+        "mother",
+        "father",
+        "stepmother",
+        "stepfather",
+        "fosterParent",
+        "child",
+        "stepchild",
+        "brother",
+        "sister",
+        "stepbrother",
+        "stepsister",
+        "halfBrother",
+        "halfSister",
+        "fatherInLaw",
+        "motherInLaw",
+        "guardian"
+      ],
+      "relatives": [
+        {
+          "_id": "e23",
+          "type": "mother",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "maidenStatus": "provide",
+          "maidenName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "hasOtherNames": "yes",
+          "otherNames": [
+            {
+              "_id": "e24",
+              "otherName": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              },
+              "otherNameDates": {
+                "from": "2019-01",
+                "fromEst": true,
+                "to": "2020-01",
+                "toEst": true
+              },
+              "otherNameMaiden": "yes",
+              "otherNameReason": "Sample text"
+            }
+          ],
+          "dob": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "pob": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "relCitizenship1": "Germany",
+          "relCitizenship2": "Germany",
+          "deceased": "yes",
+          "address": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "addressHasApo": "yes",
+          "addressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "citDocType": "fs240",
+          "citDocOther": "Sample text",
+          "citDocNumber": "Sample text",
+          "courtName": "Sample text",
+          "courtAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "resDocType": "i551",
+          "resDocOther": "Sample text",
+          "resDocNumber": "Sample text",
+          "resDocExpiration": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "firstContact": {
+            "value": "2020-01",
+            "est": true
+          },
+          "lastContact:na": true,
+          "lastContact": {
+            "value": "2020-01",
+            "est": true
+          },
+          "contactMethods": [
+            "inPerson",
+            "telephone",
+            "electronic",
+            "written",
+            "other"
+          ],
+          "contactMethodsOther": "Sample text",
+          "contactFrequency": "daily",
+          "contactFrequencyOther": "Sample text",
+          "employer:na": true,
+          "employer": "Sample text",
+          "employerAddress:na": true,
+          "employerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "affiliated": "yes",
+          "affiliationDescription": "Sample text"
+        }
+      ]
+    },
+    "19": {
+      "hasContacts": "yes",
+      "contacts": [
+        {
+          "_id": "e25",
+          "name:na": true,
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "nameUnknown": "Sample text",
+          "firstContact": {
+            "value": "2020-01",
+            "est": true
+          },
+          "lastContact": {
+            "value": "2020-01",
+            "est": true
+          },
+          "methods": [
+            "inPerson",
+            "telephone",
+            "electronic",
+            "written",
+            "other"
+          ],
+          "methodsOther": "Sample text",
+          "frequency": "daily",
+          "frequencyOther": "Sample text",
+          "relationship": [
+            "professional",
+            "personal",
+            "obligation",
+            "other"
+          ],
+          "obligationExplain": "Sample text",
+          "relationshipOther": "Sample text",
+          "hasOtherNames": "yes",
+          "otherNames": [
+            {
+              "_id": "e26",
+              "otherName": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              }
+            }
+          ],
+          "dob:na": true,
+          "dob": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "pob:na": true,
+          "pob": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "address:na": true,
+          "address": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "hasApo": "yes",
+          "apo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "citizenship1": "Germany",
+          "citizenship2": "Germany",
+          "employer:na": true,
+          "employer": "Sample text",
+          "employerAddress:na": true,
+          "employerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "affiliated": "yes",
+          "affiliationDescription": "Sample text"
+        }
+      ]
+    },
+    "21": {
+      "has21A": "yes",
+      "orders21A": [
+        {
+          "_id": "e46",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "court": "Sample text",
+          "courtAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "appealed": "yes",
+          "appeals": [
+            {
+              "_id": "e47",
+              "court": "Sample text",
+              "courtAddress": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "disposition": "Sample text"
+            }
+          ]
+        }
+      ],
+      "has21B": "yes",
+      "orders21B": [
+        {
+          "_id": "e48",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "court": "Sample text",
+          "courtAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "disposition": "Sample text",
+          "appealed": "yes",
+          "appeals": [
+            {
+              "_id": "e49",
+              "court": "Sample text",
+              "courtAddress": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "disposition": "Sample text"
+            }
+          ]
+        }
+      ],
+      "has21C": "yes",
+      "hospitalizations": [
+        {
+          "_id": "e50",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "facility": "Sample text",
+          "facilityAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "admission": "voluntary",
+          "explanation": "Sample text"
+        }
+      ],
+      "has21D": "yes",
+      "diagnoses": [
+        {
+          "_id": "e51",
+          "condition": "Psychotic disorder",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "diagName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "diagPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "diagAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "facilityName:na": true,
+          "facilityName": "Sample text",
+          "facilityAddress:na": true,
+          "facilityAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "facilityPhone:na": true,
+          "facilityPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "effective": "yes",
+          "notEffectiveExplanation": "Sample text"
+        }
+      ],
+      "inTreatment": "yes",
+      "currentTreatment": [
+        {
+          "_id": "e52",
+          "proName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "proAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "proPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          }
+        }
+      ],
+      "changedTreatment": "yes",
+      "changedTreatmentExplanation": "Sample text",
+      "has21E": "yes",
+      "conditions21E": [
+        {
+          "_id": "e53",
+          "treatment": "yes",
+          "noTreatmentExplanation": "Sample text",
+          "providers": [
+            {
+              "_id": "e54",
+              "dates": {
+                "from": "2019-01",
+                "fromEst": true,
+                "to": "2020-01",
+                "toEst": true
+              },
+              "proName": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              },
+              "proPhone": {
+                "number": "7035550100",
+                "ext": "12",
+                "international": true,
+                "time": "both"
+              },
+              "proAddress": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "facilityName:na": true,
+              "facilityName": "Sample text",
+              "facilityAddress:na": true,
+              "facilityAddress": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "facilityPhone:na": true,
+              "facilityPhone": {
+                "number": "7035550100",
+                "ext": "12",
+                "international": true,
+                "time": "both"
+              }
+            }
+          ],
+          "notFollowed": "yes",
+          "notFollowedExplanation": "Sample text"
+        }
+      ]
+    },
+    "22": {
+      "has22_1": "yes",
+      "offenses22_1": [
+        {
+          "_id": "e55",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "description": "Sample text",
+          "involved": [
+            "domesticViolence",
+            "firearms",
+            "alcoholDrugs"
+          ],
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "arrested": "yes",
+          "agency": "Sample text",
+          "agencyLocation": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "charged": "yes",
+          "notChargedExplanation": "Sample text",
+          "court": "Sample text",
+          "courtLocation": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "charges": [
+            {
+              "_id": "e56",
+              "level": "Felony",
+              "charge": "Sample text",
+              "outcome": "Sample text",
+              "date": {
+                "value": "2020-01",
+                "est": true
+              }
+            }
+          ],
+          "sentenced": "yes",
+          "sentenceDescription": "Sample text",
+          "over1Year": "yes",
+          "incarcerated1Year": "yes",
+          "incarcerationDates:na": true,
+          "incarcerationDates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "probationDates:na": true,
+          "probationDates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "awaitingTrial": "yes",
+          "awaitingExplanation": "Sample text"
+        }
+      ],
+      "has22_2": "yes",
+      "offenses22_2": [
+        {
+          "_id": "e57",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "description": "Sample text",
+          "involved": [
+            "domesticViolence",
+            "firearms",
+            "alcoholDrugs"
+          ],
+          "court": "Sample text",
+          "courtLocation": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "charges": [
+            {
+              "_id": "e58",
+              "level": "Felony",
+              "charge": "Sample text",
+              "outcome": "Sample text",
+              "date": {
+                "value": "2020-01",
+                "est": true
+              }
+            }
+          ],
+          "sentenced": "yes",
+          "sentenceDescription": "Sample text",
+          "over1Year": "yes",
+          "incarcerated1Year": "yes",
+          "incarcerationDates:na": true,
+          "incarcerationDates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "probationDates:na": true,
+          "probationDates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "awaitingTrial": "yes",
+          "awaitingExplanation": "Sample text"
+        }
+      ],
+      "has22_3": "yes",
+      "orders22_3": [
+        {
+          "_id": "e59",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "court": "Sample text",
+          "courtLocation": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "explanation": "Sample text"
+        }
+      ]
+    },
+    "23": {
+      "has23_1": "yes",
+      "use23_1": [
+        {
+          "_id": "e60",
+          "drugType": "cocaine",
+          "drugTypeOther": "Sample text",
+          "firstUse": {
+            "value": "2020-01",
+            "est": true
+          },
+          "lastUse": {
+            "value": "2020-01",
+            "est": true
+          },
+          "nature": "Sample text",
+          "publicSafety": "yes",
+          "clearance": "yes",
+          "future": "yes",
+          "futureExplanation": "Sample text"
+        }
+      ],
+      "has23_2": "yes",
+      "activity23_2": [
+        {
+          "_id": "e61",
+          "drugType": "cocaine",
+          "drugTypeOther": "Sample text",
+          "firstInvolvement": {
+            "value": "2020-01",
+            "est": true
+          },
+          "lastInvolvement": {
+            "value": "2020-01",
+            "est": true
+          },
+          "nature": "Sample text",
+          "reasons": "Sample text",
+          "publicSafety": "yes",
+          "clearance": "yes",
+          "future": "yes",
+          "futureExplanation": "Sample text"
+        }
+      ],
+      "has23_3": "yes",
+      "clearance23_3": [
+        {
+          "_id": "e62",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "times": "Sample text",
+          "description": "Sample text"
+        }
+      ],
+      "has23_4": "yes",
+      "publicSafety23_4": [
+        {
+          "_id": "e63",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "times": "Sample text",
+          "description": "Sample text"
+        }
+      ],
+      "has23_5": "yes",
+      "misuse23_5": [
+        {
+          "_id": "e64",
+          "drugName": "Sample text",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "reasons": "Sample text",
+          "publicSafety": "yes",
+          "clearance": "yes"
+        }
+      ],
+      "has23_6": "yes",
+      "ordered23_6": [
+        {
+          "_id": "e65",
+          "orderedBy": [
+            "employer",
+            "medical",
+            "mentalHealth",
+            "court",
+            "none"
+          ],
+          "orderedByExplanation": "Sample text",
+          "tookAction": "yes",
+          "noActionExplanation": "Sample text",
+          "drugType": [
+            "cocaine",
+            "thc",
+            "ketamine",
+            "narcotics",
+            "stimulants",
+            "depressants",
+            "hallucinogenic",
+            "steroids",
+            "inhalants",
+            "other"
+          ],
+          "drugTypeOther": "Sample text",
+          "providerName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "providerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "providerPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "completed": "yes",
+          "notCompletedExplanation": "Sample text"
+        }
+      ],
+      "has23_7": "yes",
+      "voluntary23_7": [
+        {
+          "_id": "e66",
+          "drugType": [
+            "cocaine",
+            "thc",
+            "ketamine",
+            "narcotics",
+            "stimulants",
+            "depressants",
+            "hallucinogenic",
+            "steroids",
+            "inhalants",
+            "other"
+          ],
+          "drugTypeOther": "Sample text",
+          "providerName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "providerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "providerPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "completed": "yes",
+          "notCompletedExplanation": "Sample text"
+        }
+      ]
+    },
+    "24": {
+      "has24_1": "yes",
+      "impacts": [
+        {
+          "_id": "e67",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "impact": "Sample text",
+          "circumstances": "Sample text",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          }
+        }
+      ],
+      "has24_2": "yes",
+      "ordered24_2": [
+        {
+          "_id": "e68",
+          "orderedBy": [
+            "employer",
+            "medical",
+            "mentalHealth",
+            "court",
+            "other",
+            "none"
+          ],
+          "orderedByExplanation": "Sample text",
+          "tookAction": "yes",
+          "noActionExplanation": "Sample text",
+          "providerName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "providerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "providerPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "completed": "yes",
+          "notCompletedExplanation": "Sample text"
+        }
+      ],
+      "has24_3": "yes",
+      "voluntary24_3": [
+        {
+          "_id": "e69",
+          "providerName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "providerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "providerPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "completed": "yes",
+          "notCompletedExplanation": "Sample text"
+        }
+      ],
+      "has24_4": "yes",
+      "other24_4": [
+        {
+          "_id": "e70",
+          "providerName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "providerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "agencyName": "Sample text",
+          "agencyAddress:na": true,
+          "agencyAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "completed": "yes",
+          "completedExplanation": "Sample text"
+        }
+      ]
+    },
+    "25": {
+      "investigated": "yes",
+      "investigations": [
+        {
+          "_id": "e71",
+          "agency": "dod",
+          "agencyBureau": "Sample text",
+          "agencyForeignGov": "Germany",
+          "agencyOther": "Sample text",
+          "issuingAgency": "Sample text",
+          "completed:na": true,
+          "completed": {
+            "value": "2020-01",
+            "est": true
+          },
+          "granted:na": true,
+          "granted": {
+            "value": "2020-01",
+            "est": true
+          },
+          "level": "none",
+          "levelOther": "Sample text",
+          "levelForeignCountry": "Germany"
+        }
+      ],
+      "denied": "yes",
+      "denials": [
+        {
+          "_id": "e72",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "agency": "Sample text",
+          "explanation": "Sample text"
+        }
+      ],
+      "debarred": "yes",
+      "debarments": [
+        {
+          "_id": "e73",
+          "agency": "Sample text",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "explanation": "Sample text"
+        }
+      ]
+    },
+    "26": {
+      "bankruptcy": "yes",
+      "bankruptcies": [
+        {
+          "_id": "e74",
+          "chapter": "ch7",
+          "docket": "Sample text",
+          "filed": {
+            "value": "2020-01",
+            "est": true
+          },
+          "discharged:na": true,
+          "discharged": {
+            "value": "2020-01",
+            "est": true
+          },
+          "amount:est": true,
+          "amount": "100",
+          "recordedUnder": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "courtName": "Sample text",
+          "courtAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "trusteeName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "trusteeAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "allDischarged": "yes",
+          "allDischargedExplain": "Sample text"
+        }
+      ],
+      "gambling": "yes",
+      "gamblingProblems": [
+        {
+          "_id": "e75",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "losses:est": true,
+          "losses": "100",
+          "description": "Sample text",
+          "actions": "Sample text"
+        }
+      ],
+      "taxes": "yes",
+      "taxIssues": [
+        {
+          "_id": "e76",
+          "failedTo": "file",
+          "year:est": true,
+          "year": "100",
+          "agency": "Sample text",
+          "taxType": "Sample text",
+          "reason": "Sample text",
+          "amount:est": true,
+          "amount": "100",
+          "satisfied:na": true,
+          "satisfied": {
+            "value": "2020-01",
+            "est": true
+          },
+          "actions": "Sample text"
+        }
+      ],
+      "cardMisuse": "yes",
+      "cardViolations": [
+        {
+          "_id": "e77",
+          "agencyName": "Sample text",
+          "agencyAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "amount:est": true,
+          "amount": "100",
+          "reason": "Sample text",
+          "actions": "Sample text"
+        }
+      ],
+      "counseling": "yes",
+      "counselors": [
+        {
+          "_id": "e78",
+          "orgName": "Sample text",
+          "orgPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "orgLocation": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "actions": "Sample text"
+        }
+      ],
+      "delinquent": "yes",
+      "delinquencies": [
+        {
+          "_id": "e79",
+          "types": [
+            "support",
+            "judgment",
+            "lien",
+            "federal"
+          ],
+          "owedTo": "Sample text",
+          "property": "Sample text",
+          "amount:est": true,
+          "amount": "100",
+          "accounts": "Sample text",
+          "reason": "Sample text",
+          "status": "Sample text",
+          "began": {
+            "value": "2020-01",
+            "est": true
+          },
+          "resolved:na": true,
+          "resolved": {
+            "value": "2020-01",
+            "est": true
+          },
+          "courtName": "Sample text",
+          "courtAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "actions": "Sample text"
+        }
+      ],
+      "otherDebts": "yes",
+      "otherDelinquencies": [
+        {
+          "_id": "e80",
+          "types": [
+            "repossessed",
+            "defaulted",
+            "collection",
+            "chargedOff",
+            "evicted",
+            "garnished",
+            "over120",
+            "currentOver120"
+          ],
+          "owedTo": "Sample text",
+          "property": "Sample text",
+          "amount:est": true,
+          "amount": "100",
+          "accounts": "Sample text",
+          "reason": "Sample text",
+          "status": "Sample text",
+          "began": {
+            "value": "2020-01",
+            "est": true
+          },
+          "resolved:na": true,
+          "resolved": {
+            "value": "2020-01",
+            "est": true
+          },
+          "actions": "Sample text"
+        }
+      ]
+    },
+    "27": {
+      "illegalAccess": "yes",
+      "accessIncidents": [
+        {
+          "_id": "e81",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "nature": "Sample text",
+          "action": "Sample text"
+        }
+      ],
+      "illegalModification": "yes",
+      "modificationIncidents": [
+        {
+          "_id": "e82",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "nature": "Sample text",
+          "action": "Sample text"
+        }
+      ],
+      "unauthorizedMedia": "yes",
+      "mediaIncidents": [
+        {
+          "_id": "e83",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "nature": "Sample text",
+          "action": "Sample text"
+        }
+      ]
+    },
+    "28": {
+      "civilActions": "yes",
+      "actions": [
+        {
+          "_id": "e84",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "courtName": "Sample text",
+          "courtAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "nature": "Sample text",
+          "results": "Sample text",
+          "parties": "Sample text"
+        }
+      ]
+    },
+    "29": {
+      "terroristOrg": "yes",
+      "terroristOrgs": [
+        {
+          "_id": "e85",
+          "orgName": "Sample text",
+          "orgAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "positions:na": true,
+          "positions": "Sample text",
+          "contributions:na": true,
+          "contributions": "Sample text",
+          "involvement": "Sample text"
+        }
+      ],
+      "terroristActs": "yes",
+      "terroristActivities": [
+        {
+          "_id": "e86",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "description": "Sample text"
+        }
+      ],
+      "advocated": "yes",
+      "advocacy": [
+        {
+          "_id": "e87",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "description": "Sample text"
+        }
+      ],
+      "overthrowOrg": "yes",
+      "overthrowOrgs": [
+        {
+          "_id": "e88",
+          "orgName": "Sample text",
+          "orgAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "positions:na": true,
+          "positions": "Sample text",
+          "contributions:na": true,
+          "contributions": "Sample text",
+          "involvement": "Sample text"
+        }
+      ],
+      "rightsOrg": "yes",
+      "rightsOrgs": [
+        {
+          "_id": "e89",
+          "orgName": "Sample text",
+          "orgAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "positions:na": true,
+          "positions": "Sample text",
+          "contributions:na": true,
+          "contributions": "Sample text",
+          "involvement": "Sample text"
+        }
+      ],
+      "overthrowActs": "yes",
+      "overthrowActivities": [
+        {
+          "_id": "e90",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "description": "Sample text"
+        }
+      ],
+      "terroristAssociates": "yes",
+      "terroristAssociations": [
+        {
+          "_id": "e91",
+          "explanation": "Sample text"
+        }
+      ]
+    },
+    "13A": {
+      "activities": [
+        {
+          "_id": "e10",
+          "activity": "military",
+          "otherExplanation": "Sample text",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "status": "fullTime",
+          "rankTitle": "Sample text",
+          "dutyStation": "Sample text",
+          "dutyAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "dutyAddressHasApo": "yes",
+          "dutyAddressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "employerName": "Sample text",
+          "positionTitle": "Sample text",
+          "employerAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "employerPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "businessName": "Sample text",
+          "selfTitle": "Sample text",
+          "businessAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "businessPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "differentAddress": "yes",
+          "workAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "workPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "workAddressHasApo": "yes",
+          "workAddressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "supervisorName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "supervisorTitle": "Sample text",
+          "supervisorPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "supervisorEmail:na": true,
+          "supervisorEmail": "person@example.com",
+          "supervisorAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "supervisorAddressHasApo": "yes",
+          "supervisorAddressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "additionalPeriods": [
+            {
+              "_id": "e11",
+              "periodDates": {
+                "from": "2019-01",
+                "fromEst": true,
+                "to": "2020-01",
+                "toEst": true
+              },
+              "periodTitle": "Sample text",
+              "periodSupervisor": "Sample text"
+            }
+          ],
+          "selfVerifierName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "selfVerifierAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "selfVerifierPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "selfVerifierAddressHasApo": "yes",
+          "selfVerifierAddressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "unemploymentVerifierName": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "unemploymentVerifierAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "unemploymentVerifierPhone": {
+            "number": "7035550100",
+            "ext": "12",
+            "international": true,
+            "time": "both"
+          },
+          "unemploymentVerifierAddressHasApo": "yes",
+          "unemploymentVerifierAddressApo": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "reasonForLeaving": "Sample text",
+          "incidentGate": "yes",
+          "incidentTypes": [
+            "fired",
+            "quit",
+            "misconduct",
+            "performance"
+          ],
+          "firedReason": "Sample text",
+          "firedDate": {
+            "value": "2020-01",
+            "est": true
+          },
+          "quitReason": "Sample text",
+          "quitDate": {
+            "value": "2020-01",
+            "est": true
+          },
+          "misconductReason": "Sample text",
+          "misconductDate": {
+            "value": "2020-01",
+            "est": true
+          },
+          "performanceReason": "Sample text",
+          "performanceDate": {
+            "value": "2020-01",
+            "est": true
+          },
+          "disciplineGate": "yes",
+          "discipline": [
+            {
+              "_id": "e12",
+              "reason": "Sample text",
+              "date": {
+                "value": "2020-01",
+                "est": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "13B": {
+      "hasFormerService": "yes",
+      "service": [
+        {
+          "_id": "e13",
+          "agency": "Sample text",
+          "positionTitle": "Sample text",
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          }
+        }
+      ]
+    },
+    "13C": {
+      "hasUnlistedIncident": "yes"
+    },
+    "20A": {
+      "hasInterests": "yes",
+      "interests": [
+        {
+          "_id": "e27",
+          "who": [
+            "self",
+            "spouse",
+            "cohabitant",
+            "children"
+          ],
+          "type": "Sample text",
+          "howAcquired": "Sample text",
+          "acquired": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "cost:est": true,
+          "cost": "100",
+          "value:est": true,
+          "value": "100",
+          "relinquished:na": true,
+          "relinquished": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "disposedExplanation": "Sample text",
+          "hasCoOwners": "yes",
+          "hasCoOwnersList": [
+            {
+              "_id": "e28",
+              "name": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              },
+              "address": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "citizenship1": "Germany",
+              "citizenship2": "Germany",
+              "relationship": "Sample text"
+            }
+          ]
+        }
+      ],
+      "hasControlled": "yes",
+      "controlled": [
+        {
+          "_id": "e29",
+          "who": [
+            "self",
+            "spouse",
+            "cohabitant",
+            "children"
+          ],
+          "type": "Sample text",
+          "howAcquired": "Sample text",
+          "acquired": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "cost:est": true,
+          "cost": "100",
+          "value:est": true,
+          "value": "100",
+          "relinquished:na": true,
+          "relinquished": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "disposedExplanation": "Sample text",
+          "controller": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "controllerRelationship": "Sample text",
+          "hasCoOwners": "yes",
+          "hasCoOwnersList": [
+            {
+              "_id": "e30",
+              "name": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              },
+              "address": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "citizenship1": "Germany",
+              "citizenship2": "Germany",
+              "relationship": "Sample text"
+            }
+          ]
+        }
+      ],
+      "hasRealEstate": "yes",
+      "realEstate": [
+        {
+          "_id": "e31",
+          "who": [
+            "self",
+            "spouse",
+            "cohabitant",
+            "children"
+          ],
+          "type": "Sample text",
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "purchased": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "sold:na": true,
+          "sold": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "howAcquired": "Sample text",
+          "cost:est": true,
+          "cost": "100",
+          "hasCoOwners": "yes",
+          "hasCoOwnersList": [
+            {
+              "_id": "e32",
+              "name": {
+                "last": "Doe",
+                "first": "Jane",
+                "middle": "Q",
+                "suffix": "Jr",
+                "nmn": true,
+                "initialsOnly": true
+              },
+              "address": {
+                "street": "1 Main St",
+                "city": "Arlington",
+                "state": "VA",
+                "zip": "22201",
+                "county": "Arlington",
+                "country": "United States",
+                "apoType": "APO",
+                "apoState": "AE"
+              },
+              "citizenship1": "Germany",
+              "citizenship2": "Germany",
+              "relationship": "Sample text"
+            }
+          ]
+        }
+      ],
+      "hasBenefits": "yes",
+      "benefits": [
+        {
+          "_id": "e33",
+          "who": [
+            "self",
+            "spouse",
+            "cohabitant",
+            "children"
+          ],
+          "frequencyKind": "onetime",
+          "frequencyKindOther": "Sample text",
+          "benefitType": "Educational",
+          "benefitTypeOther": "Sample text",
+          "onetimeCountry": "Germany",
+          "onetimeReceived": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "onetimeValue:est": true,
+          "onetimeValue": "100",
+          "onetimeReason": "Sample text",
+          "onetimeObligated": "yes",
+          "onetimeObligatedExplain": "Sample text",
+          "futureCountry": "Germany",
+          "futureBegin": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "futureFrequency": "annually",
+          "futureFrequencyOther": "Sample text",
+          "futureValue:est": true,
+          "futureValue": "100",
+          "futureReason": "Sample text",
+          "futureObligated": "yes",
+          "futureObligatedExplain": "Sample text",
+          "continuingCountry": "Germany",
+          "continuingBegan": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "continuingEnd": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "continuingFrequency": "annually",
+          "continuingFrequencyOther": "Sample text",
+          "continuingValue:est": true,
+          "continuingValue": "100",
+          "continuingReason": "Sample text",
+          "continuingObligated": "yes",
+          "continuingObligatedExplain": "Sample text"
+        }
+      ],
+      "hasSupport": "yes",
+      "supported": [
+        {
+          "_id": "e34",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "address": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "relationship": "Sample text",
+          "amount:est": true,
+          "amount": "100",
+          "frequency": "Sample text",
+          "citizenship1": "Germany",
+          "citizenship2": "Germany"
+        }
+      ]
+    },
+    "20B": {
+      "hasAdvice": "yes",
+      "advice": [
+        {
+          "_id": "e35",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "organization": "Sample text",
+          "country": "Germany",
+          "description": "Sample text",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "compensation": "Sample text"
+        }
+      ],
+      "hasGovRequest": "yes",
+      "govRequests": [
+        {
+          "_id": "e36",
+          "official": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "agency": "Sample text",
+          "country": "Germany",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "circumstances": "Sample text"
+        }
+      ],
+      "hasJobOffer": "yes",
+      "jobOffers": [
+        {
+          "_id": "e37",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "position": "Sample text",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "accepted": "yes",
+          "explanation": "Sample text"
+        }
+      ],
+      "hasVenture": "yes",
+      "ventures": [
+        {
+          "_id": "e38",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "address": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "citizenship1": "Germany",
+          "citizenship2": "Germany",
+          "description": "Sample text",
+          "relationship": "Sample text",
+          "association": "Sample text",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "position": "Sample text",
+          "service": "Sample text",
+          "financialSupport": "Sample text",
+          "compensation": "Sample text"
+        }
+      ],
+      "hasEvent": "yes",
+      "events": [
+        {
+          "_id": "e39",
+          "event": "Sample text",
+          "city": "Sample text",
+          "country": "Germany",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "purpose": "Sample text",
+          "sponsor": "Sample text",
+          "hasContacts": "yes",
+          "contacts": [
+            {
+              "_id": "e40",
+              "explanation": "Sample text"
+            }
+          ]
+        }
+      ],
+      "hasGovContact": "yes",
+      "govContacts": [
+        {
+          "_id": "e41",
+          "individual": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "location": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "government1": "Germany",
+          "government2": "Germany",
+          "establishment": "Sample text",
+          "representatives": "Sample text",
+          "purpose": "Sample text",
+          "hasSubsequent": "yes",
+          "subsequentPurpose": "Sample text",
+          "subsequentDate": {
+            "value": "2020-01-15",
+            "est": true
+          },
+          "futurePlans": "Sample text"
+        }
+      ],
+      "hasSponsored": "yes",
+      "sponsored": [
+        {
+          "_id": "e42",
+          "name": {
+            "last": "Doe",
+            "first": "Jane",
+            "middle": "Q",
+            "suffix": "Jr",
+            "nmn": true,
+            "initialsOnly": true
+          },
+          "dob": {
+            "value": "2020-01",
+            "est": true
+          },
+          "pob": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "citizenship1": "Germany",
+          "citizenship2": "Germany",
+          "currentAddress:na": true,
+          "currentAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "usAddress:na": true,
+          "usAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          },
+          "stay": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "stayPurpose": "Sample text",
+          "sponsorPurpose": "Sample text",
+          "organization:na": true,
+          "organization": "Sample text",
+          "organizationAddress:na": true,
+          "organizationAddress": {
+            "street": "1 Main St",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "county": "Arlington",
+            "country": "United States",
+            "apoType": "APO",
+            "apoState": "AE"
+          }
+        }
+      ],
+      "hasOffice": "yes",
+      "offices": [
+        {
+          "_id": "e43",
+          "position": "Sample text",
+          "country": "Germany",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "reason": "Sample text",
+          "eligibility": "Sample text"
+        }
+      ],
+      "hasVoted": "yes",
+      "votes": [
+        {
+          "_id": "e44",
+          "country": "Germany",
+          "date": {
+            "value": "2020-01",
+            "est": true
+          },
+          "reason": "Sample text",
+          "eligibility": "Sample text"
+        }
+      ]
+    },
+    "20C": {
+      "traveled": "yes",
+      "solelyGov": "yes",
+      "trips": [
+        {
+          "_id": "e45",
+          "country": "Germany",
+          "dates": {
+            "from": "2019-01",
+            "fromEst": true,
+            "to": "2020-01",
+            "toEst": true
+          },
+          "days": "1-5",
+          "purpose": [
+            "business",
+            "family",
+            "education",
+            "tradeShows",
+            "volunteer",
+            "tourism",
+            "other"
+          ],
+          "purposeOther": "Sample text",
+          "detained": "yes",
+          "detainedExplain": "Sample text",
+          "police": "yes",
+          "policeExplain": "Sample text",
+          "intelContact": "yes",
+          "intelContactExplain": "Sample text",
+          "ciIssues": "yes",
+          "ciIssuesExplain": "Sample text",
+          "undueInterest": "yes",
+          "undueInterestExplain": "Sample text",
+          "soughtInfo": "yes",
+          "soughtInfoExplain": "Sample text",
+          "coerced": "yes",
+          "coercedExplain": "Sample text"
+        }
+      ]
+    }
+  },
+  "settings": {
+    "asOf": "2026-12-11"
+  }
+}

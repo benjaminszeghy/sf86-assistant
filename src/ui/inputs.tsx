@@ -121,6 +121,7 @@ export function MonthInput(props: { id: string; value?: string; onChange: OnChan
   // The last value this input itself emitted. Any other change came from
   // outside (import, clear, gap fill) and replaces the local draft.
   const emitted = useRef(props.value);
+  const yearRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (props.value !== emitted.current) {
       emitted.current = props.value;
@@ -151,10 +152,16 @@ export function MonthInput(props: { id: string; value?: string; onChange: OnChan
         aria-label={`${props.label} month`}
         disabled={props.disabled}
         value={draft.mm}
-        onInput={(e) => commit({ ...draft, mm: (e.target as HTMLInputElement).value.replace(/\D/g, '') })}
+        onInput={(e) => {
+          const mm = (e.target as HTMLInputElement).value.replace(/\D/g, '');
+          commit({ ...draft, mm });
+          // Two digits typed: move on to the year, like a paper form's boxes.
+          if (mm.length === 2 && (e as InputEvent).inputType?.startsWith('insert')) yearRef.current?.focus();
+        }}
       />
       <span class="slash">/</span>
       <input
+        ref={yearRef}
         class="input yyyy"
         inputMode="numeric"
         maxLength={4}

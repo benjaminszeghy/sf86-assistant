@@ -22,6 +22,7 @@ Each SF-86 section is one TypeScript file in `src/sections/` that exports a `Sec
 - **Sensitive values.** SSNs use `kind: 'ssn'`. Passport, alien registration, naturalization and other document numbers get `sensitive: true`.
 - **Lookbacks.** Set `lookback` ("7 years", "10 years", "Ever") for the tab. Timeline sections add a `coverage` rule.
 - **Ids.** camelCase, stable once released (changing an id loses saved answers unless you add a migration in `store/persistence.ts`). Ids must be unique within their scope, including fields inside `group`s.
+  `tests/compat.test.ts` enforces this: it loads every frozen export in `tests/fixtures/` and fails if any answer no longer maps onto the schema (renamed section, field or option value). To change an id on purpose, bump `SCHEMA_VERSION`, add a step to `migrate()`, then run `npx vite-node scripts/make-compat-fixture.ts` to freeze a fixture for the new version. Never edit or delete an old fixture.
 - **Conditions** are plain functions of `ctx` (`ctx.scope`, `ctx.section`, `ctx.all`, `ctx.asOf`). Use the helpers in `common.ts` (`isYes`, `isOneOf`, `hasChecked`, `isForeign`, `withinLastYears`, `and`) and add new reusable ones there.
 
 ## Don't

@@ -17,6 +17,7 @@ src/
     completion.ts        Per-section status, issues, overall progress
   store/
     persistence.ts       localStorage, JSON export/import, sensitive-field stripping, migrations
+    compat.ts            Checks that saved answers still map onto the schema (tests/compat.test.ts)
     store.ts             In-memory state, setValue(path), autosave, useAppState()
   ui/
     App.tsx              Layout and hash routing (#/section/11, #/review, #/about)
