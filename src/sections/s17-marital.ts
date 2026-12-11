@@ -346,12 +346,22 @@ export const s17: SectionDef = {
       },
       fields: spouseFields,
     },
+    gate(
+      'hasFormerSpouse',
+      'Have you ever been divorced/dissolved, annulled, or widowed from a previous civil marriage, legally recognized civil union, or legally recognized domestic partnership?',
+      {
+        note:
+          'Not a separate question on the paper form, which only sends people whose current status is divorced, annulled or widowed to 17.2. ' +
+          "If you are married or separated now and have a former spouse or partner, list them in 17.2 as well: DCSA's SF-86 guide says ex-spouses should be listed, and the online form (eApp) asks about them.",
+      },
+      { showIf: isOneOf('status', 'married', 'separated'), width: 'full' },
+    ),
     {
       kind: 'list',
       id: 'formerSpouses',
       label: '17.2 Former spouses or partners',
       itemLabel: 'former spouse or partner',
-      showIf: isOneOf('status', 'divorced', 'annulled', 'widowed'),
+      showIf: (ctx) => isOneOf('status', 'divorced', 'annulled', 'widowed')(ctx) || (isOneOf('status', 'married', 'separated')(ctx) && isYes('hasFormerSpouse')(ctx)),
       help: {
         form:
           'Complete the following if you selected "divorced/dissolved", "annulled", or "widowed". Provide information about any person from whom you are ' +

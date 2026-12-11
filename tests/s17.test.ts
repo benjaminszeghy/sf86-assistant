@@ -38,9 +38,15 @@ describe('Section 17', () => {
       'spouseEmail:na': true,
       spouseSeparated: 'no',
     };
-    const r = run({ ...base, ...spouse });
+    expect(run({ ...base, ...spouse }).issues.map((i) => i.path)).toEqual(['hasFormerSpouse']);
+    const r = run({ ...base, ...spouse, hasFormerSpouse: 'no' });
     expect(r.issues).toEqual([]);
     expect(r.status).toBe('done');
+  });
+
+  it('asks for former spouses when a married person was previously divorced', () => {
+    const r = run({ status: 'married', hasFormerSpouse: 'yes', hasCohabitant: 'no' });
+    expect(r.issues.some((i) => i.path === 'formerSpouses')).toBe(true);
   });
 
   it('asks for documentation only when the spouse was born abroad', () => {

@@ -2,6 +2,7 @@ import type { Condition, DateRangeValue, Field, SectionDef } from '../schema/typ
 import {
   address,
   apoPair,
+  followingList,
   hasChecked,
   isForeign,
   isOneOf,
@@ -323,6 +324,16 @@ export const s13A: SectionDef = {
               label: 'Provide the reason for leaving the employment activity.',
               showIf: hasEnded,
             },
+            followingList(
+              'incidentList',
+              [
+                'Fired',
+                'Quit after being told you would be fired',
+                'Left by mutual agreement following charges or allegations of misconduct',
+                'Left by mutual agreement following notice of unsatisfactory performance',
+              ],
+              { showIf: inLast7 },
+            ),
             {
               kind: 'yesno',
               id: 'incidentGate',
