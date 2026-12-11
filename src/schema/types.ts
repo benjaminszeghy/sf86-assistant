@@ -59,6 +59,8 @@ interface FieldBase {
 export interface TextField extends FieldBase {
   kind: 'text' | 'textarea' | 'email' | 'number' | 'money';
   placeholder?: string;
+  /** money/number only: offer the form's "Est." checkbox, stored as `${id}:est`. */
+  allowEst?: boolean;
 }
 
 /** U.S. Social Security Number: 9 digits, always sensitive. */
@@ -165,6 +167,8 @@ export interface ListField extends Omit<FieldBase, 'naLabel' | 'sensitive'> {
   kind: 'list';
   /** Singular noun for one entry, e.g. "residence", "foreign contact". */
   itemLabel: string;
+  /** Plural noun, when adding "s" is wrong (e.g. "countries"). */
+  itemLabelPlural?: string;
   fields: Field[];
   /** At least this many entries when the list is shown (default 1). */
   min?: number;

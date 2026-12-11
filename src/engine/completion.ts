@@ -169,7 +169,7 @@ function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: bo
           message:
             min === 1
               ? `Add at least one ${field.itemLabel}.`
-              : `Add ${min} ${field.itemLabel}s (${entries.length} so far).`,
+              : `Add ${min} ${field.itemLabelPlural ?? field.itemLabel + 's'} (${entries.length} so far).`,
         });
       }
       entries.forEach((entry, i) => {

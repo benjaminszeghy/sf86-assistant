@@ -106,6 +106,19 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
           disabled={disabled}
         />
       );
+      if (field.allowEst && (field.kind === 'money' || field.kind === 'number')) {
+        control = (
+          <div class="date-row">
+            {control}
+            <Check
+              label="Est."
+              checked={!!scope[`${field.id}:est`]}
+              disabled={disabled}
+              onChange={(on) => setValue([...path, `${field.id}:est`], on || undefined)}
+            />
+          </div>
+        );
+      }
       break;
     case 'textarea':
       control = <TextArea id={id} value={scope[field.id] as string} onChange={set} disabled={disabled} />;
@@ -459,6 +472,14 @@ function PhoneInput(props: { id: string; value?: PhoneValue; onChange: (v?: Phon
 
 /* ---------- repeatable entries ---------- */
 
+export function plural(field: ListField): string {
+  if (field.itemLabelPlural) return field.itemLabelPlural;
+  const w = field.itemLabel;
+  if (/[^aeiou]y$/i.test(w)) return w.slice(0, -1) + 'ies';
+  if (/(s|x|z|ch|sh)$/i.test(w)) return w + 'es';
+  return w + 's';
+}
+
 function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
   const entries = (env.ctx.scope[field.id] as Scope[] | undefined) ?? [];
   const listPath = [...env.path, field.id];
@@ -497,7 +518,7 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
         </h3>
         <HelpTip help={field.help} label={field.label} />
       </div>
-      {entries.length === 0 && <p class="empty">No {field.itemLabel}s yet.</p>}
+      {entries.length === 0 && <p class="empty">No {plural(field)} yet.</p>}
       <ol class="entries">
         {entries.map((entry, i) => {
           const eid = String(entry._id);

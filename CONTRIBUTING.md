@@ -17,6 +17,7 @@ Each SF-86 section is one TypeScript file in `src/sections/` that exports a `Sec
 - **Gates.** Yes/no questions that open entries use `gate(id, label, help)` and the entries use `showIf: isYes(id)`. Answering NO must leave nothing else required.
 - **Lists.** Every repeatable part of the form is a `list` with no `max` (unless the form fixes the number, like Section 16's three people). Give each list an `itemLabel` and a `summary` so collapsed cards read well, e.g. `joinSummary(rangeText(e.dates), nameText(e.name))`.
 - **Shared kits.** Use `name()`, `address()`, `apoPair()`, `phoneTrio()`, `daterange` fields with `precision: 'month'` and the `Est.`/`Present` built in, and `naLabel: "I don't know"` / `'Not applicable'` where the form offers those boxes.
+- **Amounts.** `{ kind: 'money', id, label, allowEst: true }` adds the form's "Est." box (stored as `"<id>:est"`). For irregular plurals set `itemLabelPlural` on lists (e.g. `'countries'`).
 - **At least one of.** A `group` with `requireAny: 'Provide at least one telephone number.'` counts as one required item answered by any of its children (Section 7's phones).
 - **Sensitive values.** SSNs use `kind: 'ssn'`. Passport, alien registration, naturalization and other document numbers get `sensitive: true`.
 - **Lookbacks.** Set `lookback` ("7 years", "10 years", "Ever") for the tab. Timeline sections add a `coverage` rule.
