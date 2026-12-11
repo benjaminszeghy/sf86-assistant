@@ -1,7 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import type { OverallProgress } from '../engine/completion';
 import { sections } from '../sections';
-import { buildExport, ImportError, parseImport, type AppState } from '../store/persistence';
+import { buildExport, ImportError, parseImport, stripSensitive, type AppState } from '../store/persistence';
 import { clearAll, replaceAnswers, updateSettings } from '../store/store';
 
 interface Props {
@@ -67,7 +67,19 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav }: Props) {
 
       <div class="top-actions">
         <label class={`trust ${trusted ? 'is-on' : ''}`} title="Allow SSNs and passport/document numbers to be entered and saved in this browser">
-          <input type="checkbox" checked={trusted} onChange={(e) => updateSettings({ trusted: (e.target as HTMLInputElement).checked })} />
+          <input
+            type="checkbox"
+            checked={trusted}
+            onChange={(e) => {
+              const box = e.target as HTMLInputElement;
+              const hasSensitive = JSON.stringify(stripSensitive(state.answers, sections)) !== JSON.stringify(state.answers);
+              if (!box.checked && hasSensitive && !window.confirm('Turning this off deletes the Social Security and passport/document numbers saved in this browser. Continue?')) {
+                box.checked = true;
+                return;
+              }
+              updateSettings({ trusted: box.checked });
+            }}
+          />
           <span class="trust-switch" aria-hidden="true" />
           <span>Trust this browser</span>
         </label>

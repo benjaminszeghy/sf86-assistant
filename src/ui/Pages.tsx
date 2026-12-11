@@ -12,13 +12,15 @@ export function PrivacyText() {
   return (
     <>
       <p>
-        <strong>Everything you type stays in this browser.</strong> SF86 Assistant has no server, no accounts and no analytics. Your answers
-        are saved in this browser's local storage on this device, and in any JSON file you choose to download.
+        <strong>Everything you type stays in this browser.</strong> SF86 Assistant has no server, no accounts, no cookies and no analytics. Your
+        answers are saved in this browser's local storage on this device, and in any JSON file you choose to download. The page's security policy
+        blocks it from sending data anywhere, and you can check that yourself (see About).
       </p>
       <p>
         <strong>SF-86 answers are sensitive.</strong> They can include your history, finances, health, relatives and foreign contacts. Anyone who
         uses this browser profile, or who gets a copy of your JSON file, can read them. Do not use a shared or public computer, keep downloaded
-        files somewhere safe, and use <em>Settings → Clear my data</em> when you are done.
+        files somewhere safe, and use <em>Settings → Clear my data</em> when you are done. Browser extensions you have installed can read any page
+        you open, this one included.
       </p>
       <p>
         <strong>Trust this browser</strong> (top bar) is off by default. While it is off, Social Security and passport/document number boxes
@@ -64,6 +66,32 @@ export function AboutPage() {
       </p>
       <p>
         Source code: <a href="https://github.com/benjaminszeghy/sf86-assistant">github.com/benjaminszeghy/sf86-assistant</a> (MIT license).
+      </p>
+      <h2>Check the privacy claims yourself</h2>
+      <ul>
+        <li>
+          <strong>Go offline.</strong> Once this page has loaded, turn off Wi-Fi. Everything keeps working, because nothing is sent or fetched.
+        </li>
+        <li>
+          <strong>Watch the network.</strong> Open your browser's developer tools (F12), choose the Network tab, and fill in a few sections. After
+          the page and its two files load, no requests appear.
+        </li>
+        <li>
+          <strong>Read the security policy.</strong> View the page source: its Content-Security-Policy says <code>connect-src 'none'</code> and{' '}
+          <code>default-src 'none'</code>, so the browser itself refuses any attempt to send data.
+        </li>
+        <li>
+          <strong>See what is stored.</strong> In developer tools, under Application → Local storage, there is one entry,{' '}
+          <code>sf86-assistant:v1</code>. <em>Clear my data</em> deletes it.
+        </li>
+        <li>
+          <strong>Match the code.</strong> The site is built from the public source by GitHub Actions. <code>SHA256SUMS.txt</code> next to this page
+          lists the hash of every file served, and the build is reproducible, so a developer can build the same commit and get the same hashes. The
+          steps are in <code>docs/PRIVACY.md</code> in the repository.
+        </li>
+      </ul>
+      <p class="muted">
+        The site is hosted on GitHub Pages. Like any web host, GitHub can see that your IP address loaded the page, but never what you type.
       </p>
     </article>
   );
