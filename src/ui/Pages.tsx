@@ -148,7 +148,8 @@ function ReviewFields({ fields, scope, section, all, trusted, asOf }: { fields: 
             </div>
           );
         }
-        const text = show(f, scope, trusted);
+        const est = (f.kind === 'money' || f.kind === 'number') && scope[`${f.id}:est`] ? ' (Est.)' : '';
+        const text = show(f, scope, trusted) + (show(f, scope, trusted) ? est : '');
         return (
           <div class="review-row">
             <dt>{f.label}</dt>

@@ -61,13 +61,22 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
   }
 
   if (field.kind === 'group') {
+    const anyMissing =
+      !!field.requireAny &&
+      env.showMissing &&
+      !field.fields.some((f) => f.kind !== 'info' && f.kind !== 'group' && f.kind !== 'list' && isVisible(f, ctx) && isAnswered(f, scope));
+    // Inside a requireAny group the children are individually optional.
+    const childFields = field.requireAny
+      ? field.fields.map((f) => (f.kind === 'info' || f.kind === 'group' || f.kind === 'list' ? f : { ...f, required: false, hideOptional: true }))
+      : field.fields;
     return (
-      <fieldset class="group">
+      <fieldset class={`group ${anyMissing ? 'is-missing' : ''}`}>
         <legend>
           {field.label} <HelpTip help={field.help} label={field.label} />
         </legend>
         {field.help?.note && <p class="group-note">{field.help.note}</p>}
-        <FieldList fields={field.fields} env={env} />
+        {field.requireAny && <p class={`group-note ${anyMissing ? 'missing-note' : ''}`}>{field.requireAny}</p>}
+        <FieldList fields={childFields as Field[]} env={env} />
       </fieldset>
     );
   }
@@ -97,6 +106,19 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
           disabled={disabled}
         />
       );
+      if (field.allowEst && (field.kind === 'money' || field.kind === 'number')) {
+        control = (
+          <div class="date-row">
+            {control}
+            <Check
+              label="Est."
+              checked={!!scope[`${field.id}:est`]}
+              disabled={disabled}
+              onChange={(on) => setValue([...path, `${field.id}:est`], on || undefined)}
+            />
+          </div>
+        );
+      }
       break;
     case 'textarea':
       control = <TextArea id={id} value={scope[field.id] as string} onChange={set} disabled={disabled} />;
@@ -198,7 +220,7 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
     <div class={`field w-${field.width ?? (composite ? 'full' : 'half')} ${missing ? 'is-missing' : ''} ${locked ? 'is-locked' : ''}`}>
       <div class="field-label" id={`${id}-label`}>
         {composite ? <span>{field.label}</span> : <label for={id}>{field.label}</label>}
-        {!required && <span class="optional">optional</span>}
+        {!required && !(field as { hideOptional?: boolean }).hideOptional && <span class="optional">optional</span>}
         <HelpTip help={field.help} label={field.label} />
       </div>
       {control}
@@ -450,6 +472,14 @@ function PhoneInput(props: { id: string; value?: PhoneValue; onChange: (v?: Phon
 
 /* ---------- repeatable entries ---------- */
 
+export function plural(field: ListField): string {
+  if (field.itemLabelPlural) return field.itemLabelPlural;
+  const w = field.itemLabel;
+  if (/[^aeiou]y$/i.test(w)) return w.slice(0, -1) + 'ies';
+  if (/(s|x|z|ch|sh)$/i.test(w)) return w + 'es';
+  return w + 's';
+}
+
 function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
   const entries = (env.ctx.scope[field.id] as Scope[] | undefined) ?? [];
   const listPath = [...env.path, field.id];
@@ -488,7 +518,7 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
         </h3>
         <HelpTip help={field.help} label={field.label} />
       </div>
-      {entries.length === 0 && <p class="empty">No {field.itemLabel}s yet.</p>}
+      {entries.length === 0 && <p class="empty">No {plural(field)} yet.</p>}
       <ol class="entries">
         {entries.map((entry, i) => {
           const eid = String(entry._id);
