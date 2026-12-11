@@ -2,7 +2,7 @@
  * Small helpers shared by Sections 25-29 only. Candidates for common.ts once
  * the foundation thread adopts them.
  */
-import type { ChoiceOption, Field, MultiField } from '../schema/types';
+import type { ChoiceOption, Field } from '../schema/types';
 import { formatStored } from '../engine/dates';
 import { address } from './common';
 
@@ -21,24 +21,9 @@ export function moneyText(v: unknown): string {
   return s ? `$${s.replace(/^\$/, '')}` : '';
 }
 
-/**
- * The form's "Est." box next to a dollar amount.
- * TODO(foundation): replace with an `allowEst` option on money fields.
- */
-export function estBox(id: string): MultiField {
-  return {
-    kind: 'checkboxes',
-    id: `${id}Est`,
-    label: 'Amount',
-    options: [{ value: 'est', label: 'Est.' }],
-    required: false,
-    width: 'third',
-  };
-}
-
-/** Dollar amount followed by its "Est." box. */
+/** Dollar amount with the form's "Est." box. */
 export function money(id: string, label: string, extra: Partial<Field> = {}): Field[] {
-  return [{ kind: 'money', id, label, width: 'half', ...extra } as Field, estBox(id)];
+  return [{ kind: 'money', id, label, width: 'half', allowEst: true, ...extra } as Field];
 }
 
 /** "Provide the address ... (Provide City and Country if outside the United States; otherwise, provide City, State and Zip Code)" */

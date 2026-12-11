@@ -254,14 +254,12 @@ export const s26: SectionDef = {
       summary: (e) => joinSummary(e.year as string, e.agency as string, optionLabel(FILE_PAY, e.failedTo), moneyText(e.amount)),
       fields: [
         { kind: 'radio', id: 'failedTo', label: 'Did you fail to file, pay as required, or both?', options: FILE_PAY, width: 'half' },
-        { kind: 'number', id: 'year', label: 'Provide the year you failed to file or pay your Federal, state, or other taxes', width: 'half' },
         {
-          kind: 'checkboxes',
-          id: 'yearEst',
-          label: 'Year',
-          options: [{ value: 'est', label: 'Est.' }],
-          required: false,
-          width: 'third',
+          kind: 'number',
+          id: 'year',
+          label: 'Provide the year you failed to file or pay your Federal, state, or other taxes',
+          width: 'half',
+          allowEst: true,
         },
         {
           kind: 'text',

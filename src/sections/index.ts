@@ -6,7 +6,16 @@
  */
 import type { SectionDef, SectionGroup } from '../schema/types';
 import { s01, s02, s03, s04 } from './s01-04-identity';
+import { s05 } from './s05-other-names';
+import { s06 } from './s06-identifying-info';
+import { s07 } from './s07-contact-info';
+import { s08 } from './s08-us-passport';
+import { s09 } from './s09-citizenship';
+import { s10 } from './s10-dual-citizenship';
 import { s11 } from './s11-residence';
+import { s20A } from './s20A-foreign-activities';
+import { s20B } from './s20B-foreign-business';
+import { s20C } from './s20C-foreign-travel';
 import { s25 } from './s25-investigations';
 import { s26 } from './s26-financial';
 import { s27 } from './s27-it-systems';
@@ -22,12 +31,12 @@ export const sections: SectionDef[] = [
   s02,
   s03,
   s04,
-  stub('5', 'Other Names Used', 'Identity', 'Ever'),
-  stub('6', 'Your Identifying Information', 'Identity'),
-  stub('7', 'Your Contact Information', 'Identity'),
-  stub('8', 'U.S. Passport Information', 'Identity'),
-  stub('9', 'Citizenship', 'Identity'),
-  stub('10', 'Dual/Multiple Citizenship & Foreign Passport Information', 'Identity', 'Ever'),
+  s05,
+  s06,
+  s07,
+  s08,
+  s09,
+  s10,
   s11,
   stub('12', 'Where You Went to School', 'History', '10 years'),
   stub('13A', 'Employment Activities', 'History', '10 years'),
@@ -39,9 +48,9 @@ export const sections: SectionDef[] = [
   stub('17', 'Marital/Relationship Status', 'Family and contacts'),
   stub('18', 'Relatives', 'Family and contacts'),
   stub('19', 'Foreign Contacts', 'Family and contacts', '7 years'),
-  stub('20A', 'Foreign Activities', 'Foreign activities', 'Ever'),
-  stub('20B', 'Foreign Business, Professional Activities, and Foreign Government Contacts', 'Foreign activities', '7 years'),
-  stub('20C', 'Foreign Travel', 'Foreign activities', '7 years'),
+  s20A,
+  s20B,
+  s20C,
   stub('21', 'Psychological and Emotional Health', 'Conduct, health and finances', 'Ever'),
   stub('22', 'Police Record', 'Conduct, health and finances', '7 years'),
   stub('23', 'Illegal Use of Drugs and Drug Activity', 'Conduct, health and finances', '7 years'),

@@ -61,3 +61,27 @@ describe('persistence', () => {
     expect(() => parseImport('not json')).toThrow(ImportError);
   });
 });
+
+describe('requireAny groups', () => {
+  const def = {
+    id: 'x',
+    title: 'X',
+    group: 'Identity' as const,
+    fields: [
+      {
+        kind: 'group' as const,
+        id: 'phones',
+        label: 'Phones',
+        requireAny: 'Provide at least one telephone number.',
+        fields: [
+          { kind: 'phone' as const, id: 'home', label: 'Home' },
+          { kind: 'phone' as const, id: 'work', label: 'Work' },
+        ],
+      },
+    ],
+  };
+  it('counts as one item answered by any child', () => {
+    expect(evaluateSection(def, {}, opts)).toMatchObject({ required: 1, answered: 0, status: 'not-started' });
+    expect(evaluateSection(def, { x: { work: { number: '555-1212' } } }, opts)).toMatchObject({ required: 1, answered: 1, status: 'done' });
+  });
+});
