@@ -7,6 +7,13 @@
 import type { SectionDef, SectionGroup } from '../schema/types';
 import { s01, s02, s03, s04 } from './s01-04-identity';
 import { s11 } from './s11-residence';
+import { s12 } from './s12-schools';
+import { s13A } from './s13a-employment';
+import { s13B } from './s13b-former-federal';
+import { s13C } from './s13c-employment-record';
+import { s14 } from './s14-selective-service';
+import { s15 } from './s15-military';
+import { s16 } from './s16-people';
 
 function stub(id: string, title: string, group: SectionGroup, lookback?: string): SectionDef {
   return { id, title, group, lookback, fields: [], draft: true };
@@ -24,13 +31,13 @@ export const sections: SectionDef[] = [
   stub('9', 'Citizenship', 'Identity'),
   stub('10', 'Dual/Multiple Citizenship & Foreign Passport Information', 'Identity', 'Ever'),
   s11,
-  stub('12', 'Where You Went to School', 'History', '10 years'),
-  stub('13A', 'Employment Activities', 'History', '10 years'),
-  stub('13B', 'Former Federal Service', 'History', 'Ever'),
-  stub('13C', 'Employment Record', 'History', '7 years'),
-  stub('14', 'Selective Service Record', 'History'),
-  stub('15', 'Military History', 'History', 'Ever'),
-  stub('16', 'People Who Know You Well', 'History', '7 years'),
+  s12,
+  s13A,
+  s13B,
+  s13C,
+  s14,
+  s15,
+  s16,
   stub('17', 'Marital/Relationship Status', 'Family and contacts'),
   stub('18', 'Relatives', 'Family and contacts'),
   stub('19', 'Foreign Contacts', 'Family and contacts', '7 years'),
