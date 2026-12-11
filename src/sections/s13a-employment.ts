@@ -93,7 +93,16 @@ export const s13A: SectionDef = {
       'Start with what you do now and work backward. Periods without a job count too: add them as "Unemployment". The timeline turns red ' +
       'wherever a month is not covered. Each military duty station is its own entry.',
   },
-  coverage: [{ list: 'activities', range: 'dates', years: 10, from18: { minYears: 2 }, label: 'Employment history' }],
+  coverage: [
+    {
+      list: 'activities',
+      range: 'dates',
+      years: 10,
+      from18: { minYears: 2 },
+      label: 'Employment history',
+      nested: [{ list: 'additionalPeriods', range: 'periodDates' }],
+    },
+  ],
   fields: [
     {
       kind: 'list',
@@ -261,7 +270,6 @@ export const s13A: SectionDef = {
               'employment as entries below).',
             note: 'Leave this empty if you worked here only once.',
           },
-          // TODO(foundation): these periods should count toward the 13A coverage timeline (nested ranges).
           summary: (e) => joinSummary(rangeText(e.periodDates), String(e.periodTitle ?? '')),
           fields: [
             { kind: 'daterange', id: 'periodDates', label: 'Dates', precision: 'month', allowPresent: false },

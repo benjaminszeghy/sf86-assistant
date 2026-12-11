@@ -33,9 +33,17 @@ export const s12: SectionDef = {
       'List every school you attended in the last 10 years, plus any school where you earned a degree or diploma more than 10 years ago. ' +
       'Unlike residences and jobs, school history does not have to be continuous.',
   },
-  // TODO(foundation): Section 12 has no continuity requirement on the form, so a gap-checking
-  // coverage rule would flag almost every applicant. An informational (no-gap-check) timeline
-  // kind would let us chart schools without marking the section "needs attention".
+  // Schooling need not be continuous, so the timeline is informational only.
+  coverage: [
+    {
+      list: 'schools',
+      range: 'dates',
+      years: 10,
+      label: 'Schools attended',
+      informational: true,
+      when: (ctx) => ctx.scope.attendedLast10 === 'yes' || ctx.scope.degreeOver10 === 'yes',
+    },
+  ],
   fields: [
     {
       kind: 'yesno',

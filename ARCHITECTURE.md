@@ -53,7 +53,7 @@ The progress bar weights each live section equally.
 
 ## Coverage (timelines)
 
-A section declares `coverage: [{ list, range, years, from18?, label }]`. The engine merges the entries' date ranges over the lookback window (today, or the planned submission date from Settings) and reports gaps. `from18` applies the form rule "do not list before your 18th birthday unless needed to show N years" using Section 2's date of birth. `SectionPage` draws one `Timeline` per rule automatically.
+A section declares `coverage: [{ list, range, years, from18?, label }]`. The engine merges the entries' date ranges over the lookback window (today, or the planned submission date from Settings) and reports gaps. `from18` applies the form rule "do not list before your 18th birthday unless needed to show N years" using Section 2's date of birth. `SectionPage` draws one `Timeline` per rule automatically. `informational: true` draws the chart without requiring continuity (Section 12); `nested: [{ list, range }]` also counts date ranges inside each entry (13A additional periods).
 
 ## Privacy
 

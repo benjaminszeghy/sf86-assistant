@@ -212,7 +212,7 @@ export function evaluateSection(
     const entries = (section[rule.list] as Scope[] | undefined) ?? [];
     const result = computeCoverage({ rule, entries, asOf: opts.asOf, dob });
     coverage.push(result);
-    if (entries.length && result.gaps.length) {
+    if (entries.length && result.gaps.length && !rule.informational) {
       tally.issues.push({
         path: rule.list,
         label: rule.label,

@@ -41,18 +41,21 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
   const years: number[] = [];
   for (let m = a; m <= b; m++) if (m % 12 === 0) years.push(m);
 
+  const info = !!result.rule.informational;
   const covered = span - result.gaps.reduce((n, g) => n + (g.end - g.start + 1), 0);
 
   return (
     <figure class="timeline">
       <figcaption>
         <span><strong>{result.rule.label}</strong>, {formatMonth(a)} to {formatMonth(b)}</span>
-        <span class={`tl-badge ${result.gaps.length ? 'bad' : result.segments.length ? 'good' : ''}`}>
+        <span class={`tl-badge ${info ? '' : result.gaps.length ? 'bad' : result.segments.length ? 'good' : ''}`}>
           {result.segments.length === 0
             ? 'No dates yet'
-            : result.gaps.length
-              ? `${result.gaps.length} gap${result.gaps.length === 1 ? '' : 's'}`
-              : 'Fully covered'}
+            : info
+              ? 'For reference: gaps are allowed'
+              : result.gaps.length
+                ? `${result.gaps.length} gap${result.gaps.length === 1 ? '' : 's'}`
+                : 'Fully covered'}
         </span>
         <span class="tl-pct">{Math.round((covered / span) * 100)}% of months covered</span>
       </figcaption>
@@ -65,7 +68,7 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
             </text>
           </g>
         ))}
-        {result.gaps.map((g) => (
+        {!info && result.gaps.map((g) => (
           <rect
             x={x(g.start)}
             y={PAD_TOP - 4}
@@ -85,7 +88,7 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
         ))}
         {placed.map((s) => (
           <g
-            class="tl-seg"
+            class={`tl-seg ${s.nested ? 'is-nested' : ''}`}
             tabIndex={0}
             role="button"
             aria-label={`${labelFor(s.index)}: ${formatMonth(s.start)} to ${s.present ? 'present' : formatMonth(s.end)}`}
@@ -99,7 +102,7 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
           </g>
         ))}
       </svg>
-      {result.gaps.length > 0 && (
+      {!info && result.gaps.length > 0 && (
         <ul class="tl-gaps">
           {result.gaps.map((g) => (
             <li>

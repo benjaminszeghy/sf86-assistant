@@ -86,3 +86,26 @@ describe('computeCoverage', () => {
     expect(r.complete).toBe(false);
   });
 });
+
+describe('coverage options', () => {
+  it('counts nested ranges as coverage', () => {
+    const r = computeCoverage({
+      rule: { ...rule, nested: [{ list: 'extra', range: 'd' }] },
+      asOf,
+      entries: [
+        { _id: 'a', dates: { from: '2021-01', present: true }, extra: [{ _id: 'n', d: { from: '2017-01', to: '2020-12' } }] },
+      ],
+    });
+    expect(r.gaps).toEqual([]);
+    expect(r.segments.some((s) => s.nested)).toBe(true);
+  });
+  it('informational rules are complete with any dates', () => {
+    const r = computeCoverage({
+      rule: { ...rule, informational: true },
+      asOf,
+      entries: [{ _id: 'a', dates: { from: '2024-01', present: true } }],
+    });
+    expect(r.gaps.length).toBe(1);
+    expect(r.complete).toBe(true);
+  });
+});

@@ -243,6 +243,7 @@ main { flex: 1; min-width: 0; padding: 20px 28px 60px; max-width: 980px; }
 .tl-gap { fill: rgba(192, 54, 44, 0.16); stroke: var(--bad); stroke-dasharray: 4 3; cursor: pointer; }
 .tl-gap:hover, .tl-gap:focus { fill: rgba(192, 54, 44, 0.3); }
 .tl-seg rect { fill: #4f86d6; cursor: pointer; }
+.tl-seg.is-nested rect { fill: #8fb3e6; }
 .tl-seg:hover rect, .tl-seg:focus rect { fill: #1f5fbf; }
 .tl-gaps { margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--bad); }
 .tl-gaps li { margin: 4px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

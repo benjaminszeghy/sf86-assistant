@@ -9,6 +9,8 @@ export interface Segment {
   /** Inclusive. */
   end: MonthIndex;
   present: boolean;
+  /** Came from a nested range (e.g. an additional period with the same employer). */
+  nested?: boolean;
 }
 
 export interface Span {
@@ -65,21 +67,25 @@ export function computeCoverage({ rule, entries, asOf, dob }: CoverageInput): Co
   const segments: Segment[] = [];
   const invalid: number[] = [];
 
-  entries.forEach((entry, index) => {
-    const r = (entry[rule.range] ?? {}) as DateRangeValue;
+  const toSegment = (r: DateRangeValue, index: number, entryId: string): Segment | undefined => {
     const start = toMonth(r.from);
     const end = r.present ? windowEnd : toMonth(r.to);
-    if (start === undefined || end === undefined || end < start) {
-      invalid.push(index);
-      return;
+    if (start === undefined || end === undefined || end < start) return undefined;
+    return { index, entryId, start, end, present: !!r.present };
+  };
+
+  entries.forEach((entry, index) => {
+    const entryId = String(entry._id ?? index);
+    const seg = toSegment((entry[rule.range] ?? {}) as DateRangeValue, index, entryId);
+    if (seg) segments.push(seg);
+    else invalid.push(index);
+    for (const n of rule.nested ?? []) {
+      const kids = (entry[n.list] as Scope[] | undefined) ?? [];
+      for (const kid of kids) {
+        const s2 = toSegment((kid[n.range] ?? {}) as DateRangeValue, index, entryId);
+        if (s2) segments.push({ ...s2, nested: true });
+      }
     }
-    segments.push({
-      index,
-      entryId: String(entry._id ?? index),
-      start,
-      end,
-      present: !!r.present,
-    });
   });
 
   // Walk month by month over the window; windows are at most a few hundred months.
@@ -117,6 +123,6 @@ export function computeCoverage({ rule, entries, asOf, dob }: CoverageInput): Co
     gaps: realGaps,
     overlaps,
     invalid,
-    complete: realGaps.length === 0 && segments.length > 0,
+    complete: rule.informational ? segments.length > 0 : realGaps.length === 0 && segments.length > 0,
   };
 }

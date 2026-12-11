@@ -218,6 +218,16 @@ export interface CoverageRule {
   when?: Condition;
   /** Label for the timeline chart, e.g. "Residence history". */
   label: string;
+  /**
+   * Draw the timeline but do not require continuous coverage: gaps are shown
+   * but never mark the section "needs attention" (Section 12, schools).
+   */
+  informational?: boolean;
+  /**
+   * Extra date ranges nested inside each entry that also count as coverage,
+   * e.g. 13A's "additional periods with this employer".
+   */
+  nested?: { list: string; range: string }[];
 }
 
 export type SectionGroup =
