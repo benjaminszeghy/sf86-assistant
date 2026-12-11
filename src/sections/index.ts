@@ -7,6 +7,9 @@
 import type { SectionDef, SectionGroup } from '../schema/types';
 import { s01, s02, s03, s04 } from './s01-04-identity';
 import { s11 } from './s11-residence';
+import { s20A } from './s20A-foreign-activities';
+import { s20B } from './s20B-foreign-business';
+import { s20C } from './s20C-foreign-travel';
 
 function stub(id: string, title: string, group: SectionGroup, lookback?: string): SectionDef {
   return { id, title, group, lookback, fields: [], draft: true };
@@ -34,9 +37,9 @@ export const sections: SectionDef[] = [
   stub('17', 'Marital/Relationship Status', 'Family and contacts'),
   stub('18', 'Relatives', 'Family and contacts'),
   stub('19', 'Foreign Contacts', 'Family and contacts', '7 years'),
-  stub('20A', 'Foreign Activities', 'Foreign activities', 'Ever'),
-  stub('20B', 'Foreign Business, Professional Activities, and Foreign Government Contacts', 'Foreign activities', '7 years'),
-  stub('20C', 'Foreign Travel', 'Foreign activities', '7 years'),
+  s20A,
+  s20B,
+  s20C,
   stub('21', 'Psychological and Emotional Health', 'Conduct, health and finances', 'Ever'),
   stub('22', 'Police Record', 'Conduct, health and finances', '7 years'),
   stub('23', 'Illegal Use of Drugs and Drug Activity', 'Conduct, health and finances', '7 years'),
