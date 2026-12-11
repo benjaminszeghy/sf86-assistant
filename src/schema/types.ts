@@ -59,6 +59,8 @@ interface FieldBase {
 export interface TextField extends FieldBase {
   kind: 'text' | 'textarea' | 'email' | 'number' | 'money';
   placeholder?: string;
+  /** money/number only: offer the form's "Est." checkbox, stored as `${id}:est`. */
+  allowEst?: boolean;
 }
 
 /** U.S. Social Security Number: 9 digits, always sensitive. */
@@ -152,6 +154,12 @@ export interface InfoField extends Omit<FieldBase, 'required' | 'naLabel' | 'sen
 export interface GroupField extends Omit<FieldBase, 'naLabel' | 'sensitive'> {
   kind: 'group';
   fields: Field[];
+  /**
+   * "At least one of these" (e.g. Section 7's three phone numbers). The group
+   * counts as one required item, answered when any visible child is answered;
+   * its children are not required individually. Message shown when empty.
+   */
+  requireAny?: string;
 }
 
 /** Repeatable entries: unlimited add / remove / reorder. Value: Scope[] with `_id`. */
@@ -159,6 +167,8 @@ export interface ListField extends Omit<FieldBase, 'naLabel' | 'sensitive'> {
   kind: 'list';
   /** Singular noun for one entry, e.g. "residence", "foreign contact". */
   itemLabel: string;
+  /** Plural noun, when adding "s" is wrong (e.g. "countries"). */
+  itemLabelPlural?: string;
   fields: Field[];
   /** At least this many entries when the list is shown (default 1). */
   min?: number;
