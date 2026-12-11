@@ -152,6 +152,12 @@ export interface InfoField extends Omit<FieldBase, 'required' | 'naLabel' | 'sen
 export interface GroupField extends Omit<FieldBase, 'naLabel' | 'sensitive'> {
   kind: 'group';
   fields: Field[];
+  /**
+   * "At least one of these" (e.g. Section 7's three phone numbers). The group
+   * counts as one required item, answered when any visible child is answered;
+   * its children are not required individually. Message shown when empty.
+   */
+  requireAny?: string;
 }
 
 /** Repeatable entries: unlimited add / remove / reorder. Value: Scope[] with `_id`. */

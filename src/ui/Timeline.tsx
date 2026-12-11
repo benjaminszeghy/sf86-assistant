@@ -46,7 +46,7 @@ export function Timeline({ result, labelFor, onGap, onSegment }: Props) {
   return (
     <figure class="timeline">
       <figcaption>
-        <strong>{result.rule.label}</strong>: {formatMonth(a)} to {formatMonth(b)}
+        <span><strong>{result.rule.label}</strong>, {formatMonth(a)} to {formatMonth(b)}</span>
         <span class={`tl-badge ${result.gaps.length ? 'bad' : result.segments.length ? 'good' : ''}`}>
           {result.segments.length === 0
             ? 'No dates yet'

@@ -138,6 +138,21 @@ function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: bo
     const here = path ? `${path}.${field.id}` : field.id;
 
     if (field.kind === 'group') {
+      if (field.requireAny) {
+        const kids = field.fields.filter(
+          (f) => f.kind !== 'info' && f.kind !== 'group' && f.kind !== 'list' && isVisible(f, ctx),
+        );
+        const any = kids.some((f) => isAnswered(f, ctx.scope));
+        if (kids.some((f) => ctx.scope[f.id] !== undefined)) tally.touched = true;
+        tally.required += 1;
+        if (any) tally.answered += 1;
+        else tally.issues.push({ path: here, label: field.label, message: 'Not answered yet.' });
+        for (const f of kids) {
+          const problem = validate(f, ctx.scope);
+          if (problem) tally.issues.push({ path: path ? `${path}.${f.id}` : f.id, label: f.label, message: problem });
+        }
+        continue;
+      }
       walk(field.fields, ctx, path, tally, trusted);
       continue;
     }
