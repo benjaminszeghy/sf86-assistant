@@ -83,6 +83,7 @@ export function App() {
               key={def.id}
               def={def}
               report={reports[def.id]}
+              reports={reports}
               all={state.answers}
               asOf={asOf}
               trusted={trusted}

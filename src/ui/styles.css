@@ -286,3 +286,20 @@ main { flex: 1; min-width: 0; padding: 20px 28px 60px; max-width: 980px; }
   .section-page { border: 0; padding: 0; }
   .review-section { break-inside: avoid-page; }
 }
+
+/* history overview */
+.overview { margin-top: 8px; }
+.ov-label { font-size: 13px; fill: var(--ink); }
+.ov-label.is-current { font-weight: 700; fill: var(--accent); }
+.ov-lane { fill: #f1f4f8; }
+.ov-seg { fill: #4f86d6; }
+.ov-12 { fill: #7a9e4a; }
+.ov-13A { fill: #8a63c9; }
+.history-toggle { margin: -8px 0 16px; }
+
+/* research background */
+.background { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.bg-guidelines { margin: 0 0 6px; font-size: 0.85rem; font-weight: 600; color: #123f80; }
+.bg-tips { margin: 2px 0 6px; padding-left: 18px; }
+.bg-tips li { margin-bottom: 3px; }
+.bg-sources { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); }
