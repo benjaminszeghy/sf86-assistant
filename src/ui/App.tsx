@@ -175,6 +175,12 @@ export function App() {
           <p class="disclaimer no-print">
             Not affiliated with OPM or DCSA. Not legal advice. Based on the SF-86 Revised November 2016 (OMB No. 3206-0005).
           </p>
+          <p class="credit no-print">
+            Made by Benny Szeghy ·{' '}
+            <a href="https://bennyszeghy.com" target="_blank" rel="noopener noreferrer">bennyszeghy.com</a> ·{' '}
+            <a href="https://github.com/benjaminszeghy" target="_blank" rel="noopener noreferrer">GitHub</a> ·{' '}
+            <a href="https://github.com/benjaminszeghy/sf86-assistant" target="_blank" rel="noopener noreferrer">Source code</a>
+          </p>
         </main>
       </div>
       {!state.settings.noticeSeen && <PrivacyNotice />}

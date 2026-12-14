@@ -1,0 +1,28 @@
+# SF86 Assistant
+
+> Free, open-source web app for preparing answers to the SF-86, Questionnaire for National Security Positions (Standard Form 86, Revised November 2016, OMB No. 3206-0005), the form used for U.S. security clearance background investigations. It runs entirely in the browser: no server, no account, no analytics, and nothing is uploaded.
+
+- App: https://benjaminszeghy.github.io/sf86-assistant/
+- Source code (MIT license): https://github.com/benjaminszeghy/sf86-assistant
+- Author: Benny Szeghy (https://bennyszeghy.com, https://github.com/benjaminszeghy)
+
+## What it does
+
+- Organized like the form: one tab per SF-86 section, each with a status (not started, in progress, done, needs attention) and an overall progress bar.
+- Lookback timelines: residence, school and employment history are drawn over the required lookback period (for example 10 years of residences), with gaps highlighted and one click to add an entry for a gap.
+- The form's own instructions quoted inline for each section and many fields, plus plain-language notes.
+- Unlimited entries wherever the form repeats (residences, employers, relatives, references, foreign contacts, foreign travel and more).
+- Tools across sections: notes and mark-for-later flags on any question, a Contacts page listing everyone named in the form, consistency checks (such as a reference who is also listed as a relative), a documents-to-gather checklist, and copy buttons for typing answers into e-App (the government's official submission system).
+
+## Privacy
+
+- Answers autosave only to the browser's local storage and can be downloaded or uploaded as a JSON file.
+- The page's Content-Security-Policy (connect-src 'none', default-src 'none') makes the browser block any network request from the app.
+- Social Security and passport/document numbers stay disabled unless the user turns on "Trust this browser".
+- Details: https://github.com/benjaminszeghy/sf86-assistant/blob/main/docs/PRIVACY.md
+
+## Good to know
+
+- SF86 Assistant is not affiliated with OPM, DCSA or any government agency. It does not submit anything and is not legal advice. The official form is submitted through e-App, as directed by the applicant's security office.
+- It follows the SF-86 Revised November 2016 (OMB No. 3206-0005).
+- Who it's for: anyone asked to complete an SF-86 for a U.S. federal job, military service or contractor position needing a security clearance, who wants to gather and check answers before entering them in e-App.

@@ -4,13 +4,108 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="description" content="SF86 Assistant: prepare your SF-86 answers section by section, privately in your browser." />
+    <title>SF86 Assistant: free, private SF-86 prep tool (Questionnaire for National Security Positions)</title>
+    <meta
+      name="description"
+      content="Free, open-source helper for filling out the SF-86 security clearance questionnaire. Organized like the form, with lookback timelines, gap checks and the form's own instructions. Runs entirely in your browser: no accounts, nothing uploaded."
+    />
+    <meta name="author" content="Benny Szeghy" />
+    <link rel="canonical" href="https://benjaminszeghy.github.io/sf86-assistant/" />
     <link rel="icon" href="data:," />
-    <title>SF86 Assistant</title>
+
+    <!-- Link previews (Open Graph, X/Twitter). These are only read by the sites that build the preview; the page itself loads nothing. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SF86 Assistant" />
+    <meta property="og:title" content="SF86 Assistant: free, private SF-86 prep tool" />
+    <meta
+      property="og:description"
+      content="Prepare your SF-86 answers section by section, with lookback timelines and gap checks. Everything stays in your browser."
+    />
+    <meta property="og:url" content="https://benjaminszeghy.github.io/sf86-assistant/" />
+    <meta property="og:image" content="https://benjaminszeghy.github.io/sf86-assistant/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SF86 Assistant: prepare your SF-86, privately in your browser" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SF86 Assistant: free, private SF-86 prep tool" />
+    <meta
+      name="twitter:description"
+      content="Prepare your SF-86 answers section by section, with lookback timelines and gap checks. Everything stays in your browser."
+    />
+    <meta name="twitter:image" content="https://benjaminszeghy.github.io/sf86-assistant/og-image.png" />
+
+    <!-- Structured data for search engines. A JSON data block, never executed, so the CSP's script-src 'self' still holds. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SF86 Assistant",
+        "alternateName": ["SF-86 Assistant", "SF86 prep tool"],
+        "url": "https://benjaminszeghy.github.io/sf86-assistant/",
+        "description": "Free, open-source helper for preparing answers to the SF-86, Questionnaire for National Security Positions. Organized like the form, with lookback timelines, gap checks, the form's own instructions and consistency checks. Runs entirely in the browser with no accounts and no server.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/benjaminszeghy/sf86-assistant",
+        "image": "https://benjaminszeghy.github.io/sf86-assistant/og-image.png",
+        "keywords": "SF-86, SF86, security clearance, Questionnaire for National Security Positions, e-App, background investigation",
+        "author": {
+          "@type": "Person",
+          "name": "Benny Szeghy",
+          "url": "https://bennyszeghy.com",
+          "sameAs": ["https://github.com/benjaminszeghy"]
+        }
+      }
+    </script>
   </head>
   <body>
     <!-- spellcheck off: some browsers (Chrome "enhanced spell check", Edge Editor) send typed text to their servers. -->
-    <div id="app" spellcheck="false"></div>
+    <div id="app" spellcheck="false">
+      <!--
+        Plain-HTML description of the tool for search engines, AI crawlers that don't run JavaScript, and
+        visitors with JavaScript off. src/main.tsx clears it before the app renders. Keep it in sync with
+        README.md and public/llms.txt.
+      -->
+      <article class="static-intro">
+        <h1>SF86 Assistant</h1>
+        <p>
+          A free, open-source helper for preparing the <strong>SF-86, Questionnaire for National Security Positions</strong> (Standard Form 86,
+          Revised November 2016, OMB No. 3206-0005), the form used for U.S. security clearance background investigations.
+        </p>
+        <p>SF86 Assistant needs JavaScript. If you see this text, the app is still loading or JavaScript is turned off.</p>
+        <h2>What it does</h2>
+        <ul>
+          <li><strong>Organized like the form.</strong> One tab per SF-86 section, with a status for each and an overall progress bar.</li>
+          <li>
+            <strong>Lookback timelines.</strong> Residence, school and employment history are drawn over the required lookback period, with gaps
+            highlighted so you can fill them.
+          </li>
+          <li><strong>The form's own instructions, inline,</strong> quoted next to each section and many fields, with plain-language notes.</li>
+          <li><strong>Unlimited entries</strong> wherever the form repeats: residences, jobs, relatives, foreign contacts, travel and more.</li>
+          <li>
+            <strong>Checks across sections:</strong> notes and mark-for-later flags, a page of everyone you named, consistency checks, a
+            documents-to-gather checklist, and copy buttons for typing answers into e-App.
+          </li>
+        </ul>
+        <h2>Private by design</h2>
+        <p>
+          There is no server, no account and no analytics. Answers are saved only in your own browser's local storage and can be downloaded as a
+          file. The page's security policy blocks it from sending any data over the network.
+        </p>
+        <p>
+          SF86 Assistant is not affiliated with OPM, DCSA or any government agency. It does not submit anything and is not legal advice. Always
+          follow the official form and your security office's instructions.
+        </p>
+        <p>
+          Made by Benny Szeghy: <a href="https://bennyszeghy.com">bennyszeghy.com</a> ·
+          <a href="https://github.com/benjaminszeghy">GitHub</a> ·
+          <a href="https://github.com/benjaminszeghy/sf86-assistant">Source code</a> (MIT license)
+        </p>
+      </article>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

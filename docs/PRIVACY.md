@@ -29,6 +29,7 @@ Spellcheck is turned off, because some browsers' enhanced spellcheck sends typed
 3. **Automated checks** on every push and pull request:
    - `tests/privacy.test.ts` fails if any source file uses a network API (`fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`, …), `innerHTML`, `eval` or a remote import, and tests that sensitive numbers are forgotten when trust is turned off.
    - `scripts/check-dist.mjs` fails the deploy if the built page lost its CSP, loads anything from another origin, or contains a network API, then writes `SHA256SUMS.txt`.
+     The only outside URLs `index.html` may contain are plain `<a>` links (which open only when clicked), the canonical link to the live site (never fetched by browsers), and the search-engine metadata (Open Graph tags and the `application/ld+json` block, which are read by crawlers and link-preview services, never loaded or executed by the page). Any other inline `<script>` fails the check.
 4. **Pinned build pipeline.** GitHub Actions are pinned to commit SHAs, `npm ci` installs exactly what `package-lock.json` lists (with integrity hashes), and only the deploy job can publish.
 
 ## Verify it yourself

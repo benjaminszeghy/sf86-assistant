@@ -13,6 +13,8 @@ A free, open-source helper for preparing the **SF-86, Questionnaire for National
 
 SF86 Assistant is not affiliated with OPM or DCSA, does not submit anything, and is not legal advice. Always follow the official form and your security office's instructions.
 
+Made by Benny Szeghy: [bennyszeghy.com](https://bennyszeghy.com) · [GitHub](https://github.com/benjaminszeghy)
+
 ## Develop
 
 ```sh
@@ -24,6 +26,12 @@ npm run check:privacy  # after build: CSP, no outside resources, no network APIs
 ```
 
 Pushing to `main` runs the tests and deploys to GitHub Pages.
+
+### Search and AI discoverability
+
+`index.html` carries the page title, description, canonical URL, Open Graph/X preview tags and a schema.org `WebApplication` JSON-LD block, plus a plain-HTML description of the tool inside `#app` for crawlers that don't run JavaScript (`src/main.tsx` clears it before rendering). `public/` holds `sitemap.xml`, `llms.txt` (a summary for AI assistants) and `og-image.png` (the link-preview card). Keep the static description, `llms.txt` and this README in step when features change.
+
+`robots.txt` only counts at the root of a domain (`benjaminszeghy.github.io/robots.txt`), which this project site doesn't control, so there is none here; with no robots.txt, every crawler is allowed.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the app is put together and [CONTRIBUTING.md](CONTRIBUTING.md) for how to add or change a form section.
 

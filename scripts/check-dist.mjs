@@ -33,8 +33,20 @@ else {
   }
   if (/https?:|\*|'unsafe-/.test(csp)) fail(`CSP allows other origins or unsafe sources: ${csp}`);
 }
-for (const [, attr, url] of html.matchAll(/\b(src|href)="([^"]*)"/g)) {
-  if (!(url.startsWith('/sf86-assistant/') || url.startsWith('data:'))) fail(`index.html ${attr}="${url}" is not a local file.`);
+// Plain <a> links (in the static description for crawlers) only navigate when clicked, and the
+// canonical link is never fetched, so those two may point elsewhere; every other src/href must be local.
+const LIVE = 'https://benjaminszeghy.github.io/sf86-assistant/';
+for (const [tag, name] of html.matchAll(/<([a-z]+)\b[^>]*>/gi)) {
+  for (const [, attr, url] of tag.matchAll(/\b(src|href)="([^"]*)"/g)) {
+    if (url.startsWith('/sf86-assistant/') || url.startsWith('data:')) continue;
+    if (name.toLowerCase() === 'a' && attr === 'href' && url.startsWith('https://')) continue;
+    if (name.toLowerCase() === 'link' && /\brel="canonical"/.test(tag) && url === LIVE) continue;
+    fail(`index.html <${name} ${attr}="${url}"> is not a local file.`);
+  }
+}
+// Structured data must stay a non-executed data block.
+for (const [, type] of html.matchAll(/<script\b([^>]*)>/gi)) {
+  if (!/\bsrc="\/sf86-assistant\//.test(type) && !/type="application\/ld\+json"/.test(type)) fail(`index.html has an inline script: <script${type}>.`);
 }
 if (/<iframe|<object|<embed/i.test(html)) fail('index.html embeds other content.');
 

@@ -3,6 +3,8 @@ import { App } from './ui/App';
 import './ui/styles.css';
 
 const root = document.getElementById('app')!;
+// index.html ships a plain-HTML description of the tool inside #app for crawlers and no-JS visitors; the app replaces it.
+root.replaceChildren();
 
 if (window.top !== window.self) {
   // Never run inside another site's frame: that page could overlay or mimic the app.
