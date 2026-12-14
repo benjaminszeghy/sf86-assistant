@@ -22,7 +22,7 @@ const dateText = (v: unknown) => {
 /** Counselor or treatment provider used by 24.2 (b) and 24.3. */
 function provider(): Field[] {
   return [
-    name('providerName', 'Provide the name of the individual counselor or treatment provider.'),
+    name('providerName', 'Provide the name of the individual counselor or treatment provider.', { role: 'Alcohol counselor or treatment provider' }),
     address('providerAddress', 'Provide the full address of the counseling/treatment provider.', {
       help: { form: `Provide the full address of the counseling/treatment provider. ${ADDRESS_HELP}` },
     }),
@@ -169,7 +169,7 @@ export const s24: SectionDef = {
           showIf: isYes('has24_4'),
           summary: (e) => joinSummary(rangeText(e.dates), nameText(e.providerName), String(e.agencyName ?? '')),
           fields: [
-            name('providerName', 'Provide the name of individual counselor or treatment provider.'),
+            name('providerName', 'Provide the name of individual counselor or treatment provider.', { role: 'Alcohol counselor or treatment provider' }),
             address('providerAddress', 'Provide the full address of the counseling/treatment provider.', {
               help: { form: `Provide the full address of the counseling/treatment provider. ${ADDRESS_HELP}` },
             }),

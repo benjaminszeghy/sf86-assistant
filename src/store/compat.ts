@@ -65,11 +65,11 @@ export function forEachScope(answers: Answers, sectionId: string, path: string[]
   visit(answers[sectionId], path);
 }
 
-/** Rename a field, carrying its ":na", ":est" and ":legacy" companions. Idempotent. */
+/** Rename a field, carrying its ":na", ":est", ":note" and ":legacy" companions. Idempotent. */
 export function renameField(answers: Answers, sectionId: string, path: string[], newId: string): Answers {
   const oldId = path[path.length - 1];
   forEachScope(answers, sectionId, path, (scope) => {
-    for (const suffix of ['', ':na', ':est', ':legacy']) {
+    for (const suffix of ['', ':na', ':est', ':note', ':legacy']) {
       if (scope[oldId + suffix] === undefined) continue;
       if (scope[newId + suffix] === undefined) scope[newId + suffix] = scope[oldId + suffix];
       delete scope[oldId + suffix];
@@ -217,7 +217,8 @@ export function schemaProblems(answers: Answers, sections: SectionDef[]): string
 function checkScope(scope: Scope, fields: Field[], path: string, problems: string[]) {
   const byId = new Map(scopeFields(fields).map((f) => [f.id, f]));
   for (const [key, v] of Object.entries(scope)) {
-    if (key === '_id') continue;
+    // App metadata, not answers: entry ids and notes (src/store/notes.ts).
+    if (key === '_id' || key === '_note') continue;
     const [id, suffix] = key.split(':');
     const f = byId.get(id);
     const here = `${path}.${key}`;
@@ -228,6 +229,7 @@ function checkScope(scope: Scope, fields: Field[], path: string, problems: strin
     if (suffix !== undefined) {
       if (suffix === 'na' && 'naLabel' in f && f.naLabel) continue;
       if (suffix === 'est' && 'allowEst' in f && f.allowEst) continue;
+      if (suffix === 'note') continue;
       problems.push(`${here}: unexpected companion key`);
       continue;
     }

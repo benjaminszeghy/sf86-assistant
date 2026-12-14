@@ -48,7 +48,7 @@ function professionalAndFacility(prefix: 'pro' | 'diag'): Field[] {
       ? 'Provide the name of the health care professional who diagnosed you, or is currently treating you for such diagnosis, or with whom you have discussed such condition.'
       : 'Provide the name of the health care professional.';
   return [
-    name(`${prefix}Name`, 'Name of the health care professional', { help: { form: proLabel } }),
+    name(`${prefix}Name`, 'Name of the health care professional', { help: { form: proLabel }, role: 'Health care professional', contactFields: [`${prefix}Phone`, `${prefix}Address`] }),
     {
       kind: 'phone',
       id: `${prefix}Phone`,
@@ -281,7 +281,7 @@ export const s21: SectionDef = {
           showIf: (ctx) => ctx.scope.has21D === 'yes' && ctx.scope.inTreatment === 'yes',
           summary: (e) => joinSummary(nameText(e.proName), placeText(e.proAddress)),
           fields: [
-            name('proName', 'Provide the name of the health care professional providing such treatment.'),
+            name('proName', 'Provide the name of the health care professional providing such treatment.', { role: 'Health care professional' }),
             address('proAddress', 'Provide the address of the health care professional.', {
               help: { form: `Provide the address of the health care professional. ${ADDRESS_HELP}` },
             }),

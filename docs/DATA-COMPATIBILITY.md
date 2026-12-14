@@ -24,6 +24,7 @@ People fill in the SF-86 over days or weeks. Their answers live in this browser'
 
 - `answers[sectionId][fieldId]`. Groups don't add a level. Lists are arrays of entries, each with a stable `_id`.
 - Companion keys sit beside a field: `"<id>:na"` (the Not applicable / I don't know box), `"<id>:est"` (Est. on amounts), and `"<id>:legacy"` (see below).
+- App metadata lives beside answers too: `"<id>:note"` and `"_note"` hold notes and flags (`src/store/notes.ts`), and `_id` identifies list entries. Keys starting with `_` and companion keys are never answers.
 - `localStorage` uses the key `sf86-assistant:v1` and the same `schemaVersion` + `answers` shape. **Never change that key**, even when the schema version changes; the version inside the data is what matters.
 
 ## What happens when data is loaded
@@ -34,6 +35,15 @@ Both `loadState` (localStorage) and `parseImport` (uploaded file) run the same p
 2. **Migrate** (`compat.ts`, `MIGRATIONS`). Each migration upgrades one version to the next. They run in order from the data's version to `SCHEMA_VERSION`.
 3. **Conform** (`conformAnswers`). Protects the renderer from anything the migrations missed. A value whose shape doesn't fit its field's kind is moved aside to `"<id>:legacy"`: it is kept in storage and downloads but never shown, so a later migration can still rescue it. Numbers in text fields become strings. List entries without a unique `_id` get one. Unknown sections and keys are kept untouched, so data from a newer version survives a round trip through an older one.
 4. If reading `localStorage` fails for any reason, the raw text is copied to a backup key first, so the next autosave can't destroy it.
+
+## Designing for forward compatibility
+
+Older copies of the app keep running in open tabs, and their autosave writes over newer data. Everything new should survive that:
+
+- **Answers.** Unknown sections and keys are kept as they are (step 3 above), so new fields, companion keys (`"<id>:<suffix>"`) and `_`-prefixed metadata survive an older version. Put new per-question data there, as notes do.
+- **Settings.** Every reader spreads the stored settings object, so unknown settings keys survive too. Add new preferences as optional settings keys, never as new top-level keys in storage (an older version would drop those).
+- **Files.** Downloads carry `answers` whole and a small `settings` object (`asOf`, `gathered`). Add new settings to `exportSettings` and accept them defensively in `parseImport`.
+- **Readers** of new data must treat any value as possibly missing or malformed (see `readNote`).
 
 ## Changing the schema
 

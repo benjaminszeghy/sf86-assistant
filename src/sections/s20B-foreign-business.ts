@@ -64,7 +64,7 @@ export const s20B: SectionDef = {
       showIf: isYes('hasAdvice'),
       summary: (e) => joinSummary(str(e.organization), rangeText(e.dates)),
       fields: [
-        name('name', 'Provide the name of the individual to whom advice or support was provided.'),
+        name('name', 'Provide the name of the individual to whom advice or support was provided.', { role: 'Foreign national you advised or supported' }),
         { kind: 'text', id: 'organization', label: 'Provide the name of the foreign organization or foreign business with whom the individual is associated.', width: 'full' },
         { kind: 'country', id: 'country', label: 'Provide the country of origin for the organization or business.', width: 'half' },
         { kind: 'textarea', id: 'description', label: 'Provide a description of advice/support provided.' },
@@ -86,7 +86,7 @@ export const s20B: SectionDef = {
       showIf: isYes('hasGovRequest'),
       summary: (e) => joinSummary(str(e.agency), str(e.country), dateText(e.date)),
       fields: [
-        name('official', 'Provide the name of the government official.'),
+        name('official', 'Provide the name of the government official.', { role: 'Foreign government official' }),
         { kind: 'text', id: 'agency', label: 'Provide the name of the agency.', width: 'half' },
         { kind: 'country', id: 'country', label: 'Provide the country with which the government official or agency is affiliated.', width: 'half' },
         { kind: 'date', id: 'date', label: 'Provide the date of the request. (Month/Year)', precision: 'month' },
@@ -107,7 +107,7 @@ export const s20B: SectionDef = {
       showIf: isYes('hasJobOffer'),
       summary: (e) => joinSummary(nameText(e.name), dateText(e.date)),
       fields: [
-        name('name', 'Provide the name of the foreign national who made the offer.'),
+        name('name', 'Provide the name of the foreign national who made the offer.', { role: 'Foreign national who offered a job' }),
         { kind: 'textarea', id: 'position', label: 'Provide a description of the position offered.' },
         { kind: 'date', id: 'date', label: 'Provide the date when this offer was extended. (Month/Year)', precision: 'month' },
         address('location', 'Provide location of where this occurred.', { street: false, help: cityCountry }),
@@ -129,7 +129,7 @@ export const s20B: SectionDef = {
       showIf: isYes('hasVenture'),
       summary: (e) => joinSummary(nameText(e.name), rangeText(e.dates)),
       fields: [
-        name('name', 'Provide the full name of this foreign national.'),
+        name('name', 'Provide the full name of this foreign national.', { role: 'Foreign business partner' }),
         address('address', 'Provide the full current address of this foreign national.', { help: cityCountry }),
         ...countryPair('citizenship', 'Citizenship of this foreign national'),
         { kind: 'textarea', id: 'description', label: 'Provide a description of the business venture.' },
@@ -190,6 +190,7 @@ export const s20B: SectionDef = {
       fields: [
         name('individual', 'Provide the name of the individual involved in the contact.', {
           help: { note: 'You, or the member of your immediate family who had the contact.' },
+          role: 'Person in a foreign government contact',
         }),
         address('location', 'Provide the location of the contact.', { street: false, help: cityCountry }),
         { kind: 'date', id: 'date', label: 'Provide the date of contact. (Month/Year)', precision: 'month' },
@@ -231,7 +232,7 @@ export const s20B: SectionDef = {
       showIf: isYes('hasSponsored'),
       summary: (e) => joinSummary(nameText(e.name), rangeText(e.stay)),
       fields: [
-        name('name', 'Provide the name of the sponsored foreign national.'),
+        name('name', 'Provide the name of the sponsored foreign national.', { role: 'Sponsored foreign national' }),
         { kind: 'date', id: 'dob', label: 'Provide the date of birth for the sponsored foreign national. (Month/Year)', precision: 'month' },
         address('pob', 'Provide the place of birth for the sponsored foreign national.', { street: false, zip: false }),
         ...countryPair('citizenship', 'Country of citizenship for the sponsored foreign national'),

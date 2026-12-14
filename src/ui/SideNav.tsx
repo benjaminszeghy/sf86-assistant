@@ -21,15 +21,41 @@ export function StatusBadge({ report }: { report: SectionReport }) {
   );
 }
 
+export interface ToolCounts {
+  notes: number;
+  contacts: number;
+  hints: number;
+  documents: number;
+}
+
+function ToolTab({ id, icon, title, count, countTitle, current, onNavigate }: { id: string; icon: string; title: string; count?: number; countTitle?: string; current: string; onNavigate: (id: string) => void }) {
+  return (
+    <li>
+      <a href={`#/${id}`} class={`nav-tab ${current === id ? 'is-current' : ''}`} aria-current={current === id ? 'page' : undefined} onClick={() => onNavigate(id)}>
+        <span class="nav-num" aria-hidden="true">{icon}</span>
+        <span class="nav-title">{title}</span>
+        {!!count && (
+          <span class="nav-count" title={countTitle}>
+            {count}
+            {countTitle && <span class="sr-only"> {countTitle}</span>}
+          </span>
+        )}
+      </a>
+    </li>
+  );
+}
+
 export function SideNav({
   current,
   reports,
+  counts,
   open,
   onNavigate,
   onClose,
 }: {
   current: string;
   reports: Record<string, SectionReport>;
+  counts?: ToolCounts;
   open: boolean;
   onNavigate: (id: string) => void;
   onClose: () => void;
@@ -68,19 +94,13 @@ export function SideNav({
         </div>
       ))}
       <div class="nav-group">
+        <h2 class="nav-group-title">Tools</h2>
         <ul>
-          <li>
-            <a href="#/review" class={`nav-tab ${current === 'review' ? 'is-current' : ''}`} onClick={() => onNavigate('review')}>
-              <span class="nav-num">✓</span>
-              <span class="nav-title">Review and print</span>
-            </a>
-          </li>
-          <li>
-            <a href="#/about" class={`nav-tab ${current === 'about' ? 'is-current' : ''}`} onClick={() => onNavigate('about')}>
-              <span class="nav-num">?</span>
-              <span class="nav-title">About and privacy</span>
-            </a>
-          </li>
+          <ToolTab id="review" icon="✓" title="Review and print" count={counts?.hints} countTitle="things worth a second look" current={current} onNavigate={onNavigate} />
+          <ToolTab id="notes" icon="✎" title="Notes and flags" count={counts?.notes} current={current} onNavigate={onNavigate} />
+          <ToolTab id="contacts" icon="@" title="Contacts" count={counts?.contacts} current={current} onNavigate={onNavigate} />
+          <ToolTab id="documents" icon="▤" title="Documents to gather" count={counts?.documents} countTitle="not ticked off yet" current={current} onNavigate={onNavigate} />
+          <ToolTab id="about" icon="?" title="About and privacy" current={current} onNavigate={onNavigate} />
         </ul>
       </div>
     </nav>

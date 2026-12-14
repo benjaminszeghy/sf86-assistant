@@ -8,7 +8,8 @@ A free, open-source helper for preparing the **SF-86, Questionnaire for National
 - **Lookback timelines.** Residence, school and employment history are drawn on a timeline over the required lookback, with gaps highlighted. Click a gap to add an entry for it.
 - **The form's own instructions, inline.** Every section and many fields have an info button quoting the SF-86 instructions, plus a plain-language note.
 - **Unlimited entries** wherever the form repeats (residences, jobs, foreign contacts, travel, and so on).
-- **Private by design.** No server, no accounts, no analytics. Answers autosave to this browser's local storage and can be downloaded or uploaded as JSON. Social Security and document numbers stay grayed out unless you turn on **Trust this browser**. See [docs/PRIVACY.md](docs/PRIVACY.md) for exactly what is stored and how to verify it yourself.
+- **Tools across sections.** Notes and "mark for later" flags on any question, a Contacts page of everyone you named, "worth a second look" consistency checks (like a reference who is also a relative), a documents-to-gather checklist, copy buttons for typing into e-App, and links from every unfinished item straight to its field.
+- **Private by design.** No server, no accounts, no analytics. Answers autosave to this browser's local storage and can be downloaded or uploaded as JSON, with a reminder to keep a copy. Social Security and document numbers stay grayed out unless you turn on **Trust this browser**. See [docs/PRIVACY.md](docs/PRIVACY.md) for exactly what is stored and how to verify it yourself.
 
 SF86 Assistant is not affiliated with OPM or DCSA, does not submit anything, and is not legal advice. Always follow the official form and your security office's instructions.
 

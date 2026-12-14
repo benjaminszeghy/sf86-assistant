@@ -114,7 +114,7 @@ export function documentFields(
 /** "Provide other names used ..." with dates and the "Maiden name?" flag, behind a YES/NO. */
 export function otherNamesFields(prefix: string, question: string, listLabel: string, help?: Help, withReason = false): Field[] {
   const fields: Field[] = [
-    name(`${prefix}OtherName`, 'Other name'),
+    name(`${prefix}OtherName`, 'Other name', { person: 'alias' }),
     { kind: 'daterange', id: `${prefix}OtherNameDates`, label: 'Dates used', precision: 'month' },
     { kind: 'yesno', id: `${prefix}OtherNameMaiden`, label: 'Maiden name?' },
   ];
@@ -155,7 +155,7 @@ const DOC_HELP: Help = {
 };
 
 const spouseFields: Field[] = [
-  name('spouseName', 'Full name'),
+  name('spouseName', 'Full name', { role: 'Spouse or partner', contactFields: ['spouseAddress', 'spousePhone', 'spouseEmail'] }),
   ...otherNamesFields(
     'spouse',
     'Has this person used any other names?',
@@ -245,7 +245,7 @@ const spouseFields: Field[] = [
 ];
 
 const formerSpouseFields: Field[] = [
-  name('formerName', 'Full name'),
+  name('formerName', 'Full name', { role: 'Former spouse or partner', contactFields: ['formerLastAddress', 'formerPhone'] }),
   { kind: 'date', id: 'formerDob', label: 'Date of birth', precision: 'day', width: 'half' },
   address('formerPob', 'Place of birth', { street: false, zip: false }),
   ...citizenshipFields('former', 'Country(ies) of citizenship:'),
@@ -290,7 +290,7 @@ const formerSpouseFields: Field[] = [
 ];
 
 const cohabitantFields: Field[] = [
-  name('cohabName', 'Full name'),
+  name('cohabName', 'Full name', { role: 'Cohabitant' }),
   ...otherNamesFields('cohab', 'Has your cohabitant used any other names?', 'Other names used', {
     form: 'Provide other names used by your cohabitant (such as maiden name, names by other marriages, etc., and provide dates each name was used).',
     note: 'Answer NO for the form\'s "Not applicable" box.',

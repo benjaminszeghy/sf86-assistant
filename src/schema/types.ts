@@ -119,6 +119,17 @@ export interface NameField extends FieldBase {
   kind: 'name';
   /** Hide the suffix input. */
   noSuffix?: boolean;
+  /**
+   * Who this name belongs to, for the Contacts page and the same-person checks.
+   * Leave unset for another person (a contact). 'self' marks your own names
+   * (Sections 1, 5, passports, documents); 'alias' marks another name of a
+   * person listed nearby (a relative's maiden name), which is not a new person.
+   */
+  person?: 'self' | 'alias';
+  /** How the Contacts page describes this person, e.g. "Residence verifier". Default: the entry label. */
+  role?: string | ((scope: Scope) => string);
+  /** Ids of fields in the same scope holding this person's address, phones and email. */
+  contactFields?: string[];
 }
 
 /**

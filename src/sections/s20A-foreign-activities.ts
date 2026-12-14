@@ -114,7 +114,7 @@ export const s20A: SectionDef = {
       summary: (e) => joinSummary(typeLabel(e.type), nameText(e.controller)),
       fields: [
         ...interestCore('controlled'),
-        name('controller', 'Provide the name of the individual who controls this financial interest on your behalf.', { noSuffix: true }),
+        name('controller', 'Provide the name of the individual who controls this financial interest on your behalf.', { noSuffix: true, role: 'Controls a foreign interest for you' }),
         { kind: 'text', id: 'controllerRelationship', label: "Provide this individual's relationship to you.", width: 'full' },
         ...coOwners(
           'hasCoOwners',
@@ -295,7 +295,7 @@ export const s20A: SectionDef = {
       showIf: isYes('hasSupport'),
       summary: (e) => joinSummary(nameText(e.name), typeLabel(e.relationship)),
       fields: [
-        name('name', 'Provide the name of the foreign national you support or have supported financially.'),
+        name('name', 'Provide the name of the foreign national you support or have supported financially.', { role: 'Foreign national you support', contactFields: ['address'] }),
         address('address', 'Provide the address of the foreign national listed above.', {
           help: {
             form: '(Provide City and Country if outside the United States; otherwise, provide City, State and Zip Code.)',

@@ -38,6 +38,14 @@ export function HomePage({
             <li>Gather addresses, dates and contacts for the last 10 years of homes, schools and jobs.</li>
             <li>Have your passport, birth or naturalization documents, and a recent credit report nearby.</li>
             <li>Not sure of a date? Enter your best estimate and tick "Est.". A gap is worse than an estimate.</li>
+            <li>
+              Not sure about an answer yet? Use the ✎ button beside any question to mark it for later or jot a note. They are all collected under{' '}
+              <a href="#/notes">Notes and flags</a>.
+            </li>
+            <li>
+              See <a href="#/documents">Documents to gather</a> for what to have at hand, and <a href="#/contacts">Contacts</a> for everyone you have
+              listed.
+            </li>
           </ul>
         </div>
         <div>

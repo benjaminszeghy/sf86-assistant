@@ -35,7 +35,7 @@ export const s19: SectionDef = {
           String(e.citizenship1 ?? '') || undefined,
         ),
       fields: [
-        name('name', 'Full name of the foreign national, if known', { naLabel: "I don't know" }),
+        name('name', 'Full name of the foreign national, if known', { naLabel: "I don't know", role: 'Foreign contact', contactFields: ['address'] }),
         {
           kind: 'text',
           id: 'nameUnknown',
@@ -93,7 +93,7 @@ export const s19: SectionDef = {
           showIf: isYes('hasOtherNames'),
           help: { form: 'Provide other names and/or nicknames, as appropriate.' },
           summary: (e) => nameText(e.otherName),
-          fields: [name('otherName', 'Other name or nickname')],
+          fields: [name('otherName', 'Other name or nickname', { person: 'alias' })],
         },
         { kind: 'date', id: 'dob', label: 'Date of birth', precision: 'day', naLabel: "I don't know", width: 'half' },
         address('pob', 'Place of birth', {

@@ -111,7 +111,12 @@ export const s12: SectionDef = {
             note: 'Needed because you attended this school within the last 3 years.',
           },
           fields: [
-            name('verifierName', 'Name', { naLabel: "I don't know", noSuffix: true }),
+            name('verifierName', 'Name', {
+              naLabel: "I don't know",
+              noSuffix: true,
+              role: 'School verifier',
+              contactFields: ['verifierAddress', 'verifierPhone', 'verifierEmail'],
+            }),
             address('verifierAddress', 'Provide current address for this person (including apartment number).', {
               naLabel: "I don't know",
             }),

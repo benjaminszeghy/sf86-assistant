@@ -1,3 +1,4 @@
+import { useState } from 'preact/hooks';
 import type { SectionReport } from '../engine/completion';
 import { formatStored } from '../engine/dates';
 import type { AddressValue, DateRangeValue, DateValue, Field, NameValue, PhoneValue, Scope } from '../schema/types';
@@ -6,6 +7,9 @@ import { updateSettings } from '../store/store';
 import { isSensitive, isVisible } from '../engine/completion';
 import { StatusBadge } from './SideNav';
 import { HistoryOverview } from './HistoryOverview';
+import { IssueLinks } from './IssueLinks';
+import { HintList } from './Hints';
+import type { Hint } from '../engine/checks';
 
 /** Shown on first visit and on the About page. */
 export function PrivacyText() {
@@ -156,7 +160,65 @@ function show(field: Field, scope: Scope, trusted: boolean): string {
   }
 }
 
-function ReviewFields({ fields, scope, section, all, trusted, asOf }: { fields: Field[]; scope: Scope; section: Scope; all: Record<string, Scope>; trusted: boolean; asOf: Date }) {
+/** The pieces e-App asks for in separate boxes, each copyable on its own. */
+function copyParts(field: Field, scope: Scope, trusted: boolean): { label: string; value: string }[] {
+  if ('naLabel' in field && field.naLabel && scope[`${field.id}:na`]) return [];
+  if (isSensitive(field) && !trusted) return [];
+  const v = scope[field.id];
+  if (v === undefined || v === '' || v === null) return [];
+  const parts = (pairs: [string, unknown][]) =>
+    pairs.filter(([, x]) => typeof x === 'string' && x.trim() !== '').map(([label, x]) => ({ label, value: String(x) }));
+  switch (field.kind) {
+    case 'name': {
+      const n = v as NameValue;
+      return parts([['Last', n.last], ['First', n.first], ['Middle', n.nmn ? '' : n.middle], ['Suffix', n.suffix]]);
+    }
+    case 'address': {
+      const a = v as AddressValue;
+      if (field.apoOnly) return parts([['Address', a.street], ['APO/FPO', a.apoType], ['State code', a.apoState], ['ZIP', a.zip]]);
+      return parts([['Street', a.street], ['City', a.city], ['County', a.county], ['State', a.state], ['ZIP', a.zip], ['Country', a.country]]);
+    }
+    case 'phone': {
+      const p = v as PhoneValue;
+      return parts([['Number', p.number], ['Ext.', p.ext]]);
+    }
+    case 'daterange': {
+      const r = v as DateRangeValue;
+      return parts([['From', formatStored(r.from)], ['To', r.present ? '' : formatStored(r.to)]]);
+    }
+    case 'date':
+      return parts([['Date', formatStored((v as DateValue).value)]]);
+    case 'yesno':
+    case 'radio':
+    case 'select':
+    case 'checkboxes':
+      return [];
+    default: {
+      const text = show(field, scope, trusted);
+      return text ? [{ label: 'Copy', value: text }] : [];
+    }
+  }
+}
+
+function CopyChip({ label, value }: { label: string; value: string }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setDone(true);
+      setTimeout(() => setDone(false), 1200);
+    } catch {
+      // Clipboard blocked (old browser or permissions): the text is still selectable.
+    }
+  };
+  return (
+    <button type="button" class={`copy-chip ${done ? 'is-done' : ''}`} onClick={copy} title={`Copy ${value}`}>
+      {done ? 'Copied' : label === 'Copy' ? 'Copy' : `${label}: ${value}`}
+    </button>
+  );
+}
+
+function ReviewFields({ fields, scope, section, all, trusted, asOf, copyMode }: { fields: Field[]; scope: Scope; section: Scope; all: Record<string, Scope>; trusted: boolean; asOf: Date; copyMode?: boolean }) {
   const ctx = { scope, section, all, asOf };
   return (
     <dl class="review-dl">
@@ -167,7 +229,7 @@ function ReviewFields({ fields, scope, section, all, trusted, asOf }: { fields: 
             <div class="review-group">
               <dt>{f.label}</dt>
               <dd>
-                <ReviewFields fields={f.fields} scope={scope} section={section} all={all} trusted={trusted} asOf={asOf} />
+                <ReviewFields fields={f.fields} scope={scope} section={section} all={all} trusted={trusted} asOf={asOf} copyMode={copyMode} />
               </dd>
             </div>
           );
@@ -184,7 +246,7 @@ function ReviewFields({ fields, scope, section, all, trusted, asOf }: { fields: 
                     <h4>
                       {f.itemLabel} #{i + 1}
                     </h4>
-                    <ReviewFields fields={f.fields} scope={e} section={section} all={all} trusted={trusted} asOf={asOf} />
+                    <ReviewFields fields={f.fields} scope={e} section={section} all={all} trusted={trusted} asOf={asOf} copyMode={copyMode} />
                   </div>
                 ))}
               </dd>
@@ -196,7 +258,16 @@ function ReviewFields({ fields, scope, section, all, trusted, asOf }: { fields: 
         return (
           <div class="review-row">
             <dt>{f.label}</dt>
-            <dd class={text ? '' : 'blank'}>{text || 'Not answered'}</dd>
+            <dd class={text ? '' : 'blank'}>
+              {text || 'Not answered'}
+              {copyMode && text && (
+                <span class="copy-parts no-print">
+                  {copyParts(f, scope, trusted).map((p) => (
+                    <CopyChip label={p.label} value={p.value} />
+                  ))}
+                </span>
+              )}
+            </dd>
           </div>
         );
       })}
@@ -209,22 +280,32 @@ export function ReviewPage({
   all,
   trusted,
   asOf,
+  hints,
 }: {
   reports: Record<string, SectionReport>;
   all: Record<string, Scope>;
   trusted: boolean;
   asOf: Date;
+  hints: Hint[];
 }) {
   const open = sections.filter((s) => !s.draft && reports[s.id].issues.length);
+  const [copyMode, setCopyMode] = useState(false);
   return (
     <article class="section-page review">
       <header class="section-head no-print">
         <h1>Review and print</h1>
         <p>Everything you have entered, in form order. Print it or save it as a PDF to keep beside e-App while you type.</p>
-        <button type="button" class="btn btn-primary" onClick={() => window.print()}>
-          Print or save as PDF
-        </button>
+        <div class="review-actions">
+          <button type="button" class="btn btn-primary" onClick={() => window.print()}>
+            Print or save as PDF
+          </button>
+          <label class="check">
+            <input type="checkbox" checked={copyMode} onChange={(e) => setCopyMode((e.target as HTMLInputElement).checked)} />
+            <span>Show copy buttons (for typing into e-App)</span>
+          </label>
+        </div>
       </header>
+      <HintList hints={hints} />
       {open.length > 0 && (
         <section class="review-open no-print">
           <h2>Still to do</h2>
@@ -235,14 +316,7 @@ export function ReviewPage({
                   Section {s.id}. {s.title}
                 </a>
                 : {reports[s.id].issues.length} item{reports[s.id].issues.length === 1 ? '' : 's'}
-                <ul>
-                  {reports[s.id].issues.slice(0, 5).map((i) => (
-                    <li>
-                      {i.label}: {i.message}
-                    </li>
-                  ))}
-                  {reports[s.id].issues.length > 5 && <li>and {reports[s.id].issues.length - 5} more</li>}
-                </ul>
+                <IssueLinks sectionId={s.id} issues={reports[s.id].issues} limit={5} />
               </li>
             ))}
           </ul>
@@ -258,7 +332,7 @@ export function ReviewPage({
             <h2>
               Section {s.id}. {s.title} <StatusBadge report={reports[s.id]} />
             </h2>
-            <ReviewFields fields={s.fields} scope={all[s.id] ?? {}} section={all[s.id] ?? {}} all={all} trusted={trusted} asOf={asOf} />
+            <ReviewFields fields={s.fields} scope={all[s.id] ?? {}} section={all[s.id] ?? {}} all={all} trusted={trusted} asOf={asOf} copyMode={copyMode} />
           </section>
         ))}
     </article>

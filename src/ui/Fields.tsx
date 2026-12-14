@@ -25,6 +25,8 @@ import {
   TextInput,
 } from './inputs';
 import { openEntries } from './openEntries';
+import { NoteBox, NoteButton, useNote } from './Notes';
+import { noteKey, readNote, SCOPE_NOTE } from '../store/notes';
 
 export interface RenderEnv {
   ctx: Ctx;
@@ -35,7 +37,7 @@ export interface RenderEnv {
   showMissing: boolean;
 }
 
-const domId = (path: Path, id: string) => ['f', ...path, id].join('-').replace(/[^\w-]/g, '_');
+export const domId = (path: Path, id: string) => ['f', ...path, id].join('-').replace(/[^\w-]/g, '_');
 
 export function FieldList({ fields, env }: { fields: Field[]; env: RenderEnv }) {
   return (
@@ -50,6 +52,10 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
   const scope = ctx.scope;
   const set = (v: unknown) => setValue([...path, field.id], v);
   const id = domId(path, field.id);
+  const nk = noteKey(field.id);
+  const note = useNote(scope, nk);
+  const noteButton = <NoteButton note={note.note} label={field.label} onClick={note.toggle} />;
+  const noteBox = <NoteBox scopePath={path} noteKey={nk} raw={note.raw} editing={note.editing} setEditing={note.setEditing} />;
 
   if (field.kind === 'info') {
     return (
@@ -70,10 +76,12 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
       ? field.fields.map((f) => (f.kind === 'info' || f.kind === 'group' || f.kind === 'list' ? f : { ...f, required: false, hideOptional: true }))
       : field.fields;
     return (
-      <fieldset class={`group ${anyMissing ? 'is-missing' : ''}`}>
+      <fieldset class={`group ${anyMissing ? 'is-missing' : ''}`} id={`${id}-wrap`}>
         <legend>
           {field.label} <HelpTip help={field.help} label={field.label} />
+          {noteButton}
         </legend>
+        {noteBox}
         {field.help?.note && <p class="group-note">{field.help.note}</p>}
         {field.requireAny && <p class={`group-note ${anyMissing ? 'missing-note' : ''}`}>{field.requireAny}</p>}
         <FieldList fields={childFields as Field[]} env={env} />
@@ -217,11 +225,12 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
 
   const composite = ['daterange', 'name', 'address', 'phone', 'yesno', 'radio', 'checkboxes', 'date'].includes(field.kind);
   return (
-    <div class={`field w-${field.width ?? (composite ? 'full' : 'half')} ${missing ? 'is-missing' : ''} ${locked ? 'is-locked' : ''}`}>
+    <div class={`field w-${field.width ?? (composite ? 'full' : 'half')} ${missing ? 'is-missing' : ''} ${locked ? 'is-locked' : ''}`} id={`${id}-wrap`}>
       <div class="field-label" id={`${id}-label`}>
         {composite ? <span>{field.label}</span> : <label for={id}>{field.label}</label>}
         {!required && !(field as { hideOptional?: boolean }).hideOptional && <span class="optional">optional</span>}
         <HelpTip help={field.help} label={field.label} />
+        {noteButton}
       </div>
       {control}
       {'naLabel' in field && field.naLabel && (
@@ -238,6 +247,7 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
         </p>
       )}
       {missing && <p class="missing-note">Not answered yet.</p>}
+      {noteBox}
     </div>
   );
 }
@@ -486,6 +496,8 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
   const [, force] = useState(0);
   const [undo, setUndo] = useState<{ entry: Scope; index: number } | null>(null);
   const canAdd = field.max === undefined || entries.length < field.max;
+  const listNote = useNote(env.ctx.scope, noteKey(field.id));
+  const [editingEntryNote, setEditingEntryNote] = useState<string | null>(null);
 
   const setEntries = (next: Scope[]) => setValue(listPath, next.length ? next : undefined);
   const add = () => {
@@ -511,13 +523,15 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
   };
 
   return (
-    <section class="list" aria-label={field.label}>
+    <section class="list" aria-label={field.label} id={`${domId(env.path, field.id)}-wrap`}>
       <div class="list-head">
         <h3>
           {field.label} <span class="count">{entries.length}</span>
         </h3>
         <HelpTip help={field.help} label={field.label} />
+        <NoteButton note={listNote.note} label={field.label} onClick={listNote.toggle} />
       </div>
+      <NoteBox scopePath={env.path} noteKey={noteKey(field.id)} raw={listNote.raw} editing={listNote.editing} setEditing={listNote.setEditing} />
       {entries.length === 0 && <p class="empty">No {plural(field)} yet.</p>}
       <ol class="entries">
         {entries.map((entry, i) => {
@@ -544,6 +558,14 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
                   <span class="chev" aria-hidden="true">{open ? '▾' : '▸'}</span>
                 </button>
                 <div class="entry-tools">
+                  <NoteButton
+                    note={readNote(entry[SCOPE_NOTE])}
+                    label={`${field.itemLabel} ${i + 1}`}
+                    onClick={() => {
+                      openEntries.add(eid);
+                      setEditingEntryNote(editingEntryNote === eid ? null : eid);
+                    }}
+                  />
                   <button type="button" class="btn btn-icon" aria-label={`Move ${field.itemLabel} ${i + 1} up`} disabled={i === 0} onClick={() => move(i, -1)}>
                     ↑
                   </button>
@@ -563,6 +585,13 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
               </div>
               {open && (
                 <div class="entry-body">
+                  <NoteBox
+                    scopePath={entryEnv.path}
+                    noteKey={SCOPE_NOTE}
+                    raw={entry[SCOPE_NOTE]}
+                    editing={editingEntryNote === eid}
+                    setEditing={(on) => setEditingEntryNote(on ? eid : null)}
+                  />
                   <FieldList fields={field.fields} env={entryEnv} />
                 </div>
               )}
@@ -597,4 +626,49 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
       )}
     </section>
   );
+}
+
+/* ---------- jumping to a field ---------- */
+
+/** Finds a field by id in a scope's fields, looking inside groups (groups match too). */
+function findInScope(fields: Field[], id: string): Field | undefined {
+  for (const f of fields) {
+    if (f.id === id) return f;
+    if (f.kind === 'group') {
+      const hit = findInScope(f.fields, id);
+      if (hit) return hit;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Turns an index path inside a section ("residences.2.verifierName", as
+ * completion issues and walkAnswers report it) into the DOM id of the element
+ * to scroll to, and the entry ids that must be expanded to show it. Stops at
+ * the deepest part that still exists, so a stale path still lands nearby.
+ */
+export function resolveTarget(sectionId: string, fields: Field[], sectionScope: Scope, path: string): { elementId?: string; open: string[] } {
+  const segs = path.split('.').filter(Boolean);
+  const open: string[] = [];
+  let scope = sectionScope;
+  let storePath: Path = [sectionId];
+  let elementId: string | undefined;
+  for (let i = 0; i < segs.length; i++) {
+    const f = findInScope(fields, segs[i]);
+    if (!f) break;
+    elementId = `${domId(storePath, f.id)}-wrap`;
+    if (f.kind !== 'list' || i + 1 >= segs.length) continue;
+    const entries = scope[f.id];
+    const entry = Array.isArray(entries) ? (entries[Number(segs[i + 1])] as Scope | undefined) : undefined;
+    if (!entry || typeof entry !== 'object' || !entry._id) break;
+    const eid = String(entry._id);
+    open.push(eid);
+    elementId = `entry-${eid}`;
+    storePath = [...storePath, f.id, eid];
+    scope = entry;
+    fields = f.fields;
+    i++;
+  }
+  return { elementId, open };
 }

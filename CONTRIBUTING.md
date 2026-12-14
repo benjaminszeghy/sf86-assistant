@@ -22,6 +22,7 @@ Each SF-86 section is one TypeScript file in `src/sections/` that exports a `Sec
 - **Sensitive values.** SSNs use `kind: 'ssn'`. Passport, alien registration, naturalization and other document numbers get `sensitive: true`.
 - **Lookbacks.** Set `lookback` ("7 years", "10 years", "Ever") for the tab. Timeline sections add a `coverage` rule.
 - **Ids.** camelCase, stable once released. Ids must be unique within their scope, including fields inside `group`s, and never contain `:`. Adding fields or options is always safe (run `npm run fixtures:freeze` afterwards). Renaming or removing a field, list, section or option value, or changing a field's kind, needs a migration: read [docs/DATA-COMPATIBILITY.md](docs/DATA-COMPATIBILITY.md). `tests/compat.test.ts` fails until you add one.
+- **People.** Every `name()` field appears on the Contacts page and in the same-person checks. Add `person: 'self'` for the applicant's own names (passports, documents), `person: 'alias'` for another name of a person already listed, and otherwise `role` ("Residence verifier") and `contactFields` (ids of that person's address, phone and email fields in the same entry).
 - **Conditions** are plain functions of `ctx` (`ctx.scope`, `ctx.section`, `ctx.all`, `ctx.asOf`). Use the helpers in `common.ts` (`isYes`, `isOneOf`, `hasChecked`, `isForeign`, `withinLastYears`, `and`) and add new reusable ones there.
 
 ## Don't
