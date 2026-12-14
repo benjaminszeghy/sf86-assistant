@@ -200,7 +200,7 @@ export const s15: SectionDef = {
           showIf: isYes('maintainsContact'),
           summary: (e) => joinSummary(nameText(e.name), String(e.title ?? '')),
           fields: [
-            name('name', "Provide the contact's full name."),
+            name('name', "Provide the contact's full name.", { role: 'Foreign military contact', contactFields: ['address'] }),
             address('address', "Provide the contact's address.", {
               help: { form: '(Provide City and Country if outside the United States; otherwise, provide City, State and Zip Code)' },
             }),

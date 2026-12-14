@@ -13,6 +13,8 @@ import { Timeline } from './Timeline';
 import { HistoryOverview } from './HistoryOverview';
 import { BACKGROUND } from '../help/background';
 import { IssueLinks } from './IssueLinks';
+import { HintList } from './Hints';
+import type { Hint } from '../engine/checks';
 import { NoteBox, NoteButton, useNote } from './Notes';
 import { SCOPE_NOTE } from '../store/notes';
 
@@ -25,10 +27,12 @@ interface Props {
   trusted: boolean;
   /** Field to scroll to, as an index path inside the section ("residences.2.address"). */
   jump?: { at?: string; n: number };
+  /** Cross-section hints that involve this section. */
+  hints?: Hint[];
   onNavigate: (id: string) => void;
 }
 
-export function SectionPage({ def, report, reports, all, asOf, trusted, jump, onNavigate }: Props) {
+export function SectionPage({ def, report, reports, all, asOf, trusted, jump, hints = [], onNavigate }: Props) {
   const [showOverview, setShowOverview] = useState(false);
   const isHistory = ['11', '12', '13A'].includes(def.id);
   const [showMissing, setShowMissing] = useState(false);
@@ -153,6 +157,7 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, jump, on
             </div>
           )}
           {report.status === 'done' && <p class="done-note">This section is complete.</p>}
+          <HintList hints={hints} />
         </>
       )}
 

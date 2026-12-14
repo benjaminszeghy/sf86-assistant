@@ -8,6 +8,8 @@ import { isSensitive, isVisible } from '../engine/completion';
 import { StatusBadge } from './SideNav';
 import { HistoryOverview } from './HistoryOverview';
 import { IssueLinks } from './IssueLinks';
+import { HintList } from './Hints';
+import type { Hint } from '../engine/checks';
 
 /** Shown on first visit and on the About page. */
 export function PrivacyText() {
@@ -278,11 +280,13 @@ export function ReviewPage({
   all,
   trusted,
   asOf,
+  hints,
 }: {
   reports: Record<string, SectionReport>;
   all: Record<string, Scope>;
   trusted: boolean;
   asOf: Date;
+  hints: Hint[];
 }) {
   const open = sections.filter((s) => !s.draft && reports[s.id].issues.length);
   const [copyMode, setCopyMode] = useState(false);
@@ -301,6 +305,7 @@ export function ReviewPage({
           </label>
         </div>
       </header>
+      <HintList hints={hints} />
       {open.length > 0 && (
         <section class="review-open no-print">
           <h2>Still to do</h2>

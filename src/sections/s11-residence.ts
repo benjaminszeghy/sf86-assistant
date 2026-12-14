@@ -93,7 +93,10 @@ export const s11: SectionDef = {
             note: 'Needed because this residence falls within the last 3 years. Pick someone who still lives in the area if you can.',
           },
           fields: [
-            name('verifierName', 'Name'),
+            name('verifierName', 'Name', {
+              role: 'Residence verifier',
+              contactFields: ['verifierAddress', 'verifierEvening', 'verifierDaytime', 'verifierCell', 'verifierEmail'],
+            }),
             {
               kind: 'date',
               id: 'verifierLastContact',

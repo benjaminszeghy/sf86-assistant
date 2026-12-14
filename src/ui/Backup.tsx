@@ -64,9 +64,10 @@ export function BackupReminder({ state }: { state: AppState }) {
   return (
     <div class="backup-banner no-print" role="status">
       <p>
-        <strong>Keep a copy of your answers.</strong> Your last download was {ago(state.settings.lastBackupAt)}, and you have made changes since.
-        Browsers can clear a site's saved data on their own (Safari does after 7 days without a visit, and clearing browsing history does too), so
-        download a JSON copy now and then.
+        <strong>Keep a copy of your answers.</strong> Last download: {ago(state.settings.lastBackupAt)}, with changes since.{' '}
+        <span class="hide-sm">
+          Browsers can clear a site's saved data on their own (Safari does after 7 days without a visit, and clearing browsing history does too).
+        </span>
       </p>
       <div class="backup-actions">
         <button type="button" class="btn btn-primary btn-small" onClick={() => downloadAnswers(state, false)}>

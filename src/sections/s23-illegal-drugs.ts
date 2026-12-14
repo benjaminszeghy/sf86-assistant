@@ -60,7 +60,7 @@ function drugType(label: string, multiple = false): Field[] {
 function treatmentProvider(): Field[] {
   return [
     ...drugType('Provide the type of drug or controlled substance for which you were treated.', true),
-    name('providerName', 'Provide the name of the treatment provider.'),
+    name('providerName', 'Provide the name of the treatment provider.', { role: 'Drug treatment provider' }),
     address('providerAddress', 'Provide the address for this treatment provider.', {
       help: { form: `Provide the address for this treatment provider. ${ADDRESS_HELP}` },
     }),

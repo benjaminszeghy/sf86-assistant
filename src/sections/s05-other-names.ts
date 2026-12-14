@@ -25,7 +25,7 @@ export const s05: SectionDef = {
       help: { form: "Complete the following if you have responded 'Yes' to having used other names." },
       summary: (e) => joinSummary(nameText(e.name), rangeText(e.dates), e.maiden === 'yes' ? 'Maiden name' : ''),
       fields: [
-        name('name', 'Other name'),
+        name('name', 'Other name', { person: 'self' }),
         { kind: 'daterange', id: 'dates', label: 'Period used', precision: 'month', help: { form: 'From (Month/Year) To (Month/Year)' } },
         { kind: 'yesno', id: 'maiden', label: 'Maiden name?' },
         { kind: 'textarea', id: 'reason', label: 'Provide the reason(s) why the name changed' },

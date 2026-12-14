@@ -115,7 +115,7 @@ const contactFields: Field[] = [
 
 const relativeFields: Field[] = [
   { kind: 'select', id: 'type', label: 'Relative type', options: RELATIVE_TYPES },
-  name('name', "Relative's full name"),
+  name('name', "Relative's full name", { role: (e) => typeLabel(e.type) || 'Relative', contactFields: ['address'] }),
   {
     kind: 'radio',
     id: 'maidenStatus',
@@ -127,7 +127,7 @@ const relativeFields: Field[] = [
       { value: 'unknown', label: "I don't know" },
     ],
   },
-  name('maidenName', "Mother's maiden name", { showIf: and(isOneOf('type', 'mother'), isOneOf('maidenStatus', 'provide')) }),
+  name('maidenName', "Mother's maiden name", { person: 'alias', showIf: and(isOneOf('type', 'mother'), isOneOf('maidenStatus', 'provide')) }),
   { kind: 'yesno', id: 'hasOtherNames', label: 'Has this relative used any other names?' },
   {
     kind: 'list',
@@ -141,7 +141,7 @@ const relativeFields: Field[] = [
     },
     summary: (e) => nameText(e.otherName),
     fields: [
-      name('otherName', 'Other name'),
+      name('otherName', 'Other name', { person: 'alias' }),
       { kind: 'daterange', id: 'otherNameDates', label: 'Dates used', precision: 'month' },
       { kind: 'yesno', id: 'otherNameMaiden', label: 'Maiden name?' },
       { kind: 'text', id: 'otherNameReason', label: 'Provide the reason(s) why the name changed.' },

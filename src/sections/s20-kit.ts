@@ -56,7 +56,7 @@ export function coOwners(gateId: string, question: string, relationshipLabel: st
     showIf: isYes(gateId),
     summary: (e: Scope) => joinSummary(nameText(e.name), String(e.relationship ?? '')),
     fields: [
-      name('name', 'Full name of co-owner'),
+      name('name', 'Full name of co-owner', { role: 'Co-owner of a foreign interest', contactFields: ['address'] }),
       address('address', "Co-owner's current address", {
         help: {
           form: 'Provide the co-owner\'s current address. (Provide City and Country if outside the United States; otherwise, provide City, State and Zip Code.)',

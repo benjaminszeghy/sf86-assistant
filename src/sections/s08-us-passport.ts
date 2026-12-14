@@ -23,6 +23,6 @@ export const s08: SectionDef = {
     },
     { kind: 'date', id: 'issueDate', label: 'Issue date', precision: 'day', showIf: has, width: 'half' },
     { kind: 'date', id: 'expirationDate', label: 'Expiration date', precision: 'day', showIf: has, width: 'half' },
-    name('passportName', 'Provide the name in which passport was first issued.', { showIf: has }),
+    name('passportName', 'Provide the name in which passport was first issued.', { showIf: has, person: 'self' }),
   ],
 };

@@ -8,6 +8,13 @@ import { SectionPage } from './SectionPage';
 import { SideNav } from './SideNav';
 import { TopBar } from './TopBar';
 import { BackupReminder } from './Backup';
+import { NotesPage } from './Notes';
+import { ContactsPage } from './Contacts';
+import { DocumentsPage } from './Documents';
+import { collectNotes } from '../store/notes';
+import { collectPeople } from '../engine/people';
+import { runChecks } from '../engine/checks';
+import { documentsToGather } from '../engine/documents';
 
 function routeFromHash(): string {
   const h = location.hash;
@@ -85,6 +92,25 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.answers, state.settings.asOf, trusted]);
 
+  // Cross-section views. Cheap enough to recompute on each change.
+  const tools = useMemo(() => {
+    const people = collectPeople(sections, state.answers, asOf);
+    return {
+      people,
+      hints: runChecks(sections, state.answers, asOf, people),
+      notes: collectNotes(sections, state.answers, asOf),
+      documents: documentsToGather(state.answers),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.answers, state.settings.asOf]);
+  const gathered = state.settings.gathered ?? [];
+  const toolCounts = {
+    notes: tools.notes.length,
+    contacts: tools.people.length,
+    hints: tools.hints.length,
+    documents: tools.documents.filter((d) => !gathered.includes(d.id)).length,
+  };
+
   const progress = overallProgress(Object.values(reports));
   const jumpNext = () => {
     const idx = sections.findIndex((s) => s.id === route);
@@ -112,7 +138,7 @@ export function App() {
         navExpanded={navOpen || !navCollapsed}
       />
       <div class={`body ${navCollapsed ? 'nav-collapsed' : ''}`}>
-        <SideNav current={route} reports={reports} open={navOpen} onNavigate={() => setNavOpen(false)} onClose={() => setNavOpen(false)} />
+        <SideNav current={route} reports={reports} counts={toolCounts} open={navOpen} onNavigate={() => setNavOpen(false)} onClose={() => setNavOpen(false)} />
         {navOpen && <div class="nav-scrim" onClick={() => setNavOpen(false)} />}
         <main id="main" tabIndex={-1}>
           <div class="local-banner no-print" role="note">
@@ -123,9 +149,15 @@ export function App() {
           {route === 'home' ? (
             <HomePage reports={reports} progress={progress} onContinue={jumpNext} />
           ) : route === 'review' ? (
-            <ReviewPage reports={reports} all={state.answers} trusted={trusted} asOf={asOf} />
+            <ReviewPage reports={reports} all={state.answers} trusted={trusted} asOf={asOf} hints={tools.hints} />
           ) : route === 'about' ? (
             <AboutPage />
+          ) : route === 'notes' ? (
+            <NotesPage items={tools.notes} />
+          ) : route === 'contacts' ? (
+            <ContactsPage people={tools.people} hints={tools.hints} />
+          ) : route === 'documents' ? (
+            <DocumentsPage items={tools.documents} gathered={gathered} />
           ) : def ? (
             <SectionPage
               key={def.id}
@@ -136,6 +168,7 @@ export function App() {
               asOf={asOf}
               trusted={trusted}
               jump={jump}
+              hints={tools.hints.filter((h) => h.sections.includes(def.id))}
               onNavigate={() => undefined}
             />
           ) : null}

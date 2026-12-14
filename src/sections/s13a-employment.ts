@@ -53,9 +53,9 @@ const APO_HELP =
 
 const ADDRESS_HELP = '(Provide City and Country if outside the United States; otherwise, provide City, State and Zip Code.)';
 
-function verifier(prefix: string, nameLabel: string, apoQuestion: string): Field[] {
+function verifier(prefix: string, nameLabel: string, apoQuestion: string, role: string): Field[] {
   return [
-    name(`${prefix}Name`, nameLabel, { noSuffix: true }),
+    name(`${prefix}Name`, nameLabel, { noSuffix: true, role, contactFields: [`${prefix}Address`, `${prefix}Phone`] }),
     address(`${prefix}Address`, 'Provide the address of this verifier.', { help: { form: ADDRESS_HELP } }),
     { kind: 'phone', id: `${prefix}Phone`, label: 'Provide the telephone number for this person.', timeOfDay: true },
     ...apoPair(`${prefix}Address`, apoQuestion, { showIf: isForeign(`${prefix}Address`) }),
@@ -236,7 +236,11 @@ export const s13A: SectionDef = {
           label: 'Supervisor',
           showIf: isOneOf('activity', ...MILITARY, ...CIVIL),
           fields: [
-            name('supervisorName', 'Provide the name of your supervisor.', { noSuffix: true }),
+            name('supervisorName', 'Provide the name of your supervisor.', {
+              noSuffix: true,
+              role: 'Supervisor',
+              contactFields: ['supervisorAddress', 'supervisorPhone', 'supervisorEmail'],
+            }),
             { kind: 'text', id: 'supervisorTitle', label: 'Provide the rank/position title of your supervisor.' },
             { kind: 'phone', id: 'supervisorPhone', label: "Provide supervisor's telephone number.", timeOfDay: true },
             { kind: 'email', id: 'supervisorEmail', label: 'Provide the email address of your supervisor.', naLabel: "I don't know" },
@@ -289,6 +293,7 @@ export const s13A: SectionDef = {
             'selfVerifier',
             'Provide the name of someone that can verify your self-employment.',
             'Does your self-employment verifier have an APO/FPO address?',
+            'Self-employment verifier',
           ),
         },
 
@@ -303,6 +308,7 @@ export const s13A: SectionDef = {
             'unemploymentVerifier',
             'Provide the name of someone that can verify your unemployment activities and means of support.',
             'Does your unemployment verifier have an APO/FPO address?',
+            'Unemployment verifier',
           ),
         },
 

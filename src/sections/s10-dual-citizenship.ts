@@ -60,7 +60,7 @@ export const s10: SectionDef = {
         { kind: 'country', id: 'country', label: 'Provide the country in which the passport (or identity card) was issued.', width: 'half' },
         { kind: 'date', id: 'issueDate', label: 'Provide the date the passport (or identity card) was issued. (Month/Day/Year)', precision: 'day', width: 'half' },
         { kind: 'address', id: 'place', label: 'Provide the place the passport (or identity card) was issued.', street: false, zip: false },
-        name('passportName', 'Provide the name in which passport (or identity card) was issued.'),
+        name('passportName', 'Provide the name in which passport (or identity card) was issued.', { person: 'self' }),
         { kind: 'text', id: 'number', label: 'Provide the passport (or identity card) number.', sensitive: true, width: 'half' },
         {
           kind: 'date',

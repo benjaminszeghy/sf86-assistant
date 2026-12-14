@@ -11,7 +11,7 @@ export const s01: SectionDef = {
       'If you do not have a middle name, indicate "No Middle Name". If you are a "Jr.," "Sr.," etc. enter this under Suffix.',
     note: 'Use your legal name exactly as it appears on your identity documents. Other names you have used go in Section 5.',
   },
-  fields: [name('fullName', 'Full name')],
+  fields: [name('fullName', 'Full name', { person: 'self' })],
 };
 
 export const s02: SectionDef = {

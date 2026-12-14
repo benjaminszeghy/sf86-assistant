@@ -180,7 +180,7 @@ export const s26: SectionDef = {
           width: 'half',
         },
         ...money('amount', 'Provide the total amount (in U.S. dollars) involved in the bankruptcy'),
-        name('recordedUnder', 'Provide the name debt is recorded under'),
+        name('recordedUnder', 'Provide the name debt is recorded under', { person: 'self' }),
         { kind: 'text', id: 'courtName', label: 'Provide the name of the court involved', width: 'full' },
         formAddress('courtAddress', 'Provide the address of the court involved'),
         {
@@ -190,7 +190,7 @@ export const s26: SectionDef = {
           showIf: isOneOf('chapter', 'ch13'),
           help: { note: 'Chapter 13 bankruptcies have a trustee who manages the repayment plan.' },
           fields: [
-            name('trusteeName', 'Provide the name of the trustee for this bankruptcy'),
+            name('trusteeName', 'Provide the name of the trustee for this bankruptcy', { role: 'Bankruptcy trustee' }),
             formAddress('trusteeAddress', 'Provide the address of the trustee for this bankruptcy'),
           ],
         },

@@ -27,7 +27,7 @@ export const s16: SectionDef = {
       max: 3,
       summary: (e) => joinSummary(nameText(e.name), rangeText(e.datesKnown)),
       fields: [
-        name('name', 'Provide full name.'),
+        name('name', 'Provide full name.', { role: 'Person who knows you well', contactFields: ['address', 'email', 'phone', 'mobile'] }),
         { kind: 'daterange', id: 'datesKnown', label: 'Provide dates known.', precision: 'month' },
         {
           kind: 'checkboxes',

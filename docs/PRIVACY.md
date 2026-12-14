@@ -7,11 +7,14 @@ SF-86 answers are some of the most sensitive personal information a person write
 | Where | What | When it is removed |
 |---|---|---|
 | Page memory | Everything you type, while the tab is open. | When the tab closes. |
-| `localStorage`, key `sf86-assistant:v1` | Your answers and settings, saved about half a second after each change. SSNs and passport/document numbers are saved **only** while *Trust this browser* is on. | *Settings → Clear my data*, or clearing site data in the browser. Turning *Trust this browser* off removes the sensitive numbers from memory and storage immediately. |
-| A JSON file you download | Your answers. Sensitive numbers are included only if you choose *Download JSON including sensitive numbers*, which appears only while the browser is trusted. | You delete the file. The app cannot. |
+| `localStorage`, key `sf86-assistant:v1` | Your answers, your notes and flags, and settings (including when you last downloaded a copy and which documents you ticked off), saved about half a second after each change. SSNs and passport/document numbers are saved **only** while *Trust this browser* is on. | *Settings → Clear my data*, or clearing site data in the browser. Turning *Trust this browser* off removes the sensitive numbers from memory and storage immediately. |
+| A JSON file you download | Your answers and notes, your planned submission date and ticked-off documents. Sensitive numbers are included only if you choose *Download JSON including sensitive numbers*, which appears only while the browser is trusted. | You delete the file. The app cannot. |
+| Your clipboard | Only the value you click a copy button for on the review page (with *Show copy buttons* on), so you can paste it into e-App. | When you copy something else. |
 | A printout or "Save as PDF" | What the review page shows. Sensitive numbers print as "(enter in e-App)" unless the browser is trusted. | You delete or shred it. |
 
 Nothing else: no cookies, no IndexedDB, no service worker, no server, no accounts, no analytics, no fonts, images or scripts from other sites. Uploading a JSON file reads it inside the page; it is never sent anywhere. If the browser is not trusted, sensitive numbers in an uploaded file are dropped.
+
+*Ask the browser to keep my answers* (backup reminder and Settings) calls the browser's `navigator.storage.persist()`, which only asks the browser not to clear this site's storage on its own. It sends nothing anywhere. Browsers can otherwise clear site data by themselves: Safari, for example, deletes it after 7 days without a visit, which is why the app reminds you to download a copy.
 
 Spellcheck is turned off, because some browsers' enhanced spellcheck sends typed text to the browser maker. The app refuses to run inside another site's frame.
 
