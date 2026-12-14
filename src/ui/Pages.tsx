@@ -85,6 +85,12 @@ export function AboutPage() {
       <p>
         Source code: <a href="https://github.com/benjaminszeghy/sf86-assistant">github.com/benjaminszeghy/sf86-assistant</a> (MIT license).
       </p>
+      <h2>Who made it</h2>
+      <p>
+        Benny Szeghy built SF86 Assistant. More of Benny's work:{' '}
+        <a href="https://bennyszeghy.com" target="_blank" rel="noopener noreferrer">bennyszeghy.com</a> ·{' '}
+        <a href="https://github.com/benjaminszeghy" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
       <h2>Check the privacy claims yourself</h2>
       <ul>
         <li>

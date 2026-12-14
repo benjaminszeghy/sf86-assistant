@@ -152,6 +152,9 @@ main { flex: 1; min-width: 0; padding: 20px 28px 60px; max-width: 980px; }
 .done-note { color: var(--good); font-weight: 600; }
 .issues { margin-top: 16px; }
 .disclaimer { font-size: 0.78rem; color: var(--muted); margin-top: 24px; }
+.credit { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+/* Plain-HTML description in index.html, shown only until the app renders (or with JavaScript off). */
+.static-intro { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
 
 /* ---------- fields ---------- */
 .fields { display: flex; flex-wrap: wrap; gap: 14px 16px; }
