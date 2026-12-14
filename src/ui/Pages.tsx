@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { SectionReport } from '../engine/completion';
 import { formatStored } from '../engine/dates';
 import type { AddressValue, DateRangeValue, DateValue, Field, NameValue, PhoneValue, Scope } from '../schema/types';
@@ -9,6 +9,7 @@ import { StatusBadge } from './SideNav';
 import { HistoryOverview } from './HistoryOverview';
 import { IssueLinks } from './IssueLinks';
 import { HintList } from './Hints';
+import { walkAnswers } from '../engine/walk';
 import type { Hint } from '../engine/checks';
 
 /** Shown on first visit and on the About page. */
@@ -18,7 +19,7 @@ export function PrivacyText() {
       <p>
         <strong>Everything you type stays in this browser.</strong> SF86 Assistant has no server, no accounts, no cookies and no analytics. Your
         answers are saved in this browser's local storage on this device, and in any JSON file you choose to download. The page's security policy
-        blocks it from sending data anywhere, and you can check that yourself (see About).
+        blocks it from sending data anywhere, and you can <a href="#/about?at=verify">check that yourself</a>.
       </p>
       <p>
         <strong>SF-86 answers are sensitive.</strong> They can include your history, finances, health, relatives and foreign contacts. Anyone who
@@ -53,6 +54,12 @@ export function PrivacyNotice() {
 }
 
 export function AboutPage() {
+  // "#/about?at=verify" scrolls to the self-check steps.
+  useEffect(() => {
+    if (!/[?&]at=verify\b/.test(location.hash)) return;
+    const t = setTimeout(() => document.getElementById('verify')?.scrollIntoView({ block: 'start' }), 50);
+    return () => clearTimeout(t);
+  }, [location.hash]);
   return (
     <article class="section-page prose">
       <h1>About SF86 Assistant</h1>
@@ -85,7 +92,7 @@ export function AboutPage() {
       <p>
         Source code: <a href="https://github.com/benjaminszeghy/sf86-assistant">github.com/benjaminszeghy/sf86-assistant</a> (MIT license).
       </p>
-      <h2>Check the privacy claims yourself</h2>
+      <h2 id="verify">Check the privacy claims yourself</h2>
       <ul>
         <li>
           <strong>Go offline.</strong> Once this page has loaded, turn off Wi-Fi. Everything keeps working, because nothing is sent or fetched.
@@ -188,11 +195,6 @@ function copyParts(field: Field, scope: Scope, trusted: boolean): { label: strin
     }
     case 'date':
       return parts([['Date', formatStored((v as DateValue).value)]]);
-    case 'yesno':
-    case 'radio':
-    case 'select':
-    case 'checkboxes':
-      return [];
     default: {
       const text = show(field, scope, trusted);
       return text ? [{ label: 'Copy', value: text }] : [];
@@ -290,6 +292,12 @@ export function ReviewPage({
 }) {
   const open = sections.filter((s) => !s.draft && reports[s.id].issues.length);
   const [copyMode, setCopyMode] = useState(false);
+  let copyable = 0;
+  if (copyMode) {
+    walkAnswers(sections, all, asOf, (v) => {
+      if (v.field.kind !== 'list' && v.field.kind !== 'group' && copyParts(v.field, v.scope, trusted).length) copyable++;
+    });
+  }
   return (
     <article class="section-page review">
       <header class="section-head no-print">
@@ -304,6 +312,13 @@ export function ReviewPage({
             <span>Show copy buttons (for typing into e-App)</span>
           </label>
         </div>
+        {copyMode && (
+          <p class="copy-note" role="status">
+            {copyable > 0
+              ? `Copy buttons are now under each of your ${copyable} answers in the sections below. Click one to copy it, then paste into e-App.`
+              : 'No answers to copy yet. Copy buttons appear under each answer once you fill in sections.'}
+          </p>
+        )}
       </header>
       <HintList hints={hints} />
       {open.length > 0 && (

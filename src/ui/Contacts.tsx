@@ -2,9 +2,20 @@ import { useState } from 'preact/hooks';
 import type { Hint } from '../engine/checks';
 import type { Person } from '../engine/people';
 import { jumpHref } from '../engine/walk';
+import { updateSettings } from '../store/store';
 
 /** Every person named anywhere in the answers, merged by name, with links to each place they appear. */
-export function ContactsPage({ people, hints }: { people: Person[]; hints: Hint[] }) {
+export function ContactsPage({ people, hints, contacted = [] }: { people: Person[]; hints: Hint[]; contacted?: string[] }) {
+  const told = new Set(contacted);
+  const setTold = (key: string, on: boolean) => {
+    const next = new Set(told);
+    if (on) next.add(key);
+    else next.delete(key);
+    updateSettings({ contacted: [...next] });
+  };
+  // Only full names have a stable key to remember the tick by.
+  const named = (p: Person) => !p.key.startsWith('unnamed-');
+  const toldCount = people.filter((p) => named(p) && told.has(p.key)).length;
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
   const shown = q
@@ -36,6 +47,7 @@ export function ContactsPage({ people, hints }: { people: Person[]; hints: Hint[
             <span class="muted">
               {people.length} {people.length === 1 ? 'person' : 'people'}
               {flagged > 0 && ` · ${flagged} to check`}
+              {` · ${toldCount} given a heads-up`}
             </span>
           </div>
           <ul class="people">
@@ -43,10 +55,18 @@ export function ContactsPage({ people, hints }: { people: Person[]; hints: Hint[
               const ph = hintsFor(p);
               const contact = [...new Map(p.places.flatMap((pl) => pl.contact).map((c) => [`${c.label}:${c.text}`, c])).values()];
               return (
-                <li class={`person ${ph.length ? 'has-hint' : ''}`}>
+                <li class={`person ${ph.length ? 'has-hint' : ''} ${named(p) && told.has(p.key) ? 'is-told' : ''}`}>
                   <div class="person-head">
                     <h2>{p.display || 'Name not complete'}</h2>
                     {p.places.length > 1 && <span class="person-count">Listed {p.places.length} times</span>}
+                    {named(p) ? (
+                      <label class="check person-told">
+                        <input type="checkbox" checked={told.has(p.key)} onChange={(e) => setTold(p.key, (e.target as HTMLInputElement).checked)} />
+                        <span>Gave a heads-up</span>
+                      </label>
+                    ) : (
+                      <span class="person-count">Add a first and last name to track a heads-up</span>
+                    )}
                   </div>
                   {ph.map((h) => (
                     <p class="person-hint">⚠ {h.message}</p>

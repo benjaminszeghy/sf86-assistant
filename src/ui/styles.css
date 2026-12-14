@@ -456,3 +456,10 @@ h1 .note-btn { font-size: 1rem; width: 28px; height: 28px; }
   .backup-banner { font-size: 0.82rem; padding: 10px 12px; }
   .backup-actions .btn { flex: 1 1 auto; }
 }
+.person-told { margin-left: auto; }
+.person.is-told .person-head h2::after { content: ' ✓'; color: var(--good); }
+.doc-section h2 { margin: 18px 0 6px; font-size: 1.02rem; }
+.doc-section .doc-list { margin-top: 0; }
+.doc-list li.is-entry { margin-left: 20px; background: #fafbfc; }
+@media (max-width: 600px) { .doc-list li.is-entry { margin-left: 10px; } }
+.copy-note { margin: 8px 0 0; padding: 6px 10px; border-radius: var(--radius); background: var(--accent-soft); font-size: 0.88rem; }
