@@ -29,7 +29,9 @@ export function backupDue(state: AppState, now = Date.now()): boolean {
   const { lastBackupAt, startedAt, backupSnoozeUntil } = state.settings;
   if (!Object.keys(state.answers).length || !state.savedAt) return false;
   if (backupSnoozeUntil && Date.parse(backupSnoozeUntil) > now) return false;
-  if (lastBackupAt && Date.parse(state.savedAt) <= Date.parse(lastBackupAt)) return false;
+  // Data saved before changedAt existed: the last save is the best guess.
+  const changedAt = state.settings.changedAt ?? state.savedAt;
+  if (lastBackupAt && Date.parse(changedAt) <= Date.parse(lastBackupAt)) return false;
   const since = Date.parse(lastBackupAt ?? startedAt ?? state.savedAt);
   return Number.isFinite(since) && now - since > BACKUP_AFTER_DAYS * DAY;
 }

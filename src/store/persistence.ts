@@ -23,6 +23,8 @@ export interface Settings {
   noticeSeen?: boolean;
   /** When the first answer was entered (ISO time); starts the backup reminder clock. */
   startedAt?: string;
+  /** When answers last changed (ISO time). Settings changes do not count. */
+  changedAt?: string;
   /** When answers were last downloaded or uploaded as a file (ISO time). */
   lastBackupAt?: string;
   /** The backup reminder is hidden until this ISO time. */

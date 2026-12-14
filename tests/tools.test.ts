@@ -146,6 +146,11 @@ describe('notes', () => {
     ]);
   });
 
+  it('includes notes on groups', () => {
+    const notes = collectNotes(sections, { '7': { 'phones:note': { text: 'Use cell' } } }, asOf);
+    expect(notes.map((n) => [n.path, n.scopePath, n.key])).toEqual([['phones', ['7'], 'phones:note']]);
+  });
+
   it('do not count toward progress', () => {
     const empty = evaluateSection(sections.find((s) => s.id === '5')!, {}, { asOf, trusted: false });
     const withNote = evaluateSection(sections.find((s) => s.id === '5')!, { '5': { 'hasOtherNames:note': { flagged: true }, _note: { text: 'x' } } }, { asOf, trusted: false });
@@ -191,6 +196,12 @@ describe('backup reminder', () => {
     expect(backupDue({ ...base, savedAt: '2026-12-04T00:00:00Z', settings }, now)).toBe(false);
     expect(backupDue({ ...base, savedAt: '2026-12-14T00:00:00Z', settings }, now)).toBe(true);
     expect(backupDue({ ...base, savedAt: '2026-12-14T00:00:00Z', settings: { ...settings, backupSnoozeUntil: '2026-12-15T00:00:00Z' } }, now)).toBe(false);
+  });
+  it('ignores saves caused only by settings changes after a download', () => {
+    // Downloading updates settings, which autosaves a moment later; that must not count as a change.
+    const settings = { trusted: false, startedAt: '2026-12-01T00:00:00Z', changedAt: '2026-12-04T23:00:00Z', lastBackupAt: '2026-12-05T00:00:00Z' };
+    expect(backupDue({ ...base, savedAt: '2026-12-05T00:00:01Z', settings }, now)).toBe(false);
+    expect(backupDue({ ...base, savedAt: '2026-12-14T00:00:00Z', settings: { ...settings, changedAt: '2026-12-13T00:00:00Z' } }, now)).toBe(true);
   });
   it('never shows with no answers', () => {
     expect(backupDue({ ...emptyState(), savedAt: '2026-12-01T00:00:00Z' }, now)).toBe(false);

@@ -50,7 +50,9 @@ function setIn(obj: unknown, path: Path, value: unknown): unknown {
 }
 
 export function setValue(path: Path, value: unknown) {
-  const settings = state.settings.startedAt ? state.settings : { ...state.settings, startedAt: new Date().toISOString() };
+  // Answer changes (not settings changes) drive the backup reminder.
+  const now = new Date().toISOString();
+  const settings = { ...state.settings, startedAt: state.settings.startedAt ?? now, changedAt: now };
   state = { ...state, settings, answers: setIn(state.answers, path, value) as Record<string, Scope> };
   emit();
   scheduleSave();
@@ -59,7 +61,7 @@ export function setValue(path: Path, value: unknown) {
 export function replaceAnswers(answers: Record<string, Scope>, asOf?: string) {
   // An uploaded file may hold SSNs or document numbers. Keep them only if this browser is trusted.
   if (!state.settings.trusted) answers = stripSensitive(answers, sections);
-  state = { ...state, answers, settings: { ...state.settings, asOf: asOf ?? state.settings.asOf } };
+  state = { ...state, answers, settings: { ...state.settings, asOf: asOf ?? state.settings.asOf, changedAt: new Date().toISOString() } };
   emit();
   scheduleSave();
 }

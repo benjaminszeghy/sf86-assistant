@@ -32,8 +32,8 @@ export interface WalkOptions {
 }
 
 /**
- * Calls `visit` for every field (groups are descended into, not visited; lists
- * are visited and then their entries walked). Draft sections are skipped.
+ * Calls `visit` for every field (groups are visited, then their fields, which
+ * share the group's scope; lists are visited and then their entries walked). Draft sections are skipped.
  */
 export function walkAnswers(
   sections: SectionDef[],
@@ -51,11 +51,13 @@ export function walkAnswers(
       for (const field of fields) {
         if (field.kind === 'info') continue;
         if (visibleOnly && !isVisible(field, ctx)) continue;
+        const here = path ? `${path}.${field.id}` : field.id;
         if (field.kind === 'group') {
+          // Visited for its own note; its fields share the enclosing scope and path.
+          visit({ section, field, scope, ctx, path: here, storePath: [...storePath, field.id], entries });
           walk(field.fields, scope, path, storePath, entries);
           continue;
         }
-        const here = path ? `${path}.${field.id}` : field.id;
         visit({ section, field, scope, ctx, path: here, storePath: [...storePath, field.id], entries });
         if (field.kind === 'list') {
           const list = scope[field.id];
