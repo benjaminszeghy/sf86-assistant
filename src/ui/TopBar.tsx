@@ -35,7 +35,8 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav, navExpanded }
       if (ok) {
         replaceAnswers(parsed.answers, parsed.settings?.asOf);
         // The answers now match a file the user has, so that file is a backup.
-        updateSettings({ lastBackupAt: new Date().toISOString(), ...(parsed.settings?.gathered ? { gathered: parsed.settings.gathered } : {}) });
+        const { gathered, contacted } = parsed.settings ?? {};
+        updateSettings({ lastBackupAt: new Date().toISOString(), ...(gathered ? { gathered } : {}), ...(contacted ? { contacted } : {}) });
         setMessage(`Loaded ${file.name}.`);
       }
     } catch (e) {

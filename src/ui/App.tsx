@@ -99,7 +99,7 @@ export function App() {
       people,
       hints: runChecks(sections, state.answers, asOf, people),
       notes: collectNotes(sections, state.answers, asOf),
-      documents: documentsToGather(state.answers),
+      documents: documentsToGather(state.answers, sections, asOf),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.answers, state.settings.asOf]);
@@ -155,7 +155,7 @@ export function App() {
           ) : route === 'notes' ? (
             <NotesPage items={tools.notes} />
           ) : route === 'contacts' ? (
-            <ContactsPage people={tools.people} hints={tools.hints} />
+            <ContactsPage people={tools.people} hints={tools.hints} contacted={state.settings.contacted} />
           ) : route === 'documents' ? (
             <DocumentsPage items={tools.documents} gathered={gathered} />
           ) : def ? (

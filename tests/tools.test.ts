@@ -207,3 +207,49 @@ describe('backup reminder', () => {
     expect(backupDue({ ...emptyState(), savedAt: '2026-12-01T00:00:00Z' }, now)).toBe(false);
   });
 });
+
+describe('documents per entry', () => {
+  const all: Record<string, Scope> = {
+    '11': {
+      residences: [
+        { _id: 'r1', type: 'rented', address: { street: '123 Xyz Ave', city: 'Denver', state: 'CO' } },
+        { _id: 'r2', type: 'owned', address: { street: '3 Foobar', city: 'Austin', state: 'TX' } },
+        { _id: 'r3', address: { street: '91 2nd St', city: 'Berlin', country: 'Germany' } },
+      ],
+    },
+    '13A': { activities: [{ _id: 'j1', activity: 'nongov', employerName: 'Acme' }, { _id: 'j2', activity: 'unemployment' }] },
+    '20C': { traveled: 'no', trips: [{ _id: 't1', country: 'France' }] },
+  };
+  const docs = documentsToGather(all, sections, asOf);
+
+  it('names each home, with the record that fits how you lived there', () => {
+    const homes = docs.filter((d) => d.sectionId === '11' && d.perEntry);
+    expect(homes.map((d) => d.text)).toEqual([
+      'Lease or rent receipts for 123 Xyz Ave, Denver, CO.',
+      'Deed, mortgage statement or property tax bill for 3 Foobar, Austin, TX.',
+      'Something showing you lived at 91 2nd St, Berlin, Germany and when, such as a lease, utility bill or mail.',
+    ]);
+    expect(homes.map((d) => d.id)).toEqual(['11:residences:r1:rented', '11:residences:r2:owned', '11:residences:r3:proof']);
+    expect(homes[0].path).toBe('residences.0');
+  });
+
+  it('adds jobs but not unemployment, and skips lists hidden by a NO gate', () => {
+    expect(docs.filter((d) => d.sectionId === '13A' && d.perEntry).map((d) => d.text)).toEqual([
+      'Offer letter, pay stub or W-2 from Acme, to confirm dates and title.',
+    ]);
+    expect(docs.some((d) => d.sectionId === '20C')).toBe(false);
+  });
+
+  it('keeps an entry item id when the entry is edited', () => {
+    const edited = structuredClone(all);
+    (edited['11'].residences as Scope[])[0].address = { street: '124 Xyz Ave', city: 'Denver', state: 'CO' };
+    expect(documentsToGather(edited, sections, asOf).find((d) => d.text.includes('124'))?.id).toBe('11:residences:r1:rented');
+  });
+});
+
+describe('contacts heads-up', () => {
+  it('travels with downloads', () => {
+    const file = buildExport({ ...emptyState(), settings: { trusted: false, contacted: ['jane|doe'] } }, sections, false);
+    expect(parseImport(JSON.stringify(file), sections).settings?.contacted).toEqual(['jane|doe']);
+  });
+});

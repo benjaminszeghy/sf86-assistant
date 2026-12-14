@@ -31,6 +31,8 @@ export interface Settings {
   backupSnoozeUntil?: string;
   /** Documents-to-gather items ticked as "I have this", by item id. */
   gathered?: string[];
+  /** Contacts page: people you have given a heads-up, by their name key ("jane|doe"). */
+  contacted?: string[];
   /**
    * Settings written by a newer version are kept as they are: every reader
    * spreads the stored object, so unknown keys survive a round trip.
@@ -51,7 +53,7 @@ export interface ExportFile {
   savedAt: string;
   includesSensitive: boolean;
   answers: Record<string, Scope>;
-  settings?: Pick<Settings, 'asOf' | 'gathered'>;
+  settings?: Pick<Settings, 'asOf' | 'gathered' | 'contacted'>;
 }
 
 export const emptyState = (): AppState => ({ answers: {}, settings: { trusted: false } });
@@ -146,11 +148,14 @@ export function buildExport(state: AppState, sections: SectionDef[], includeSens
   };
 }
 
-/** Settings that travel with a downloaded file: the planned submission date and gathered documents. */
+/** Checklist settings (lists of ids) that travel with a downloaded file. */
+const LIST_SETTINGS = ['gathered', 'contacted'] as const;
+
+/** Settings that travel with a downloaded file: the planned submission date and the checklists. */
 function exportSettings(s: Settings): ExportFile['settings'] {
   const out: ExportFile['settings'] = {};
   if (s.asOf) out.asOf = s.asOf;
-  if (s.gathered?.length) out.gathered = [...s.gathered];
+  for (const k of LIST_SETTINGS) if (s[k]?.length) out[k] = [...s[k]!];
   return Object.keys(out).length ? out : undefined;
 }
 
@@ -184,7 +189,12 @@ export function parseImport(text: string, sections: SectionDef[] = allSections):
       file.settings && typeof file.settings === 'object'
         ? {
             asOf: typeof file.settings.asOf === 'string' ? file.settings.asOf : undefined,
-            gathered: Array.isArray(file.settings.gathered) ? file.settings.gathered.filter((x): x is string => typeof x === 'string') : undefined,
+            ...Object.fromEntries(
+              LIST_SETTINGS.map((k) => {
+                const v = (file.settings as Record<string, unknown>)[k];
+                return [k, Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : undefined];
+              }),
+            ),
           }
         : undefined,
   };
