@@ -25,6 +25,8 @@ import {
   TextInput,
 } from './inputs';
 import { openEntries } from './openEntries';
+import { NoteBox, NoteButton, useNote } from './Notes';
+import { noteKey, readNote, SCOPE_NOTE } from '../store/notes';
 
 export interface RenderEnv {
   ctx: Ctx;
@@ -50,6 +52,10 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
   const scope = ctx.scope;
   const set = (v: unknown) => setValue([...path, field.id], v);
   const id = domId(path, field.id);
+  const nk = noteKey(field.id);
+  const note = useNote(scope, nk);
+  const noteButton = <NoteButton note={note.note} label={field.label} onClick={note.toggle} />;
+  const noteBox = <NoteBox scopePath={path} noteKey={nk} raw={note.raw} editing={note.editing} setEditing={note.setEditing} />;
 
   if (field.kind === 'info') {
     return (
@@ -73,7 +79,9 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
       <fieldset class={`group ${anyMissing ? 'is-missing' : ''}`} id={`${id}-wrap`}>
         <legend>
           {field.label} <HelpTip help={field.help} label={field.label} />
+          {noteButton}
         </legend>
+        {noteBox}
         {field.help?.note && <p class="group-note">{field.help.note}</p>}
         {field.requireAny && <p class={`group-note ${anyMissing ? 'missing-note' : ''}`}>{field.requireAny}</p>}
         <FieldList fields={childFields as Field[]} env={env} />
@@ -222,6 +230,7 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
         {composite ? <span>{field.label}</span> : <label for={id}>{field.label}</label>}
         {!required && !(field as { hideOptional?: boolean }).hideOptional && <span class="optional">optional</span>}
         <HelpTip help={field.help} label={field.label} />
+        {noteButton}
       </div>
       {control}
       {'naLabel' in field && field.naLabel && (
@@ -238,6 +247,7 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
         </p>
       )}
       {missing && <p class="missing-note">Not answered yet.</p>}
+      {noteBox}
     </div>
   );
 }
@@ -486,6 +496,8 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
   const [, force] = useState(0);
   const [undo, setUndo] = useState<{ entry: Scope; index: number } | null>(null);
   const canAdd = field.max === undefined || entries.length < field.max;
+  const listNote = useNote(env.ctx.scope, noteKey(field.id));
+  const [editingEntryNote, setEditingEntryNote] = useState<string | null>(null);
 
   const setEntries = (next: Scope[]) => setValue(listPath, next.length ? next : undefined);
   const add = () => {
@@ -517,7 +529,9 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
           {field.label} <span class="count">{entries.length}</span>
         </h3>
         <HelpTip help={field.help} label={field.label} />
+        <NoteButton note={listNote.note} label={field.label} onClick={listNote.toggle} />
       </div>
+      <NoteBox scopePath={env.path} noteKey={noteKey(field.id)} raw={listNote.raw} editing={listNote.editing} setEditing={listNote.setEditing} />
       {entries.length === 0 && <p class="empty">No {plural(field)} yet.</p>}
       <ol class="entries">
         {entries.map((entry, i) => {
@@ -544,6 +558,14 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
                   <span class="chev" aria-hidden="true">{open ? '▾' : '▸'}</span>
                 </button>
                 <div class="entry-tools">
+                  <NoteButton
+                    note={readNote(entry[SCOPE_NOTE])}
+                    label={`${field.itemLabel} ${i + 1}`}
+                    onClick={() => {
+                      openEntries.add(eid);
+                      setEditingEntryNote(editingEntryNote === eid ? null : eid);
+                    }}
+                  />
                   <button type="button" class="btn btn-icon" aria-label={`Move ${field.itemLabel} ${i + 1} up`} disabled={i === 0} onClick={() => move(i, -1)}>
                     ↑
                   </button>
@@ -563,6 +585,13 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
               </div>
               {open && (
                 <div class="entry-body">
+                  <NoteBox
+                    scopePath={entryEnv.path}
+                    noteKey={SCOPE_NOTE}
+                    raw={entry[SCOPE_NOTE]}
+                    editing={editingEntryNote === eid}
+                    setEditing={(on) => setEditingEntryNote(on ? eid : null)}
+                  />
                   <FieldList fields={field.fields} env={entryEnv} />
                 </div>
               )}

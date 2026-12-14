@@ -13,6 +13,8 @@ import { Timeline } from './Timeline';
 import { HistoryOverview } from './HistoryOverview';
 import { BACKGROUND } from '../help/background';
 import { IssueLinks } from './IssueLinks';
+import { NoteBox, NoteButton, useNote } from './Notes';
+import { SCOPE_NOTE } from '../store/notes';
 
 interface Props {
   def: SectionDef;
@@ -38,6 +40,7 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, jump, on
   const next = sections[index + 1];
 
   const [, rerender] = useState(0);
+  const sectionNote = useNote(section, SCOPE_NOTE);
 
   const focusEntry = (entryId: string) => {
     openEntries.add(entryId);
@@ -90,7 +93,10 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, jump, on
           {def.lookback && <span class="lookback">Lookback: {def.lookback}</span>}
           <StatusBadge report={report} />
         </div>
-        <h1 id="section-title">{def.title}</h1>
+        <h1 id="section-title">
+          {def.title} <NoteButton note={sectionNote.note} label={`Section ${def.id}`} onClick={sectionNote.toggle} />
+        </h1>
+        <NoteBox scopePath={[def.id]} noteKey={SCOPE_NOTE} raw={sectionNote.raw} editing={sectionNote.editing} setEditing={sectionNote.setEditing} />
       </header>
 
       {(def.help || BACKGROUND[def.id]) && (
