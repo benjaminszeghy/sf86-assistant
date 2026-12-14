@@ -355,3 +355,32 @@ a.brand { color: inherit; text-decoration: none; }
   .section-foot .btn { flex: 1 1 100%; }
   .local-banner { font-size: 0.78rem; }
 }
+
+/* ---------- backups ---------- */
+.backup-banner {
+  margin: 0 0 16px; padding: 12px 14px; border-radius: var(--radius);
+  background: var(--warn-soft); border: 1px solid #f0cf9f; font-size: 0.9rem;
+}
+.backup-banner p { margin: 0 0 8px; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- jumping to a field ---------- */
+.is-target { animation: target-flash 2.4s ease-out; border-radius: var(--radius); }
+@keyframes target-flash {
+  0%, 40% { box-shadow: 0 0 0 4px #ffd36b; background-color: #fff8e1; }
+  100% { box-shadow: 0 0 0 4px transparent; }
+}
+.issue-links { margin: 8px 0 0; padding-left: 20px; font-size: 0.9rem; }
+.issue-links li { margin: 2px 0; }
+.issue-where { color: var(--muted); }
+
+/* ---------- copy buttons on the review page ---------- */
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.copy-parts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.copy-chip {
+  font: inherit; font-size: 0.78rem; padding: 2px 8px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.copy-chip:hover { border-color: var(--accent); }
+.copy-chip.is-done { background: var(--good-soft); color: var(--good); }

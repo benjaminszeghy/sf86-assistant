@@ -1,17 +1,18 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { SectionReport } from '../engine/completion';
 import type { CoverageResult } from '../engine/coverage';
 import { monthToValue } from '../engine/dates';
 import type { Ctx, DateRangeValue, ListField, Scope, SectionDef } from '../schema/types';
 import { sections } from '../sections';
 import { newId, setValue } from '../store/store';
-import { FieldList } from './Fields';
+import { FieldList, resolveTarget } from './Fields';
 import { HelpBody } from './HelpTip';
 import { openEntries } from './openEntries';
 import { StatusBadge } from './SideNav';
 import { Timeline } from './Timeline';
 import { HistoryOverview } from './HistoryOverview';
 import { BACKGROUND } from '../help/background';
+import { IssueLinks } from './IssueLinks';
 
 interface Props {
   def: SectionDef;
@@ -20,10 +21,12 @@ interface Props {
   all: Record<string, Scope>;
   asOf: Date;
   trusted: boolean;
+  /** Field to scroll to, as an index path inside the section ("residences.2.address"). */
+  jump?: { at?: string; n: number };
   onNavigate: (id: string) => void;
 }
 
-export function SectionPage({ def, report, reports, all, asOf, trusted, onNavigate }: Props) {
+export function SectionPage({ def, report, reports, all, asOf, trusted, jump, onNavigate }: Props) {
   const [showOverview, setShowOverview] = useState(false);
   const isHistory = ['11', '12', '13A'].includes(def.id);
   const [showMissing, setShowMissing] = useState(false);
@@ -34,12 +37,32 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, onNaviga
   const prev = sections[index - 1];
   const next = sections[index + 1];
 
+  const [, rerender] = useState(0);
+
   const focusEntry = (entryId: string) => {
     openEntries.add(entryId);
-    // Re-render happens through the store; scroll after paint.
-    setValue([def.id, '__focus'], undefined);
+    rerender((n) => n + 1);
     requestAnimationFrame(() => document.getElementById(`entry-${entryId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
+
+  // Jump to a field: expand the entries around it, scroll it into view, focus it and flash it.
+  useEffect(() => {
+    if (!jump?.at) return;
+    const { elementId, open } = resolveTarget(def.id, def.fields, section, jump.at);
+    for (const id of open) openEntries.add(id);
+    rerender((n) => n + 1);
+    const timer = setTimeout(() => {
+      const el = elementId ? document.getElementById(elementId) : null;
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('is-target');
+      const input = el.querySelector<HTMLElement>('input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button.entry-toggle');
+      input?.focus({ preventScroll: true });
+      setTimeout(() => el.classList.remove('is-target'), 2500);
+    }, 60);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [def.id, jump?.at, jump?.n]);
 
   const addForGap = (result: CoverageResult, start: number, end: number) => {
     const { list: listId, range: rangeId } = result.rule;
@@ -117,9 +140,10 @@ export function SectionPage({ def, report, reports, all, asOf, trusted, onNaviga
 
           {report.issues.length > 0 && (
             <div class="issues">
-              <button type="button" class="btn btn-quiet" onClick={() => setShowMissing(!showMissing)}>
+              <button type="button" class="btn btn-quiet" aria-expanded={showMissing} onClick={() => setShowMissing(!showMissing)}>
                 {showMissing ? 'Hide' : 'Show'} what's left in this section ({report.issues.length})
               </button>
+              {showMissing && <IssueLinks sectionId={def.id} issues={report.issues} />}
             </div>
           )}
           {report.status === 'done' && <p class="done-note">This section is complete.</p>}

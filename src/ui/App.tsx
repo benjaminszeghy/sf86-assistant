@@ -7,14 +7,24 @@ import { HomePage } from './HomePage';
 import { SectionPage } from './SectionPage';
 import { SideNav } from './SideNav';
 import { TopBar } from './TopBar';
+import { BackupReminder } from './Backup';
 
 function routeFromHash(): string {
   const h = location.hash;
   const m = /^#\/section\/([\w]+)/.exec(h);
   if (m && sectionById(m[1])) return m[1];
-  if (h === '#/review') return 'review';
-  if (h === '#/about') return 'about';
+  const page = h.replace(/^#\//, '').split('?')[0];
+  if (PAGES.includes(page)) return page;
   return 'home';
+}
+
+/** Tool pages reachable from the side nav, besides the sections. */
+const PAGES = ['review', 'about', 'notes', 'contacts', 'documents'];
+
+/** "#/section/11?at=residences.2.address" -> "residences.2.address". */
+function targetFromHash(): string | undefined {
+  const m = /[?&]at=([^&]+)/.exec(location.hash);
+  return m ? decodeURIComponent(m[1]) : undefined;
 }
 
 function parseAsOf(v?: string): Date {
@@ -28,6 +38,8 @@ function parseAsOf(v?: string): Date {
 export function App() {
   const state = useAppState();
   const [route, setRoute] = useState(routeFromHash);
+  // A jump target inside a section; n changes on every jump so the same link works twice.
+  const [jump, setJump] = useState(() => ({ at: targetFromHash(), n: 0 }));
   // Mobile: drawer open. Desktop: side nav collapsed.
   const [navOpen, setNavOpen] = useState(false);
   const [navCollapsed, setNavCollapsed] = useState(false);
@@ -45,12 +57,22 @@ export function App() {
   useEffect(() => {
     const onHash = () => {
       setRoute(routeFromHash());
+      setJump((j) => ({ at: targetFromHash(), n: j.n + 1 }));
       setNavOpen(false);
       document.querySelector('main')?.scrollTo?.(0, 0);
       window.scrollTo(0, 0);
     };
+    // Clicking a link to the hash already showing fires no hashchange: jump again anyway.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#/"]');
+      if (a && a.getAttribute('href') === location.hash) setJump((j) => ({ at: targetFromHash(), n: j.n + 1 }));
+    };
     window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      document.removeEventListener('click', onClick);
+    };
   }, []);
 
   const asOf = parseAsOf(state.settings.asOf);
@@ -97,6 +119,7 @@ export function App() {
             Your answers are stored only in this browser. SF-86 responses can be very sensitive: use your own device, and clear your data when you
             are done. <a href="#/about">How privacy works</a>
           </div>
+          <BackupReminder state={state} />
           {route === 'home' ? (
             <HomePage reports={reports} progress={progress} onContinue={jumpNext} />
           ) : route === 'review' ? (
@@ -112,6 +135,7 @@ export function App() {
               all={state.answers}
               asOf={asOf}
               trusted={trusted}
+              jump={jump}
               onNavigate={() => undefined}
             />
           ) : null}

@@ -35,7 +35,7 @@ export interface RenderEnv {
   showMissing: boolean;
 }
 
-const domId = (path: Path, id: string) => ['f', ...path, id].join('-').replace(/[^\w-]/g, '_');
+export const domId = (path: Path, id: string) => ['f', ...path, id].join('-').replace(/[^\w-]/g, '_');
 
 export function FieldList({ fields, env }: { fields: Field[]; env: RenderEnv }) {
   return (
@@ -70,7 +70,7 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
       ? field.fields.map((f) => (f.kind === 'info' || f.kind === 'group' || f.kind === 'list' ? f : { ...f, required: false, hideOptional: true }))
       : field.fields;
     return (
-      <fieldset class={`group ${anyMissing ? 'is-missing' : ''}`}>
+      <fieldset class={`group ${anyMissing ? 'is-missing' : ''}`} id={`${id}-wrap`}>
         <legend>
           {field.label} <HelpTip help={field.help} label={field.label} />
         </legend>
@@ -217,7 +217,7 @@ function FieldView({ field, env }: { field: Field; env: RenderEnv }) {
 
   const composite = ['daterange', 'name', 'address', 'phone', 'yesno', 'radio', 'checkboxes', 'date'].includes(field.kind);
   return (
-    <div class={`field w-${field.width ?? (composite ? 'full' : 'half')} ${missing ? 'is-missing' : ''} ${locked ? 'is-locked' : ''}`}>
+    <div class={`field w-${field.width ?? (composite ? 'full' : 'half')} ${missing ? 'is-missing' : ''} ${locked ? 'is-locked' : ''}`} id={`${id}-wrap`}>
       <div class="field-label" id={`${id}-label`}>
         {composite ? <span>{field.label}</span> : <label for={id}>{field.label}</label>}
         {!required && !(field as { hideOptional?: boolean }).hideOptional && <span class="optional">optional</span>}
@@ -511,7 +511,7 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
   };
 
   return (
-    <section class="list" aria-label={field.label}>
+    <section class="list" aria-label={field.label} id={`${domId(env.path, field.id)}-wrap`}>
       <div class="list-head">
         <h3>
           {field.label} <span class="count">{entries.length}</span>
@@ -597,4 +597,49 @@ function ListView({ field, env }: { field: ListField; env: RenderEnv }) {
       )}
     </section>
   );
+}
+
+/* ---------- jumping to a field ---------- */
+
+/** Finds a field by id in a scope's fields, looking inside groups (groups match too). */
+function findInScope(fields: Field[], id: string): Field | undefined {
+  for (const f of fields) {
+    if (f.id === id) return f;
+    if (f.kind === 'group') {
+      const hit = findInScope(f.fields, id);
+      if (hit) return hit;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Turns an index path inside a section ("residences.2.verifierName", as
+ * completion issues and walkAnswers report it) into the DOM id of the element
+ * to scroll to, and the entry ids that must be expanded to show it. Stops at
+ * the deepest part that still exists, so a stale path still lands nearby.
+ */
+export function resolveTarget(sectionId: string, fields: Field[], sectionScope: Scope, path: string): { elementId?: string; open: string[] } {
+  const segs = path.split('.').filter(Boolean);
+  const open: string[] = [];
+  let scope = sectionScope;
+  let storePath: Path = [sectionId];
+  let elementId: string | undefined;
+  for (let i = 0; i < segs.length; i++) {
+    const f = findInScope(fields, segs[i]);
+    if (!f) break;
+    elementId = `${domId(storePath, f.id)}-wrap`;
+    if (f.kind !== 'list' || i + 1 >= segs.length) continue;
+    const entries = scope[f.id];
+    const entry = Array.isArray(entries) ? (entries[Number(segs[i + 1])] as Scope | undefined) : undefined;
+    if (!entry || typeof entry !== 'object' || !entry._id) break;
+    const eid = String(entry._id);
+    open.push(eid);
+    elementId = `entry-${eid}`;
+    storePath = [...storePath, f.id, eid];
+    scope = entry;
+    fields = f.fields;
+    i++;
+  }
+  return { elementId, open };
 }

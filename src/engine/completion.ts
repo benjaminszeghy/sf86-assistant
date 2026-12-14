@@ -19,6 +19,8 @@ export interface Issue {
   path: string;
   label: string;
   message: string;
+  /** Which entry the field is in, e.g. "Residence #2", when it is inside a list. */
+  where?: string;
 }
 
 export interface SectionReport {
@@ -131,7 +133,7 @@ interface Tally {
   issues: Issue[];
 }
 
-function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: boolean) {
+function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: boolean, where = '') {
   for (const field of fields) {
     if (field.kind === 'info') continue;
     if (!isVisible(field, ctx)) continue;
@@ -146,14 +148,14 @@ function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: bo
         if (kids.some((f) => ctx.scope[f.id] !== undefined)) tally.touched = true;
         tally.required += 1;
         if (any) tally.answered += 1;
-        else tally.issues.push({ path: here, label: field.label, message: 'Not answered yet.' });
+        else tally.issues.push({ ...(where ? { where } : {}), path: here, label: field.label, message: 'Not answered yet.' });
         for (const f of kids) {
           const problem = validate(f, ctx.scope);
-          if (problem) tally.issues.push({ path: path ? `${path}.${f.id}` : f.id, label: f.label, message: problem });
+          if (problem) tally.issues.push({ ...(where ? { where } : {}), path: path ? `${path}.${f.id}` : f.id, label: f.label, message: problem });
         }
         continue;
       }
-      walk(field.fields, ctx, path, tally, trusted);
+      walk(field.fields, ctx, path, tally, trusted, where);
       continue;
     }
 
@@ -163,7 +165,7 @@ function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: bo
       const min = field.min ?? 1;
       if (entries.length < min) {
         tally.required += 1;
-        tally.issues.push({
+        tally.issues.push({ ...(where ? { where } : {}),
           path: here,
           label: field.label,
           message:
@@ -173,7 +175,8 @@ function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: bo
         });
       }
       entries.forEach((entry, i) => {
-        walk(field.fields, { ...ctx, scope: entry }, `${here}.${i}`, tally, trusted);
+        const label = `${field.itemLabel.charAt(0).toUpperCase()}${field.itemLabel.slice(1)} #${i + 1}`;
+        walk(field.fields, { ...ctx, scope: entry }, `${here}.${i}`, tally, trusted, where ? `${where} › ${label}` : label);
       });
       continue;
     }
@@ -185,10 +188,10 @@ function walk(fields: Field[], ctx: Ctx, path: string, tally: Tally, trusted: bo
     if (isRequired(field)) {
       tally.required += 1;
       if (answered) tally.answered += 1;
-      else tally.issues.push({ path: here, label: field.label, message: 'Not answered yet.' });
+      else tally.issues.push({ ...(where ? { where } : {}), path: here, label: field.label, message: 'Not answered yet.' });
     }
     const problem = validate(field, ctx.scope);
-    if (problem) tally.issues.push({ path: here, label: field.label, message: problem });
+    if (problem) tally.issues.push({ ...(where ? { where } : {}), path: here, label: field.label, message: problem });
   }
 }
 

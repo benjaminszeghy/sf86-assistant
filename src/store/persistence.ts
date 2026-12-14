@@ -21,6 +21,19 @@ export interface Settings {
   asOf?: string;
   /** The privacy notice was acknowledged. */
   noticeSeen?: boolean;
+  /** When the first answer was entered (ISO time); starts the backup reminder clock. */
+  startedAt?: string;
+  /** When answers were last downloaded or uploaded as a file (ISO time). */
+  lastBackupAt?: string;
+  /** The backup reminder is hidden until this ISO time. */
+  backupSnoozeUntil?: string;
+  /** Documents-to-gather items ticked as "I have this", by item id. */
+  gathered?: string[];
+  /**
+   * Settings written by a newer version are kept as they are: every reader
+   * spreads the stored object, so unknown keys survive a round trip.
+   */
+  [key: string]: unknown;
 }
 
 export interface AppState {
@@ -36,7 +49,7 @@ export interface ExportFile {
   savedAt: string;
   includesSensitive: boolean;
   answers: Record<string, Scope>;
-  settings?: Pick<Settings, 'asOf'>;
+  settings?: Pick<Settings, 'asOf' | 'gathered'>;
 }
 
 export const emptyState = (): AppState => ({ answers: {}, settings: { trusted: false } });
@@ -127,8 +140,16 @@ export function buildExport(state: AppState, sections: SectionDef[], includeSens
     savedAt: new Date().toISOString(),
     includesSensitive: includeSensitive,
     answers: includeSensitive ? structuredClone(state.answers) : stripSensitive(state.answers, sections),
-    settings: state.settings.asOf ? { asOf: state.settings.asOf } : undefined,
+    settings: exportSettings(state.settings),
   };
+}
+
+/** Settings that travel with a downloaded file: the planned submission date and gathered documents. */
+function exportSettings(s: Settings): ExportFile['settings'] {
+  const out: ExportFile['settings'] = {};
+  if (s.asOf) out.asOf = s.asOf;
+  if (s.gathered?.length) out.gathered = [...s.gathered];
+  return Object.keys(out).length ? out : undefined;
 }
 
 export class ImportError extends Error {}
@@ -157,6 +178,12 @@ export function parseImport(text: string, sections: SectionDef[] = allSections):
     savedAt: file.savedAt ?? '',
     includesSensitive: !!file.includesSensitive,
     answers: conformAnswers(migrate(file.answers as Record<string, Scope>, file.schemaVersion), sections),
-    settings: file.settings && typeof file.settings === 'object' ? { asOf: typeof file.settings.asOf === 'string' ? file.settings.asOf : undefined } : undefined,
+    settings:
+      file.settings && typeof file.settings === 'object'
+        ? {
+            asOf: typeof file.settings.asOf === 'string' ? file.settings.asOf : undefined,
+            gathered: Array.isArray(file.settings.gathered) ? file.settings.gathered.filter((x): x is string => typeof x === 'string') : undefined,
+          }
+        : undefined,
   };
 }

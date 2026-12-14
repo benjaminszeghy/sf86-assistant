@@ -50,7 +50,8 @@ function setIn(obj: unknown, path: Path, value: unknown): unknown {
 }
 
 export function setValue(path: Path, value: unknown) {
-  state = { ...state, answers: setIn(state.answers, path, value) as Record<string, Scope> };
+  const settings = state.settings.startedAt ? state.settings : { ...state.settings, startedAt: new Date().toISOString() };
+  state = { ...state, settings, answers: setIn(state.answers, path, value) as Record<string, Scope> };
   emit();
   scheduleSave();
 }

@@ -1,7 +1,8 @@
 import { useRef, useState } from 'preact/hooks';
 import type { OverallProgress } from '../engine/completion';
 import { sections } from '../sections';
-import { buildExport, ImportError, parseImport, stripSensitive, type AppState } from '../store/persistence';
+import { ImportError, parseImport, stripSensitive, type AppState } from '../store/persistence';
+import { downloadAnswers, StorageStatus } from './Backup';
 import { clearAll, replaceAnswers, updateSettings } from '../store/store';
 
 interface Props {
@@ -19,14 +20,7 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav, navExpanded }
   const { trusted } = state.settings;
 
   const download = (includeSensitive: boolean) => {
-    const data = buildExport(state, sections, includeSensitive);
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `sf86-answers-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadAnswers(state, includeSensitive);
     setMenu(null);
   };
 
@@ -40,6 +34,8 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav, navExpanded }
       );
       if (ok) {
         replaceAnswers(parsed.answers, parsed.settings?.asOf);
+        // The answers now match a file the user has, so that file is a backup.
+        updateSettings({ lastBackupAt: new Date().toISOString(), ...(parsed.settings?.gathered ? { gathered: parsed.settings.gathered } : {}) });
         setMessage(`Loaded ${file.name}.`);
       }
     } catch (e) {
@@ -147,6 +143,7 @@ export function TopBar({ state, progress, onJumpNext, onToggleNav, navExpanded }
                 />
                 <small>Leave blank to use today. Set it to the day you expect to submit.</small>
               </label>
+              <StorageStatus state={state} />
               <button
                 type="button"
                 class="btn btn-block btn-danger"
